@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { useOwnSuspension } from "@/hooks/use-moderation";
 import { type GifResult } from "@/lib/gif-service";
 import { createLocalImageDataUrl } from "@/lib/profile-images";
 import { MediaPicker } from "@/components/media-picker";
@@ -22,6 +23,7 @@ const MAX_IMAGE_SIZE = 8 * 1024 * 1024;
 
 export function PostComposer({ user }: { user: User }) {
   const db = useFirestore();
+  const suspension = useOwnSuspension();
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const profileRef = useMemoFirebase(
@@ -154,6 +156,20 @@ export function PostComposer({ user }: { user: User }) {
   };
 
   const canPost = !!postContent.trim() || !!selectedFile || !!selectedGif;
+
+  if (suspension.suspended)
+    return (
+      <Card className="rounded-[2rem] border-destructive/40 bg-destructive/5">
+        <CardContent className="p-6 space-y-1">
+          <p className="font-bold text-destructive">Your account is suspended</p>
+          <p className="text-sm text-muted-foreground">
+            You can still browse, but you can&apos;t post, comment or review
+            until a moderator lifts the suspension.
+            {suspension.reason ? ` Reason: ${suspension.reason}` : ""}
+          </p>
+        </CardContent>
+      </Card>
+    );
 
   return (
     <Card className="border-none shadow-xl shadow-primary/5 rounded-[2rem] overflow-hidden bg-white/50 backdrop-blur-sm">

@@ -3,13 +3,14 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { doc } from 'firebase/firestore';
-import { Home, Search, List, User, LogOut, Settings } from 'lucide-react';
+import { Home, Search, List, User, LogOut, Settings, Shield } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useAuth, useDoc, useFirestore, useMemoFirebase, useUser } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { BrandLogo } from '@/components/layout/brand-logo';
+import { useStaffRole } from '@/hooks/use-moderation';
 
 export function MainNav() {
   const pathname = usePathname();
@@ -23,12 +24,15 @@ export function MainNav() {
   const profileName = profile?.username || user?.displayName || user?.email?.split('@')[0] || 'User';
   const profileAvatar = profile?.avatarUrl || user?.photoURL || undefined;
 
+  const { role } = useStaffRole();
+
   const navItems = [
     { label: 'Home', href: '/feed', icon: Home },
     { label: 'Search', href: '/search', icon: Search },
     { label: 'My Lists', href: '/lists', icon: List },
     { label: 'Profile', href: profileHref, icon: User },
     { label: 'Settings', href: '/settings', icon: Settings },
+    ...(role ? [{ label: 'Admin', href: '/admin', icon: Shield }] : []),
   ];
 
   const handleLogout = async () => {
@@ -78,7 +82,7 @@ export function MainNav() {
               </Avatar>
               <div className="flex-1 overflow-hidden">
                 <p className="text-sm font-bold truncate">{profileName}</p>
-                <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">Member</p>
+                <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">{role === 'superadmin' ? 'Superadmin' : role === 'admin' ? 'Admin' : 'Member'}</p>
               </div>
               <Button variant="ghost" size="icon" className="rounded-full size-8" aria-label="Sign out" onClick={handleLogout}>
                 <LogOut className="size-4 text-muted-foreground" />

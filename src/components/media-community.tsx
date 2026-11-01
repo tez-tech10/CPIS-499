@@ -1,5 +1,7 @@
 "use client";
 import { getMediaKeys, mediaSourceFields } from "@/lib/media-model";
+import { ContentActions } from "@/components/moderation/content-actions";
+import { targetPaths } from "@/lib/moderation";
 import { useState } from "react";
 import {
   collection,
@@ -154,7 +156,17 @@ export function MediaCommunity({ media }: { media: MediaItem }) {
               key={review.id}
               className="bg-card border rounded-2xl p-5 space-y-3"
             >
-              <Author userId={review.userId} />
+              <div className="flex items-start justify-between gap-2">
+                <Author userId={review.userId} />
+                <ContentActions
+                  target={{
+                    type: "review",
+                    path: targetPaths.review(review.id),
+                    ownerId: review.userId,
+                    preview: review.content,
+                  }}
+                />
+              </div>
               <p className="whitespace-pre-wrap break-words">
                 {review.content}
               </p>

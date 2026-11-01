@@ -1,14 +1,50 @@
-# Deployment and data preservation
+# Deployment
 
-Run commands inside YOMLS/ (the nested application folder). The outer firebase.json points to these canonical rules.
+YML runs as a Next.js app on **Netlify**, with data, auth and security rules in **Firebase** (project `studio-9388897099-862fb`).
 
-1. Back up Firestore before a migration. Use a maintenance window: the old client writes likes without updating counts, so it must not remain writable while counts are reconciled.
-2. Configure TMDB_API_KEY, RAWG_API_KEY, LASTFM_API_KEY and GIF_API_KEY on the server. Media/GIF credentials are now server-only; the local environment names were migrated from NEXT_PUBLIC variants. Firebase Web SDK configuration is intentionally public.
-3. Run `node scripts/backfill.cjs --project=YOUR_PROJECT` with Application Default Credentials for a read-only summary. Review it; append `--apply` to reconcile post counts and create owner-indexed likes. It preserves original posts and like records. It archives legacy email fields privately before removing them from public profiles. It fills missing timestamps with updatedAt or the Unix epoch, never an invented creation date.
-4. Deploy Firestore rules and indexes with the Firebase CLI to your intended project. Do not deploy the old outer firestore.rules. Publish the new app together with the new rules. Compound indexes: posts(userId, createdAt descending), posts(taggedMediaKeys array, createdAt descending), reviews(mediaKey, updatedAt descending).
-5. Verify Firebase authorized domains for sign-in and verification email return URLs. Production mail delivery and Google login depend on Firebase console settings.
-6. Run the guest and signed-in journeys on the deployed environment.
+## 1. Environment variables (Netlify)
 
-Privacy defaults are private for both existing and new collections. Users opt into public likes/collections in Settings. Old ratings remain in private user collections and are not silently published; new ratings are explicitly community ratings. Legacy TV records cannot reliably be classified as anime without provider metadata. Reopening a title resolves its current domain type; do not rewrite ambiguous records based only on titles.
+Netlify → **Site configuration → Environment variables**. Add these with the scope set to **Builds and Functions**:
 
-Testing uses Firebase's real local emulators, not fake application data services. `npm test` runs pure logic tests; `npm run test:rules` starts an isolated demo Firestore instance. For browser testing start auth and firestore emulators with project demo-yml, run `node scripts/seed-emulator.cjs`, and start Next with NEXT_PUBLIC_USE_FIREBASE_EMULATORS=true. Test accounts use alice/bob/cara@example.test and YmlTest123! and exist only locally. Never enable that flag for production.
+| Variable | Where to get it | Needed for |
+|---|---|---|
+| `TMDB_API_KEY` | themoviedb.org → Settings → API | Movies, TV, anime |
+| `RAWG_API_KEY` | rawg.io/apidocs | Games |
+| `LASTFM_API_KEY` | last.fm/api/account/create | Music |
+| `GIF_API_KEY` | developers.giphy.com → Create an API app | GIF search |
+| `GEMINI_API_KEY` | aistudio.google.com/app/apikey | AI recommendations |
+| `RECOMMENDATION_AI_PROVIDER` | `gemini` | AI recommendations |
+
+After adding or changing variables, trigger a new deploy (**Deploys → Trigger deploy**).
+
+**Never** set `NEXT_PUBLIC_USE_FIREBASE_EMULATORS` in production.
+
+## 2. Firebase settings
+
+1. **Authentication → Settings → Authorized domains:** add the Netlify domain (e.g. `your-site.netlify.app`). Without this, sign-in from the live site fails.
+2. **Deploy rules and indexes** from your computer:
+   ```bash
+   npx firebase login
+   npx firebase deploy --only firestore:rules,firestore:indexes --project studio-9388897099-862fb
+   ```
+   The new `reports (status, createdAt)` index takes a few minutes to build. Until then, the reports queue shows an "index building" message.
+3. **Create the first superadmin:** see the README section "Making the first superadmin".
+
+## 3. Before deploying rule changes
+
+Run the rule tests locally first. They need Java for the emulator:
+
+```bash
+npm run test:rules
+```
+
+## 4. Smoke test after deploy
+
+- Guest: landing page, feed, search across all five categories.
+- Member: sign up, post with an image and a GIF, like, comment, rate, review.
+- Report a post from a second account, then resolve it from **Admin → Reports**.
+- Superadmin: grant admin to an account, then check **Admin → Audit log**.
+
+## Data migrations (historical)
+
+`scripts/backfill.cjs` reconciles like counts and legacy fields. It defaults to a dry run; add `--apply` to write. Back up Firestore first. The 2026-09 production migrations recorded in `ENGINEERING-REPORT.md` are already applied.

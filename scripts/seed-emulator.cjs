@@ -79,8 +79,24 @@ const db = getFirestore();
         updatedAt: Timestamp.now(),
       });
   }
+  // Moderation demo: alice is superadmin, bob is admin, cara has been reported.
+  await db.doc("roles/alice").set({ role: "superadmin" });
+  await db
+    .doc("roles/bob")
+    .set({ role: "admin", grantedBy: "alice", grantedAt: Timestamp.now() });
+  await db.doc("reports/bob__post__posts~cara-post").set({
+    reporterId: "bob",
+    targetType: "post",
+    targetPath: "posts/cara-post",
+    targetOwnerId: "cara",
+    reason: "spam",
+    details: "Sample report for the moderation demo.",
+    preview: "Planning my next anime watch.",
+    status: "open",
+    createdAt: Timestamp.now(),
+  });
   console.log(
-    "Seeded local emulator users alice, bob, cara and sample public content.",
+    "Seeded local emulator users alice (superadmin), bob (admin), cara, sample content and one open report.",
   );
 })().catch((error) => {
   console.error(error);

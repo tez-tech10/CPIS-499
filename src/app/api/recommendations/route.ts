@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { clientKey, createRateLimiter, tooManyRequests } from "@/lib/rate-limit";
 import { getRecommendations } from "@/lib/recommendations/server";
 import {
   RecommendationRequestError,
@@ -8,7 +9,12 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+// AI calls cost money: 10 per minute per client.
+const rateLimit = createRateLimiter(10, 60_000);
+
 export async function GET(request: NextRequest) {
+  const limited = rateLimit(clientKey(request));
+  if (!limited.allowed) return tooManyRequests(limited.retryAfter);
   const headers = {
     "Cache-Control": "private, no-store",
     Vary: "Authorization",

@@ -1,11 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
+import { clientKey, createRateLimiter, tooManyRequests } from "@/lib/rate-limit";
 import {
   getMediaDetails,
   searchMedia,
   type SearchCategory,
 } from "@/lib/media-provider";
 
+// 60 searches per minute per client: plenty for typing, blocks scraping.
+const rateLimit = createRateLimiter(60, 60_000);
+
 export async function GET(request: NextRequest) {
+  const limited = rateLimit(clientKey(request));
+  if (!limited.allowed) return tooManyRequests(limited.retryAfter);
   const params = request.nextUrl.searchParams;
   const category = params.get("category") || "all";
   const type = params.get("type");
