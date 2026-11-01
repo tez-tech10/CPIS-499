@@ -69,7 +69,7 @@ function seeded(seed: number) {
 }
 
 const PEOPLE: [string, string][] = [
-  ["Ibrahim (you)", "ibrahim"], ["Sara Alharbi", "sara.reads"], ["Omar Khalid", "omar_plays"],
+  ["You (Superadmin)", "you"], ["Sara Alharbi", "sara.reads"], ["Omar Khalid", "omar_plays"],
   ["Lina Haddad", "lina.h"], ["Yousef Nasser", "yousef.films"], ["Maya Rahman", "maya_anime"],
   ["Khalid Aldossary", "kd.games"], ["Noura Alqahtani", "noura.watches"], ["Fahad Alotaibi", "fahad_ftw"],
   ["Reem Saleh", "reem.s"], ["Hassan Ali", "hassan.cinema"], ["Dana Omar", "dana_listens"],

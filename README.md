@@ -109,6 +109,15 @@ flowchart LR
 | **Admin** | Everything in the admin panel: reports queue, remove content, suspend or unsuspend members, view private posts that were reported |
 | **Superadmin** | Everything an admin can do, plus grant or revoke admins and read the audit log. Cannot be created, edited or removed from inside the app |
 
+### Demo admin panel (no database setup)
+
+`/admin-demo` shows the full admin dashboard on **sample data**, behind a password checked on the server:
+
+- Set `ADMIN_DEMO_PASSWORD` (8+ characters) in the server environment, then redeploy.
+- The password is compared in constant time, attempts are limited to 5 per minute, and a successful login sets a signed, `HttpOnly`, `SameSite=Strict` session cookie for 8 hours. The sample data is only sent after login.
+- Every action (remove content, suspend, grant admin, resolve or dismiss) works on screen and is recorded in the audit log, but nothing touches the live database. A clear "Demo mode" banner says so.
+- Code: `src/app/admin-demo/`, `src/app/api/admin-demo/route.ts`, `src/lib/admin-demo/`, `src/components/admin-demo/`.
+
 ### Making the first superadmin
 
 1. Sign up in the app, then open **Firebase console → Authentication** and copy your **User UID**.

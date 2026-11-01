@@ -67,3 +67,39 @@ test("sample data is identical on every demo and ends today", () => {
   const ids = new Set(a.members.map((member) => member.id));
   assert.ok(a.reports.every((r) => ids.has(r.reporterId) && ids.has(r.targetOwnerId)), "reports reference real sample members");
 });
+
+const { demoReducer, initialDemoState } = require("../src/lib/admin-demo/demo-state.ts");
+const start = () => initialDemoState(buildDemoDataset(now));
+
+test("every simulated action writes exactly one audit entry", () => {
+  let s = start();
+  const before = s.audit.length;
+  s = demoReducer(s, { type: "remove-content", reportId: "r1", note: "Spam" });
+  s = demoReducer(s, { type: "dismiss", reportId: "r6", note: "" });
+  s = demoReducer(s, { type: "grant-admin", memberId: "m5" });
+  assert.equal(s.audit.length, before + 3);
+  assert.equal(s.audit[0].action, "admin_granted");
+  assert.equal(s.reports.find((r) => r.id === "r1").status, "resolved");
+  assert.equal(s.reports.find((r) => r.id === "r1").contentRemoved, true);
+});
+
+test("demo follows the real rules: no suspending yourself or staff, no removing a superadmin", () => {
+  const s = start();
+  assert.equal(demoReducer(s, { type: "suspend", memberId: "m0", reason: "x" }), s, "yourself");
+  assert.equal(demoReducer(s, { type: "suspend", memberId: "m2", reason: "x" }), s, "an admin");
+  assert.equal(demoReducer(s, { type: "suspend", memberId: "m5", reason: "  " }), s, "a reason is required");
+  assert.equal(demoReducer(s, { type: "revoke-admin", memberId: "m0" }), s, "superadmin stays");
+  const suspended = demoReducer(s, { type: "suspend", memberId: "m5", reason: "Spam" });
+  assert.equal(suspended.members.find((m) => m.id === "m5").suspended.reason, "Spam");
+  assert.equal(demoReducer(suspended, { type: "grant-admin", memberId: "m5" }), suspended, "suspended members can't become admin");
+});
+
+test("a simulated report arrives open; closed reports can be reopened; reset restores the data", () => {
+  let s = start();
+  s = demoReducer(s, { type: "simulate-report" });
+  assert.equal(s.reports[0].status, "open");
+  s = demoReducer(s, { type: "reopen", reportId: "r9" });
+  assert.equal(s.reports.find((r) => r.id === "r9").status, "open");
+  const fresh = demoReducer(s, { type: "reset", data: buildDemoDataset(now) });
+  assert.deepEqual(fresh, start());
+});
