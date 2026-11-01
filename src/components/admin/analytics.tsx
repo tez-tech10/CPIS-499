@@ -242,10 +242,10 @@ function ChartCard({
   );
 }
 
-function DailyBars({ data, label }: { data: { day: string; count: number }[]; label: string }) {
+export function DailyBars({ data, label }: { data: { day: string; count: number }[]; label: string }) {
   return (
     <ChartContainer config={seriesConfig(label)} className="h-48 w-full">
-      <BarChart data={data} margin={{ left: -20, right: 4, top: 4 }}>
+      <BarChart data={data} margin={{ left: -6, right: 4, top: 4 }}>
         <CartesianGrid vertical={false} strokeOpacity={0.4} />
         <XAxis dataKey="day" tickLine={false} axisLine={false} minTickGap={24} fontSize={11} />
         <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={40} fontSize={11} />
@@ -256,7 +256,7 @@ function DailyBars({ data, label }: { data: { day: string; count: number }[]; la
   );
 }
 
-function CategoryBars({
+export function CategoryBars({
   data,
   dataKey,
   label,

@@ -37,11 +37,16 @@ export default function AdminPage() {
             ? "Your account doesn't have admin access."
             : "Sign in with a moderator account to continue."}
         </p>
-        <Button asChild>
-          <Link href={user ? "/feed" : "/auth/login"}>
-            {user ? "Back to feed" : "Sign in"}
-          </Link>
-        </Button>
+        <div className="flex flex-wrap justify-center gap-2">
+          <Button asChild>
+            <Link href={user ? "/feed" : "/auth/login"}>
+              {user ? "Back to feed" : "Sign in"}
+            </Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href="/admin-demo">Open the demo admin panel</Link>
+          </Button>
+        </div>
       </div>
     );
   } else {

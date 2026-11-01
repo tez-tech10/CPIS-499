@@ -13,6 +13,7 @@ Netlify → **Site configuration → Environment variables**. Add these with the
 | `GIF_API_KEY` | developers.giphy.com → Create an API app | GIF search |
 | `GEMINI_API_KEY` | aistudio.google.com/app/apikey | AI recommendations |
 | `RECOMMENDATION_AI_PROVIDER` | `gemini` | AI recommendations |
+| `ADMIN_DEMO_PASSWORD` | A password you choose (8+ characters) | Demo admin panel at `/admin-demo` |
 
 After adding or changing variables, trigger a new deploy (**Deploys → Trigger deploy**).
 
