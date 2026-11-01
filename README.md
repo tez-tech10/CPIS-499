@@ -17,7 +17,7 @@ CPIS-499 Graduation Project · King Abdulaziz University
 | **Profiles** | Avatar, cover, bio, followers/following, and per-member privacy for posts, likes and lists |
 | **AI recommendations** | "Picks for you", based on your ratings, library and stated interests |
 | **Reporting** | Report any post, comment, reply, review or profile, privately |
-| **Admin panel** | Moderators review reports, remove content and suspend members. Superadmins manage moderators and read the audit log |
+| **Admin dashboard** | Analytics charts (sign-ups, posts, reviews, reports, most discussed titles). Moderators review reports, remove content and suspend members. Superadmins manage moderators and read the audit log |
 
 ## Tech stack
 
@@ -26,7 +26,7 @@ CPIS-499 Graduation Project · King Abdulaziz University
 | Frontend | Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, shadcn/ui |
 | Auth & database | Firebase Authentication, Cloud Firestore, Cloud Storage |
 | Server | Next.js API routes (serverless functions) |
-| External data | TMDB (movies, TV, anime), RAWG (games), Last.fm (music), Giphy (GIFs) |
+| External data | TMDB (movies, TV, anime), RAWG (games), Apple iTunes Search (music, no key needed), Giphy (GIFs) |
 | AI | Google Gemini (OpenAI supported as an alternative) |
 | Hosting | Netlify (app) + Firebase (data) |
 
@@ -53,7 +53,7 @@ flowchart LR
     subgraph External["Third-party APIs"]
         T["TMDB"]
         RA["RAWG"]
-        L["Last.fm"]
+        L["iTunes"]
         GI["Giphy"]
         AI["Gemini"]
     end
@@ -186,7 +186,8 @@ src/
 └── lib/
     ├── moderation.ts     # Reports, roles, suspensions, audit log
     ├── rate-limit.ts
-    ├── media-provider.ts # TMDB / RAWG / Last.fm adapters
+    ├── media-provider.ts # TMDB / RAWG adapters
+    ├── music-provider.ts # iTunes music (keyless)
     └── recommendations/  # Candidate scoring, AI re-ranking, caching
 firestore.rules           # Security rules (the real access control)
 tests/                    # Node test runner + Firestore emulator tests

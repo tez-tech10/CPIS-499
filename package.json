@@ -9,7 +9,7 @@
     "lint": "eslint src --ext .ts,.tsx",
     "typecheck": "tsc --noEmit",
     "doctor": "npx react-doctor@latest",
-    "test": "node --test tests/core.test.cjs tests/ratings.test.cjs tests/recommendations.test.cjs tests/recommendation-server.test.cjs tests/moderation.test.cjs",
+    "test": "node --test tests/core.test.cjs tests/ratings.test.cjs tests/recommendations.test.cjs tests/recommendation-server.test.cjs tests/moderation.test.cjs tests/music.test.cjs",
     "test:rules": "firebase emulators:exec --only firestore --project demo-yml \"node --test tests/firestore.test.cjs tests/ratings-rules.test.cjs tests/moderation-rules.test.cjs\"",
     "test:auth": "node --test tests/auth.test.cjs"
   },

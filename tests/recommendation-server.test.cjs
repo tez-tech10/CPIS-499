@@ -7,7 +7,7 @@ require.extensions[".ts"] = (module, file) => module._compile(ts.transpileModule
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true },
 }).outputText, file);
 const { createTokenVerifier } = require("../src/lib/recommendations/server-auth.ts");
-const { RecommendationMemo, validateRecommendationCache, RECOMMENDATION_CACHE_TTL } = require("../src/lib/recommendations/cache.ts");
+const { RecommendationMemo, validateRecommendationCache, validateMediaSnapshot, snapshotMedia, RECOMMENDATION_CACHE_TTL } = require("../src/lib/recommendations/cache.ts");
 const { consolidateActivityDocuments, mapWithConcurrency, loadRecommendationActivity } = require("../src/lib/recommendations/activity.ts");
 const { createRecommendationService, recommendationSignature } = require("../src/lib/recommendations/server.ts");
 const { validateAiReranking, rerankRecommendationsWithAi } = require("../src/lib/recommendations/ai.ts");
@@ -199,13 +199,14 @@ function serviceFixture(overrides = {}) {
   return { service, setPrefs: (next) => { prefs = next; }, get reads() { return reads; }, get candidateCalls() { return candidateCalls; }, get aiCalls() { return aiCalls; }, writes, activityRefresh, tokens };
 }
 
-test("service builds real-candidate category rankings, stores IDs only, and reads changed dismissals immediately without another AI call", async () => {
+test("service builds real-candidate category rankings, stores display snapshots, and reads changed dismissals immediately without another AI call", async () => {
   const f = serviceFixture(); f.setPrefs({ aiEnabled: true });
   const first = await f.service("alice", "alice-token");
   assert.equal(first.categories.length, 4); assert.equal(first.engine, "ai");
   assert.ok(first.categories.every((category) => category.items.length === 8));
   assert.equal(f.writes.length, 1); assert.ok(f.writes[0].data.items.length <= 25);
-  assert.equal(JSON.stringify(f.writes[0].data).includes("poster.jpg"), false);
+  // Each saved item carries a small display snapshot, never a description.
+  assert.ok(f.writes[0].data.items.every((item) => item.media && item.media.title && item.media.description === ""));
   const dismissed = first.categories[0].items[0].candidateId;
   f.setPrefs({ aiEnabled: true, dismissedIds: [dismissed] });
   const second = await f.service("alice", "new-alice-token");
@@ -226,7 +227,7 @@ test("recommendations still use safe defaults when optional private preferences 
   assert.equal(result.categories.length, 4);
 });
 
-test("configured AI failures retry after five minutes without persisting the deterministic fallback", async () => {
+test("configured AI failures save the deterministic fallback and retry AI after thirty minutes", async () => {
   const previous = process.env.OPENAI_API_KEY;
   process.env.OPENAI_API_KEY = "server-only";
   try {
@@ -235,14 +236,14 @@ test("configured AI failures retry after five minutes without persisting the det
     f.setPrefs({ aiEnabled: true });
     const first = await f.service("alice", "a");
     assert.equal(first.categories.length, 4); assert.equal(first.engine, "deterministic");
-    assert.equal(rerankCalls, 1); assert.equal(f.candidateCalls, 4); assert.equal(f.writes.length, 0);
-    clock += 5 * 60 * 1000 - 1;
+    assert.equal(rerankCalls, 1); assert.equal(f.candidateCalls, 4); assert.equal(f.writes.length, 1);
+    clock += 30 * 60 * 1000 - 1;
     await f.service("alice", "a");
-    assert.equal(rerankCalls, 1); assert.equal(f.candidateCalls, 4); assert.equal(f.writes.length, 0);
+    assert.equal(rerankCalls, 1); assert.equal(f.candidateCalls, 4);
     clock += 2;
     const retried = await f.service("alice", "a");
     assert.equal(retried.categories.length, 4); assert.equal(retried.engine, "deterministic");
-    assert.equal(rerankCalls, 2); assert.equal(f.candidateCalls, 8); assert.equal(f.writes.length, 0);
+    assert.equal(rerankCalls, 2); assert.equal(f.candidateCalls, 8); assert.equal(f.writes.length, 2);
   } finally {
     if (previous === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previous;
   }
@@ -526,7 +527,7 @@ test("AI provider and model changes invalidate ranking caches without exposing c
   }
 });
 
-test("configured Gemini failures recover after five minutes without persisting fallback rankings", async () => {
+test("configured Gemini failures are retried after thirty minutes while the fallback stays saved", async () => {
   const previousKey = process.env.GEMINI_API_KEY, previousProvider = process.env.RECOMMENDATION_AI_PROVIDER;
   process.env.GEMINI_API_KEY = "server-only";
   process.env.RECOMMENDATION_AI_PROVIDER = "gemini";
@@ -535,15 +536,28 @@ test("configured Gemini failures recover after five minutes without persisting f
     const fixture = serviceFixture({ now: () => clock, rerank: async items => { calls++; return { items, usedAi: false }; } });
     fixture.setPrefs({ aiEnabled: true });
     await fixture.service("alice", "a");
-    clock += 5 * 60 * 1000 - 1;
+    assert.equal(fixture.writes.length, 1);
+    clock += 30 * 60 * 1000 - 1;
     await fixture.service("alice", "a");
     assert.equal(calls, 1);
     clock += 2;
     await fixture.service("alice", "a");
     assert.equal(calls, 2);
-    assert.equal(fixture.writes.length, 0);
   } finally {
     if (previousKey === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = previousKey;
     if (previousProvider === undefined) delete process.env.RECOMMENDATION_AI_PROVIDER; else process.env.RECOMMENDATION_AI_PROVIDER = previousProvider;
   }
+});
+
+test("saved snapshots are used without provider calls; untrusted artwork is re-fetched", async () => {
+  const trusted = { ...candidate("movie", 7), imageUrl: "https://image.tmdb.org/t/p/w500/poster.jpg" };
+  const id = trusted.candidateId;
+  const stored = (media) => ({ signature: "x", generatedAt: new Date(now).toISOString(), engine: "deterministic",
+    modes: { movie: "popular" }, items: [{ candidateId: id, score: 1, reason: "Popular on its media provider.", media }] });
+  const valid = validateRecommendationCache(stored(snapshotMedia(trusted)), "x", now);
+  assert.ok(validateMediaSnapshot(valid.items[0].media, id), "TMDB artwork is trusted");
+  assert.equal(validateMediaSnapshot({ ...snapshotMedia(trusted), imageUrl: "https://evil.test/x.jpg" }, id), null);
+  assert.equal(validateMediaSnapshot({ ...snapshotMedia(trusted), imageUrl: "javascript:alert(1)" }, id), null);
+  assert.equal(validateMediaSnapshot(snapshotMedia(trusted), "tmdb:movie:999"), null, "identity must match the ID");
+  assert.equal(validateMediaSnapshot({ ...snapshotMedia(trusted), title: "" }, id), null);
 });

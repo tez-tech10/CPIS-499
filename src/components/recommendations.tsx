@@ -4,6 +4,13 @@ import Link from "next/link";
 import { doc, runTransaction, serverTimestamp } from "firebase/firestore";
 import { useFirestore, useUser } from "@/firebase";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { HelpCircle, Sparkles, SlidersHorizontal } from "lucide-react";
 import { mediaLabels, type MediaType } from "@/lib/media-model";
 import { useRecommendations } from "@/hooks/use-recommendations";
 import { useToast } from "@/hooks/use-toast";
@@ -133,10 +140,18 @@ export function Recommendations() {
           }}
         />
       )}
-      {loading && (
-        <p role="status" className="text-muted-foreground">
-          Finding titles for you…
-        </p>
+      {loading && !categories.length && (
+        <div role="status" aria-label="Finding titles for you" className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          {Array.from({ length: 6 }, (_, index) => (
+            <div key={index} className="rounded-2xl border bg-card overflow-hidden animate-pulse">
+              <div className="aspect-[2/3] bg-secondary" />
+              <div className="p-3 space-y-2">
+                <div className="h-4 w-3/4 rounded bg-secondary" />
+                <div className="h-3 w-1/2 rounded bg-secondary" />
+              </div>
+            </div>
+          ))}
+        </div>
       )}
       {error && <p role="alert">{error}</p>}
 
@@ -160,13 +175,25 @@ export function Recommendations() {
               </Button>
             ))}
           </div>
-          <p className="text-sm text-muted-foreground">
-            {activeCategory?.mode === "popular"
-              ? "Popular picks to explore. Rate titles or choose interests to make them yours."
-              : activeCategory?.mode === "onboarding"
-                ? "Picks based on the genres you selected."
-                : "Recommended for you from your ratings, favorites and lists."}
-          </p>
+          <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+            {data?.engine === "ai" ? (
+              <Badge className="gap-1">
+                <Sparkles className="size-3" /> AI-ranked
+              </Badge>
+            ) : (
+              <Badge variant="secondary" className="gap-1">
+                <SlidersHorizontal className="size-3" /> Matched to your taste
+              </Badge>
+            )}
+            <span>
+              {activeCategory?.mode === "popular"
+                ? "Popular picks to explore. Rate titles or choose interests to make them yours."
+                : activeCategory?.mode === "onboarding"
+                  ? "Picks based on the genres you selected."
+                  : "Recommended for you from your ratings, favorites and lists."}
+            </span>
+            <HowRecommendationsWork />
+          </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
             {visibleRecommendations.map((recommendation) => (
               <article
@@ -230,5 +257,48 @@ export function Recommendations() {
         </p>
       )}
     </section>
+  );
+}
+
+/** Plain-language explanation of the recommendation pipeline. */
+function HowRecommendationsWork() {
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button variant="link" size="sm" className="h-auto gap-1 p-0">
+          <HelpCircle className="size-4" /> How are these chosen?
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-80 text-sm space-y-3" align="start">
+        <p className="font-semibold">How YML picks titles for you</p>
+        <ol className="list-decimal space-y-1.5 pl-4 text-muted-foreground">
+          <li>
+            We read your <b>ratings, lists, favorites, reviews and likes</b>.
+            High ratings and favorites count most; dropped titles count
+            against a genre.
+          </li>
+          <li>
+            That becomes a <b>genre profile</b> for each category. New members
+            start from the genres they pick.
+          </li>
+          <li>
+            We fetch <b>real titles</b> from TMDB (movies, TV, anime) and RAWG
+            (games) in your top genres.
+          </li>
+          <li>
+            Each title is <b>scored</b> on genre match, audience rating
+            (only with enough votes), popularity and freshness. Titles you
+            have already seen or dismissed are skipped.
+          </li>
+          <li>
+            When enabled, <b>AI may reorder</b> the top picks. It cannot add
+            titles, and it never sees your name, email or reviews.
+          </li>
+        </ol>
+        <p className="text-xs text-muted-foreground">
+          Each card says why it was picked. Use “Not interested” to teach it.
+        </p>
+      </PopoverContent>
+    </Popover>
   );
 }

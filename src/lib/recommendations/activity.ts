@@ -41,7 +41,7 @@ export const ACTIVITY_READ_LIMITS = {
   ratings: 120,
   reviews: 30,
   likes: 20,
-  metadata: 60,
+  metadata: 20,
 } as const;
 
 export interface ActivitySnapshot {
@@ -258,17 +258,22 @@ export async function loadRecommendationActivity(
       reviews,
       posts,
     );
+    // Saved list/rating records usually already carry genres and artwork, so
+    // only incomplete records are looked up — at most the 20 most recent.
+    let lookups = 0;
+    const needsLookup = consolidated.map(
+      (activity) =>
+        activity.media.type !== "music" &&
+        (!activity.media.genres.length || !activity.media.imageUrl) &&
+        lookups++ < ACTIVITY_READ_LIMITS.metadata,
+    );
     const activities = await mapWithConcurrency(
       consolidated,
-      4,
+      6,
       async (activity, index) => {
-        // Metadata is shared between users, capped, and fetched only for the most
-        // recent 60 distinct titles. All loaded identities still remain exclusions.
-        if (
-          index >= ACTIVITY_READ_LIMITS.metadata ||
-          activity.media.type === "music"
-        )
-          return activity;
+        // Metadata is shared between users and capped. All loaded identities
+        // still remain exclusions, even when no lookup is made.
+        if (!needsLookup[index]) return activity;
         try {
           const media = await metadataMemo.getOrCreate(
             getCandidateId(activity.media),

@@ -5,6 +5,7 @@ import {
   type MediaItem,
 } from "./media-model";
 import type { MediaType } from "./media-model";
+import { discoverMusic, getMusicDetails, searchMusic } from "./music-provider";
 import { RECOMMENDATION_LIMITS } from "./recommendations/model";
 export type { MediaType, MediaItem } from "./media-model";
 
@@ -16,7 +17,6 @@ export function getUserMediaDocId(media: Pick<MediaItem, "id" | "type">) {
 
 const TMDB_API_KEY = process.env.TMDB_API_KEY || "";
 const RAWG_API_KEY = process.env.RAWG_API_KEY || "";
-const LASTFM_API_KEY = process.env.LASTFM_API_KEY || "";
 
 // Shared provider metadata is useful in search, details, and recommendations.
 function normalizeRawgMedia(item: any): MediaItem {
@@ -49,35 +49,6 @@ async function fetchJson(url: string, providerName: string) {
   }
 }
 
-function asArray<T>(value: T | T[] | undefined): T[] {
-  if (!value) return [];
-  return Array.isArray(value) ? value : [value];
-}
-
-function getLastFmImage(images: any[] | undefined) {
-  const image =
-    images?.find((item) => item.size === "extralarge") ||
-    images?.find((item) => item["#text"]);
-  return image?.["#text"] || "";
-}
-
-function createMusicId(trackName: string, artistName: string) {
-  return `${encodeURIComponent(artistName)}::${encodeURIComponent(trackName)}`;
-}
-
-function parseMusicId(id: string) {
-  if (id.includes("::")) {
-    const [artistName, trackName] = id.split("::");
-    return {
-      artistName: decodeURIComponent(artistName || ""),
-      trackName: decodeURIComponent(trackName || ""),
-    };
-  }
-
-  const [trackName, artistName] = id.split("-");
-  return { trackName: trackName || "", artistName: artistName || "" };
-}
-
 export const searchMedia = async (
   query: string,
   category: SearchCategory = "all",
@@ -99,15 +70,22 @@ export const searchMedia = async (
       throw new Error("Media search is unavailable.");
     return available;
   }
+  // Music comes from iTunes (no key needed); see music-provider.ts.
+  if (category === "music") {
+    try {
+      return await searchMusic(query);
+    } catch {
+      throw new Error("Music search is unavailable. Please try again.");
+    }
+  }
   if (
     (["movie", "tv", "anime"].includes(category) && !TMDB_API_KEY) ||
-    (category === "game" && !RAWG_API_KEY) ||
-    (category === "music" && !LASTFM_API_KEY)
+    (category === "game" && !RAWG_API_KEY)
   )
     throw new Error("Media provider is not configured.");
 
   try {
-    const [tmdbData, rawgData, lastfmData] = await Promise.all([
+    const [tmdbData, rawgData] = await Promise.all([
       TMDB_API_KEY &&
       (category === "movie" || category === "tv" || category === "anime")
         ? fetchJson(
@@ -121,15 +99,8 @@ export const searchMedia = async (
             "RAWG",
           )
         : null,
-      LASTFM_API_KEY && category === "music"
-        ? fetchJson(
-            `https://ws.audioscrobbler.com/2.0/?method=track.search&track=${encodeURIComponent(query)}&api_key=${LASTFM_API_KEY}&format=json&limit=10`,
-            "Last.fm",
-          )
-        : null,
     ]);
 
-    if (lastfmData?.error) throw new Error("Music search is unavailable.");
     const tmdbResults: MediaItem[] = (tmdbData?.results || [])
       .filter(
         (item: any) => item.media_type === "movie" || item.media_type === "tv",
@@ -139,25 +110,7 @@ export const searchMedia = async (
 
     const rawgResults: MediaItem[] = (rawgData?.results || []).map(normalizeRawgMedia);
 
-    const lastfmResults: MediaItem[] = asArray<any>(
-      lastfmData?.results?.trackmatches?.track,
-    ).map((item) => ({
-      id: createMusicId(item.name, item.artist),
-      title: `${item.name} - ${item.artist}`,
-      type: "music",
-      source: "lastfm",
-      sourceMediaType: "music",
-      sourceId: createMusicId(
-        item.name,
-        typeof item.artist === "string" ? item.artist : item.artist?.name || "",
-      ),
-      description: `Artist: ${item.artist}`,
-      imageUrl: getLastFmImage(item.image),
-      year: undefined,
-      genres: ["Music"],
-    }));
 
-    if (category === "music") return lastfmResults.slice(0, 20);
     if (category === "game") return rawgResults.slice(0, 20);
     if (category === "movie" || category === "tv" || category === "anime")
       return tmdbResults.slice(0, 20);
@@ -165,7 +118,6 @@ export const searchMedia = async (
     return [
       ...tmdbResults.slice(0, 10),
       ...rawgResults.slice(0, 5),
-      ...lastfmResults.slice(0, 5),
     ];
   } catch (error) {
     throw new Error("Media search is unavailable. Please try again.");
@@ -204,32 +156,7 @@ export const getMediaDetails = async (
       return normalizeRawgMedia(item);
     }
 
-    if (type === "music") {
-      if (!LASTFM_API_KEY) return null;
-      const { trackName, artistName } = parseMusicId(id);
-      const data = await fetchJson(
-        `https://ws.audioscrobbler.com/2.0/?method=track.getInfo&api_key=${LASTFM_API_KEY}&artist=${encodeURIComponent(artistName)}&track=${encodeURIComponent(trackName)}&format=json`,
-        "Last.fm",
-      );
-      const item = data?.track;
-      if (!item) return null;
-      return {
-        id,
-        title: `${item.name} - ${item.artist?.name || artistName}`,
-        type: "music",
-        source: "lastfm",
-        sourceMediaType: "music",
-        sourceId: createMusicId(
-          item.name,
-          typeof item.artist === "string"
-            ? item.artist
-            : item.artist?.name || "",
-        ),
-        description: item.wiki?.summary || `Track by ${item.artist?.name}`,
-        imageUrl: getLastFmImage(item.album?.image),
-        genres: item.toptags?.tag?.map((t: any) => t.name) || ["Music"],
-      };
-    }
+    if (type === "music") return await getMusicDetails(id);
 
     return null;
   } catch (error) {
@@ -265,30 +192,7 @@ export async function discoverMedia(
     );
     return (data.results || []).map(normalizeRawgMedia);
   }
-  if (category === "music") {
-    if (!LASTFM_API_KEY) throw new Error("Music is not configured.");
-    const data = await fetchJson(
-      "https://ws.audioscrobbler.com/2.0/?method=chart.gettoptracks&api_key=" +
-        LASTFM_API_KEY +
-        "&format=json&limit=20",
-      "Last.fm",
-    );
-    if (data.error) throw new Error("Music is unavailable.");
-    return asArray<any>(data.tracks?.track).map((item) => ({
-      id: createMusicId(item.name, item.artist.name),
-      type: "music",
-      source: "lastfm",
-      sourceMediaType: "music",
-      sourceId: createMusicId(
-        item.name,
-        typeof item.artist === "string" ? item.artist : item.artist?.name || "",
-      ),
-      title: item.name + " - " + item.artist.name,
-      description: "",
-      imageUrl: getLastFmImage(item.image),
-      genres: [],
-    }));
-  }
+  if (category === "music") return discoverMusic();
   if (!TMDB_API_KEY) throw new Error("Movies and shows are not configured.");
   const endpoint = category === "movie" ? "movie" : "tv";
   const filters =
