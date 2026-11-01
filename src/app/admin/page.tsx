@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Flag, LayoutDashboard, ScrollText, ShieldAlert, Users } from "lucide-react";
+import { BarChart3, Flag, LayoutDashboard, ScrollText, ShieldAlert, Users } from "lucide-react";
 import { useUser } from "@/firebase";
 import { MainNav } from "@/components/layout/main-nav";
 import { Button } from "@/components/ui/button";
@@ -11,10 +11,11 @@ import { AdminOverview } from "@/components/admin/overview";
 import { ReportsQueue } from "@/components/admin/reports-queue";
 import { MembersPanel } from "@/components/admin/members";
 import { AuditLog } from "@/components/admin/audit-log";
+import { AdminAnalytics } from "@/components/admin/analytics";
 import { RoleBadge } from "@/components/admin/shared";
 import { useStaffRole } from "@/hooks/use-moderation";
 
-type Section = "overview" | "reports" | "members" | "audit";
+type Section = "overview" | "analytics" | "reports" | "members" | "audit";
 
 export default function AdminPage() {
   const { user, isUserLoading } = useUser();
@@ -54,6 +55,9 @@ export default function AdminPage() {
           <TabsTrigger value="overview" className="gap-2">
             <LayoutDashboard className="size-4" /> Overview
           </TabsTrigger>
+          <TabsTrigger value="analytics" className="gap-2">
+            <BarChart3 className="size-4" /> Analytics
+          </TabsTrigger>
           <TabsTrigger value="reports" className="gap-2">
             <Flag className="size-4" /> Reports
           </TabsTrigger>
@@ -68,6 +72,9 @@ export default function AdminPage() {
         </TabsList>
         <TabsContent value="overview">
           <AdminOverview onOpenReports={() => setSection("reports")} />
+        </TabsContent>
+        <TabsContent value="analytics">
+          <AdminAnalytics />
         </TabsContent>
         <TabsContent value="reports">
           <ReportsQueue />
