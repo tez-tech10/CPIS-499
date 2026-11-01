@@ -1,0 +1,20 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/api/media/route": "/api/media",
+  "/api/gifs/route": "/api/gifs",
+  "/api/recommendations/route": "/api/recommendations",
+  "/auth/login/page": "/auth/login",
+  "/auth/verify/page": "/auth/verify",
+  "/auth/signup/page": "/auth/signup",
+  "/lists/page": "/lists",
+  "/people/page": "/people",
+  "/media/[type]/[id]/page": "/media/[type]/[id]",
+  "/posts/[id]/page": "/posts/[id]",
+  "/profile/[uid]/followers/page": "/profile/[uid]/followers",
+  "/page": "/",
+  "/search/page": "/search",
+  "/profile/[uid]/page": "/profile/[uid]",
+  "/settings/page": "/settings",
+  "/profile/[uid]/following/page": "/profile/[uid]/following",
+  "/feed/page": "/feed"
+}
