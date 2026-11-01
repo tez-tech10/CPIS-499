@@ -57,3 +57,18 @@ test("client reasons match the reasons allowed by the security rules", () => {
   const allowed = match[1].split(",").map((s) => s.trim().replace(/'/g, ""));
   assert.deepEqual(Object.keys(REPORT_REASONS).sort(), allowed.sort());
 });
+
+test("rate limiter allows a burst, blocks the excess, then resets", () => {
+  const { createRateLimiter } = require("../src/lib/rate-limit.ts");
+  let clock = 0;
+  const check = createRateLimiter(3, 1000, () => clock);
+  assert.equal(check("a").allowed, true);
+  assert.equal(check("a").allowed, true);
+  assert.equal(check("a").allowed, true);
+  const blocked = check("a");
+  assert.equal(blocked.allowed, false);
+  assert.equal(blocked.retryAfter, 1);
+  assert.equal(check("b").allowed, true, "other clients are unaffected");
+  clock = 1000;
+  assert.equal(check("a").allowed, true, "window resets");
+});
