@@ -30,6 +30,8 @@ import { useRequireAuthentication } from "@/components/auth-required";
 import { useToast } from "@/hooks/use-toast";
 import { toggleLike } from "@/lib/social-actions";
 import type { SocialPost, PostComment } from "@/lib/social";
+import { ContentActions } from "@/components/moderation/content-actions";
+import { targetPaths } from "@/lib/moderation";
 
 export function PostCard({
   post,
@@ -79,14 +81,24 @@ export function PostCard({
     <article className="rounded-3xl border bg-card p-5 sm:p-6 space-y-4 shadow-sm">
       <div className="flex justify-between gap-3">
         <Author userId={post.userId} />
-        <Link
-          href={"/posts/" + post.id}
-          className="text-xs text-muted-foreground"
-        >
-          {post.createdAt
-            ?.toDate?.()
-            .toLocaleDateString("en-US", { timeZone: "UTC" }) || "Just now"}
-        </Link>
+        <div className="flex items-start gap-1">
+          <Link
+            href={"/posts/" + post.id}
+            className="text-xs text-muted-foreground pt-2"
+          >
+            {post.createdAt
+              ?.toDate?.()
+              .toLocaleDateString("en-US", { timeZone: "UTC" }) || "Just now"}
+          </Link>
+          <ContentActions
+            target={{
+              type: "post",
+              path: targetPaths.post(post.id),
+              ownerId: post.userId,
+              preview: post.content,
+            }}
+          />
+        </div>
       </div>
       <p className="whitespace-pre-wrap break-words">{post.content}</p>
       {!!post.taggedMedia?.length && (
@@ -230,6 +242,7 @@ function CommentThread({
             key={comment.id}
             comment={comment}
             postId={postId}
+            parentCommentId={commentId}
             reply={!!commentId}
             onDelete={async () => {
               try {
@@ -255,11 +268,13 @@ function CommentThread({
 function Comment({
   comment,
   postId,
+  parentCommentId,
   reply,
   onDelete,
 }: {
   comment: PostComment;
   postId: string;
+  parentCommentId?: string;
   reply: boolean;
   onDelete: () => void;
 }) {
@@ -268,7 +283,26 @@ function Comment({
   const requireAuthentication = useRequireAuthentication();
   return (
     <div className="rounded-2xl bg-secondary/60 p-3 space-y-2">
-      <Author userId={comment.userId} />
+      <div className="flex items-start justify-between gap-2">
+        <Author userId={comment.userId} />
+        <ContentActions
+          target={
+            parentCommentId
+              ? {
+                  type: "reply",
+                  path: targetPaths.reply(postId, parentCommentId, comment.id),
+                  ownerId: comment.userId,
+                  preview: comment.content,
+                }
+              : {
+                  type: "comment",
+                  path: targetPaths.comment(postId, comment.id),
+                  ownerId: comment.userId,
+                  preview: comment.content,
+                }
+          }
+        />
+      </div>
       <p className="whitespace-pre-wrap break-words text-sm">
         {comment.content}
       </p>

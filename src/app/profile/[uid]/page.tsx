@@ -57,6 +57,8 @@ import { formatDistanceToNow } from "date-fns";
 import { useUser } from "@/firebase";
 import { useRequireAuthentication } from "@/components/auth-required";
 import { setFollowing } from "@/lib/social-actions";
+import { ContentActions } from "@/components/moderation/content-actions";
+import { targetPaths } from "@/lib/moderation";
 import { Library } from "@/components/library";
 import {
   LikedPosts,
@@ -607,6 +609,15 @@ export default function ProfilePage({
                         </>
                       )}
                     </Button>
+                    <ContentActions
+                      className="size-12 rounded-full"
+                      target={{
+                        type: "user",
+                        path: targetPaths.user(profileId),
+                        ownerId: profileId,
+                        preview: `${profileData.username || ""} — ${profileData.bio || ""}`,
+                      }}
+                    />
                   </>
                 )}
               </div>

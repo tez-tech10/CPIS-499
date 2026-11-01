@@ -4,10 +4,21 @@ service cloud.firestore {
   function signedIn() { return request.auth != null; }
   function owner(uid) { return signedIn() && request.auth.uid == uid; }
   function author() { return signedIn() && resource.data.userId == request.auth.uid; }
+  // --- Moderation roles -------------------------------------------------
+  // roles/{uid}.role is 'admin' or 'superadmin'. Superadmins are created only
+  // from the Firebase console, so no client can escalate to the top role.
+  function isStaff() { return signedIn() && exists(/databases/$(database)/documents/roles/$(request.auth.uid)); }
+  function isSuperadmin() { return signedIn() && get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.role == 'superadmin'; }
+  function notSuspended() { return !exists(/databases/$(database)/documents/suspensions/$(request.auth.uid)); }
+  function validReportTarget(data) {
+   return data.targetType in ['post','comment','reply','review','user']
+    && data.targetPath is string && data.targetPath.size() > 0 && data.targetPath.size() <= 400
+    && data.targetOwnerId is string && data.targetOwnerId.size() > 0 && data.targetOwnerId.size() <= 128;
+  }
   function publicLikes(uid) { return get(/databases/$(database)/documents/users/$(uid)).data.get('showLikesPublicly', true) == true; }
   function readablePost(postId) {
    let post = get(/databases/$(database)/documents/posts/$(postId)).data;
-   return owner(post.userId) || post.get('visibility','public') == 'public';
+   return owner(post.userId) || post.get('visibility','public') == 'public' || isStaff();
   }
   function validAttachment(data) {
    return !('mediaUrl' in data) || (data.mediaUrl is string && data.mediaUrl.size() <= 750000
@@ -106,8 +117,8 @@ service cloud.firestore {
    }
   }
   match /posts/{postId} {
-   allow read: if owner(resource.data.userId) || resource.data.get('visibility','public') == 'public';
-   allow create: if signedIn() && request.resource.data.userId == request.auth.uid
+   allow read: if owner(resource.data.userId) || resource.data.get('visibility','public') == 'public' || isStaff();
+   allow create: if signedIn() && request.resource.data.userId == request.auth.uid && notSuspended()
     && request.resource.data.get('visibility','public') == (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('showPostsPublicly',true) ? 'public' : 'private')
     && validAttachment(request.resource.data) && validText(request.resource.data,5000) && request.resource.data.createdAt == request.time
     && request.resource.data.get('likesCount',0) == 0
@@ -117,7 +128,7 @@ service cloud.firestore {
     && request.resource.data.get('likesCount',0) == resource.data.get('likesCount',0)
     && request.resource.data.get('visibility','public') == (getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('showPostsPublicly',true) ? 'public' : 'private')
     && request.resource.data.createdAt == resource.data.createdAt && validText(request.resource.data,5000)));
-   allow delete: if author();
+   allow delete: if author() || isStaff();
    match /likes/{uid} {
     // Never expose a raw list of liker identities. Public counts live on the post.
     allow get: if owner(uid) || publicLikes(uid);
@@ -130,29 +141,29 @@ service cloud.firestore {
    }
    match /comments/{commentId} {
     allow read: if readablePost(postId);
-    allow create: if signedIn() && request.resource.data.userId == request.auth.uid
+    allow create: if signedIn() && request.resource.data.userId == request.auth.uid && notSuspended()
      && request.resource.data.postId == postId && validText(request.resource.data,2000) && validAttachment(request.resource.data) && readablePost(postId)
      && exists(/databases/$(database)/documents/posts/$(postId));
     allow update: if author() && request.resource.data.userId == resource.data.userId
      && request.resource.data.postId == postId && validText(request.resource.data,2000) && validAttachment(request.resource.data) && readablePost(postId);
-    allow delete: if author();
+    allow delete: if author() || isStaff();
     match /replies/{replyId} {
      allow read: if readablePost(postId);
-     allow create: if signedIn() && request.resource.data.userId == request.auth.uid
+     allow create: if signedIn() && request.resource.data.userId == request.auth.uid && notSuspended()
       && request.resource.data.commentId == commentId && request.resource.data.postId == postId
       && validText(request.resource.data,2000) && validAttachment(request.resource.data) && readablePost(postId) && exists(/databases/$(database)/documents/posts/$(postId)/comments/$(commentId));
      allow update: if author() && request.resource.data.userId == resource.data.userId
       && request.resource.data.commentId == commentId && request.resource.data.postId == postId && validText(request.resource.data,2000) && validAttachment(request.resource.data) && readablePost(postId);
-     allow delete: if author();
+     allow delete: if author() || isStaff();
     }
    }
   }
   match /reviews/{reviewId} {
    allow read: if true;
-   allow create, update: if signedIn() && request.resource.data.userId == request.auth.uid
+   allow create, update: if signedIn() && request.resource.data.userId == request.auth.uid && notSuspended()
     && reviewId == request.auth.uid + '_' + request.resource.data.mediaKey
     && validText(request.resource.data,5000) && validMedia(request.resource.data);
-   allow delete: if author();
+   allow delete: if author() || isStaff();
   }
   match /communityMedia/{mediaKey}/ratings/{uid} {
    allow read: if true;
@@ -162,8 +173,72 @@ service cloud.firestore {
   }
   match /mediaItems/{id} {
    allow read: if true;
-   allow write: if signedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+   allow write: if isStaff();
   }
-  match /roles_admin/{uid} { allow get: if signedIn(); }
+
+  // --- Roles: superadmin grants/revokes admin; superadmin is console-only ---
+  match /roles/{uid} {
+   allow get: if owner(uid) || isStaff();
+   allow list: if isStaff();
+   allow create: if isSuperadmin() && uid != request.auth.uid
+    && request.resource.data.keys().hasOnly(['role','grantedBy','grantedAt'])
+    && request.resource.data.role == 'admin'
+    && request.resource.data.grantedBy == request.auth.uid
+    && request.resource.data.grantedAt == request.time
+    && exists(/databases/$(database)/documents/users/$(uid));
+   allow update: if false;
+   allow delete: if isSuperadmin() && uid != request.auth.uid && resource.data.role == 'admin';
+  }
+
+  // --- Reports: any member reports content; only staff resolve ----------
+  match /reports/{reportId} {
+   allow get: if isStaff() || (signedIn() && resource.data.reporterId == request.auth.uid);
+   allow list: if isStaff();
+   allow create: if signedIn()
+    && reportId.matches(request.auth.uid + '__.+') && reportId.size() <= 600
+    && request.resource.data.keys().hasOnly(['reporterId','targetType','targetPath','targetOwnerId','reason','details','preview','status','createdAt'])
+    && request.resource.data.reporterId == request.auth.uid
+    && request.resource.data.targetOwnerId != request.auth.uid
+    && validReportTarget(request.resource.data)
+    && request.resource.data.reason in ['spam','harassment','hate','sexual','violence','misinformation','impersonation','other']
+    && request.resource.data.get('details','') is string && request.resource.data.get('details','').size() <= 500
+    && request.resource.data.get('preview','') is string && request.resource.data.get('preview','').size() <= 300
+    && request.resource.data.status == 'open'
+    && request.resource.data.createdAt == request.time;
+   allow update: if isStaff()
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','action','resolutionNote','resolvedBy','resolvedAt'])
+    && request.resource.data.status in ['open','resolved','dismissed']
+    && request.resource.data.get('action','none') in ['none','content_removed','user_suspended']
+    && request.resource.data.get('resolutionNote','') is string && request.resource.data.get('resolutionNote','').size() <= 500
+    && request.resource.data.resolvedBy == request.auth.uid
+    && request.resource.data.resolvedAt == request.time;
+   allow delete: if isSuperadmin();
+  }
+
+  // --- Suspensions: suspended members can read but not publish ----------
+  match /suspensions/{uid} {
+   allow get: if owner(uid) || isStaff();
+   allow list: if isStaff();
+   allow create: if isStaff() && uid != request.auth.uid
+    && !exists(/databases/$(database)/documents/roles/$(uid))
+    && request.resource.data.keys().hasOnly(['reason','suspendedBy','createdAt'])
+    && request.resource.data.reason is string && request.resource.data.reason.size() > 0 && request.resource.data.reason.size() <= 500
+    && request.resource.data.suspendedBy == request.auth.uid
+    && request.resource.data.createdAt == request.time;
+   allow update: if false;
+   allow delete: if isStaff();
+  }
+
+  // --- Audit log: append-only, readable by superadmins -----------------
+  match /adminLogs/{logId} {
+   allow read: if isSuperadmin();
+   allow create: if isStaff()
+    && request.resource.data.keys().hasOnly(['actorId','action','targetPath','targetUserId','reportId','note','createdAt'])
+    && request.resource.data.actorId == request.auth.uid
+    && request.resource.data.action in ['report_resolved','report_dismissed','report_reopened','content_removed','user_suspended','user_unsuspended','admin_granted','admin_revoked']
+    && request.resource.data.get('note','') is string && request.resource.data.get('note','').size() <= 500
+    && request.resource.data.createdAt == request.time;
+   allow update, delete: if false;
+  }
  }
 }
