@@ -10,7 +10,6 @@ Netlify → **Site configuration → Environment variables**. Add these with the
 |---|---|---|
 | `TMDB_API_KEY` | themoviedb.org → Settings → API | Movies, TV, anime |
 | `RAWG_API_KEY` | rawg.io/apidocs | Games |
-| `LASTFM_API_KEY` | last.fm/api/account/create | Music |
 | `GIF_API_KEY` | developers.giphy.com → Create an API app | GIF search |
 | `GEMINI_API_KEY` | aistudio.google.com/app/apikey | AI recommendations |
 | `RECOMMENDATION_AI_PROVIDER` | `gemini` | AI recommendations |
