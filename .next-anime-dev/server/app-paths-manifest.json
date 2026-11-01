@@ -1,0 +1,7 @@
+{
+  "/media/[type]/[id]/page": "app/media/[type]/[id]/page.js",
+  "/search/page": "app/search/page.js",
+  "/auth/login/page": "app/auth/login/page.js",
+  "/lists/page": "app/lists/page.js",
+  "/feed/page": "app/feed/page.js"
+}
