@@ -200,7 +200,8 @@ export async function rerankRecommendationsWithAi(
               },
         ),
         cache: "no-store",
-        signal: AbortSignal.timeout(options.timeoutMs ?? 12000),
+        // A slow model must not hold the page: the deterministic ranking is shown instead.
+        signal: AbortSignal.timeout(options.timeoutMs ?? 6000),
       },
     );
     if (!response.ok) return fallback;

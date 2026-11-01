@@ -10,6 +10,8 @@ import {
 import {
   RecommendationMemo,
   RECOMMENDATION_CACHE_TTL,
+  snapshotMedia,
+  validateMediaSnapshot,
   validateRecommendationCache,
   type StoredRecommendationCache,
 } from "./cache";
@@ -36,6 +38,10 @@ import {
   rerankRecommendationsWithAi,
   type AiRerankingResult,
 } from "./ai";
+
+/** When AI is configured but failed, the deterministic ranking is still saved,
+ * and AI is retried at most this often (instead of on every visit). */
+export const AI_RETRY_MS = 30 * 60 * 1000;
 
 type RecommendationStore = Pick<UserActivityFirestore, "get" | "setPrivate">;
 interface Ranking {
@@ -148,9 +154,14 @@ export function createRecommendationService(
   ): Promise<Ranking | null> {
     const cache = validateRecommendationCache(record, signature, now());
     if (!cache?.items.length) return null;
-    const hydrated = await mapWithConcurrency(cache.items, 4, async (item) => {
-      const media = await hydrate(item.candidateId);
-      return media ? { ...item, media } : null;
+    // Prefer the saved display snapshot (no network). Only items without a
+    // valid snapshot, e.g. from older caches, are fetched from the provider.
+    const hydrated = await mapWithConcurrency(cache.items, 6, async (item) => {
+      const media =
+        validateMediaSnapshot(item.media, item.candidateId) ??
+        (await hydrate(item.candidateId));
+      const { candidateId, score, reason } = item;
+      return media ? { candidateId, score, reason, media } : null;
     });
     const items = hydrated.filter(
       (item): item is ScoredCandidate => item !== null,
@@ -192,10 +203,11 @@ export function createRecommendationService(
         .flatMap((category) =>
           category.items
             .slice(0, perCategory)
-            .map(({ candidateId, score, reason }) => ({
+            .map(({ candidateId, score, reason, media }) => ({
               candidateId,
               score,
               reason,
+              media: snapshotMedia(media),
             })),
         )
         .slice(0, 25),
@@ -232,6 +244,7 @@ export function createRecommendationService(
       preferences.dismissedIds,
     );
     const signature = recommendationSignature(activity.signature, preferences);
+    const aiWanted = preferences.aiEnabled && !!getAiConfiguration()?.apiKey;
     const key = uid + ":" + signature;
     let ranking = rankings.get(key);
     if (!ranking) {
@@ -241,6 +254,9 @@ export function createRecommendationService(
         .get("users/" + uid + "/private/recommendationCache")
         .catch(() => null);
       ranking = (await restore(cache, signature)) ?? undefined;
+      if (ranking && aiWanted && ranking.engine !== "ai" &&
+        now() - Date.parse(ranking.generatedAt) >= AI_RETRY_MS)
+        ranking = undefined; // time to give AI another try
       if (ranking)
         rankings.set(
           key,
@@ -310,14 +326,16 @@ export function createRecommendationService(
           };
         },
       );
-      // A configured AI failure should recover after credits/network return.
-      // Keep its fallback briefly, without persisting it for six hours.
-      const aiUnavailable =
-        preferences.aiEnabled &&
-        !!getAiConfiguration()?.apiKey &&
-        ranking.engine !== "ai";
-      const completeRanking = ranking.categories.length === 4 && !aiUnavailable;
-      const ttl = completeRanking ? RECOMMENDATION_CACHE_TTL : 5 * 60 * 1000;
+      // Save every complete ranking, including the deterministic fallback when
+      // AI is unavailable. Not saving it meant every visit recomputed the whole
+      // pipeline (8-16 s). AI is tried again when activity or settings change.
+      const completeRanking = ranking.categories.length === 4;
+      const aiFailed = aiWanted && ranking.engine !== "ai";
+      const ttl = !completeRanking
+        ? 5 * 60 * 1000
+        : aiFailed
+          ? AI_RETRY_MS
+          : RECOMMENDATION_CACHE_TTL;
       rankings.set(key, ranking, ttl);
       rankings.delete(key + ":generate");
       if (completeRanking)
