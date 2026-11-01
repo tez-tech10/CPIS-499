@@ -1,2 +1,0 @@
-PASS: production comments with images/GIFs, private/public posts, owner access, and unchanged likes privacy/counts.
-Temporary test accounts and documents removed.

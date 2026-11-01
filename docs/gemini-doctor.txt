@@ -1,4 +1,0 @@
-The `--diff` flag is deprecated; use `--scope changed` (add `--base <ref>` to pin the base) instead.
-
-Diff base branch "HEAD" does not exist (run `git fetch` to update remote refs).
-
