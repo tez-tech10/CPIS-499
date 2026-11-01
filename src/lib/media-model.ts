@@ -16,7 +16,8 @@ export const statuses = [
 export type MediaStatus = (typeof statuses)[number];
 
 export interface MediaSource {
-  source: "tmdb" | "rawg" | "lastfm";
+  /** "lastfm" remains for titles saved before music moved to iTunes. */
+  source: "tmdb" | "rawg" | "lastfm" | "itunes";
   sourceMediaType: "movie" | "tv" | "game" | "music";
   sourceId: string;
 }
