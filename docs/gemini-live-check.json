@@ -1,0 +1,10 @@
+{
+  "provider": "Gemini",
+  "model": "gemini-3.1-flash-lite",
+  "realCandidateCount": 3,
+  "httpStatus": 200,
+  "errorCode": null,
+  "networkError": null,
+  "usedAi": true,
+  "validCandidateIds": true
+}

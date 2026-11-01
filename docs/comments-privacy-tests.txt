@@ -1,0 +1,80 @@
+TAP version 13
+# [2026-09-29T05:10:20.241Z]  @firebase/firestore: Firestore (11.9.0): GrpcConnection RPC 'Write' stream 0x13af935f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L71, false for 'update' @ L76
+# [2026-09-29T05:10:20.270Z]  @firebase/firestore: Firestore (11.9.0): GrpcConnection RPC 'Write' stream 0x13af9360 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L39, false for 'update' @ L39
+# Subtest: guests read public posts/profiles but cannot write
+ok 1 - guests read public posts/profiles but cannot write
+  ---
+  duration_ms: 832.748
+  type: 'test'
+  ...
+# [2026-09-29T05:10:20.329Z]  @firebase/firestore: Firestore (11.9.0): GrpcConnection RPC 'Write' stream 0x13af9361 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L56:30 for 'create' @ L56, evaluation error at L56:30 for 'update' @ L56, false for 'create' @ L56
+# [2026-09-29T05:10:20.475Z]  @firebase/firestore: Firestore (11.9.0): GrpcConnection RPC 'Write' stream 0x13af9363 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L56, false for 'update' @ L56
+# Subtest: follows are atomic, public, and queryable by UID
+ok 2 - follows are atomic, public, and queryable by UID
+  ---
+  duration_ms: 224.197
+  type: 'test'
+  ...
+# [2026-09-29T05:10:20.831Z]  @firebase/firestore: Firestore (11.9.0): GrpcConnection RPC 'Write' stream 0x13af9369 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L76:21 for 'update' @ L76, false for 'update' @ L76
+# [2026-09-29T05:10:20.859Z]  @firebase/firestore: Firestore (11.9.0): GrpcConnection RPC 'Write' stream 0x13af936a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L89:22 for 'delete' @ L89, evaluation error at L52:22 for 'delete' @ L52, false for 'delete' @ L52, false for 'delete' @ L89
+# Subtest: likes persist and private identities cannot be read directly or enumerated
+ok 3 - likes persist and private identities cannot be read directly or enumerated
+  ---
+  duration_ms: 493.8184
+  type: 'test'
+  ...
+# [2026-09-29T05:10:21.345Z]  @firebase/firestore: Firestore (11.9.0): GrpcConnection RPC 'Write' stream 0x13af936e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L97:22 for 'update' @ L97, false for 'update' @ L97
+# Subtest: comments and replies survive fresh reads; identity cannot be reassigned
+ok 4 - comments and replies survive fresh reads; identity cannot be reassigned
+  ---
+  duration_ms: 355.4606
+  type: 'test'
+  ...
+# [2026-09-29T05:10:21.585Z]  @firebase/firestore: Firestore (11.9.0): GrpcConnection RPC 'Write' stream 0x13af936f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L113, false for 'update' @ L113
+# [2026-09-29T05:10:21.631Z]  @firebase/firestore: Firestore (11.9.0): GrpcConnection RPC 'Write' stream 0x13af9362 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L120, false for 'update' @ L120
+# Subtest: tagged posts, reviews, ratings and public library queries
+ok 5 - tagged posts, reviews, ratings and public library queries
+  ---
+  duration_ms: 580.7125
+  type: 'test'
+  ...
+# [2026-09-29T05:10:22.305Z]  @firebase/firestore: Firestore (11.9.0): GrpcConnection RPC 'Write' stream 0x13af9371 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L94, false for 'update' @ L97
+# Subtest: comments and replies persist picture and GIF attachments without text
+ok 6 - comments and replies persist picture and GIF attachments without text
+  ---
+  duration_ms: 377.7634
+  type: 'test'
+  ...
+# [2026-09-29T05:10:22.927Z]  @firebase/firestore: Firestore (11.9.0): GrpcConnection RPC 'Write' stream 0x13af9370 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L71:21 for 'create' @ L71, evaluation error at L76:21 for 'update' @ L76, false for 'create' @ L71
+# Subtest: post privacy protects direct links, queries and nested discussions
+ok 7 - post privacy protects direct links, queries and nested discussions
+  ---
+  duration_ms: 1014.0813
+  type: 'test'
+  ...
+# Subtest: missing like preference is public; explicit private remains private
+ok 8 - missing like preference is public; explicit private remains private
+  ---
+  duration_ms: 594.663
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5637.1665

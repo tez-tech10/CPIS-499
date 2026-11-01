@@ -1,0 +1,8 @@
+PASS known anime search
+PASS TV search excludes anime
+PASS anime details and legacy TV link
+PASS separate discover categories
+PASS TV classification: The Simpsons
+PASS TV classification: Arcane
+PASS TV classification: INVINCIBLE
+PASS TV classification: Alice in Borderland

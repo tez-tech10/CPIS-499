@@ -1,0 +1,538 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user profile within the MyMediaPulse platform. It stores public user information and references, but no authentication credentials.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "username": {
+          "type": "string",
+          "description": "A unique, publicly displayed username for the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "URL to the user's profile avatar image.",
+          "format": "uri"
+        },
+        "coverPhotoUrl": {
+          "type": "string",
+          "description": "URL to the user's profile cover photo image.",
+          "format": "uri"
+        },
+        "bio": {
+          "type": "string",
+          "description": "A short biographical description provided by the user."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user account was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user's profile was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "email",
+        "avatarUrl",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Post": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Post",
+      "type": "object",
+      "description": "Represents a user-generated post in the social feed, which can include text and various media types.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Post entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who created the post. (Relationship: User 1:N Post)"
+        },
+        "content": {
+          "type": "string",
+          "description": "The main text content of the post."
+        },
+        "mediaUrl": {
+          "type": "string",
+          "description": "URL to an optional image, video, or GIF included in the post.",
+          "format": "uri"
+        },
+        "mediaType": {
+          "type": "string",
+          "description": "The type of media attached to the post (e.g., 'image', 'video', 'gif')."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the post was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the post was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "content",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Comment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Comment",
+      "type": "object",
+      "description": "Represents a user's comment on a specific post.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Comment entity."
+        },
+        "postId": {
+          "type": "string",
+          "description": "Reference to the Post this comment belongs to. (Relationship: Post 1:N Comment)"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who made the comment. (Relationship: User 1:N Comment)"
+        },
+        "content": {
+          "type": "string",
+          "description": "The text content of the comment."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the comment was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the comment was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "postId",
+        "userId",
+        "content",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Reply": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Reply",
+      "type": "object",
+      "description": "Represents a user's reply to a specific comment, potentially including media.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Reply entity."
+        },
+        "commentId": {
+          "type": "string",
+          "description": "Reference to the Comment this reply is made to. (Relationship: Comment 1:N Reply)"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who made the reply. (Relationship: User 1:N Reply)"
+        },
+        "content": {
+          "type": "string",
+          "description": "The text content of the reply."
+        },
+        "mediaUrl": {
+          "type": "string",
+          "description": "URL to an optional image or GIF included in the reply.",
+          "format": "uri"
+        },
+        "mediaType": {
+          "type": "string",
+          "description": "The type of media attached to the reply (e.g., 'image', 'gif')."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the reply was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the reply was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "commentId",
+        "userId",
+        "content",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Like": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Like",
+      "type": "object",
+      "description": "Represents a user's 'like' interaction with a specific post.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Like entity."
+        },
+        "postId": {
+          "type": "string",
+          "description": "Reference to the Post that was liked. (Relationship: Post 1:N Like)"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who liked the post. (Relationship: User 1:N Like)"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the like was recorded.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "postId",
+        "userId",
+        "createdAt"
+      ]
+    },
+    "Follow": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Follow",
+      "type": "object",
+      "description": "Represents a 'follow' relationship where one user follows another.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Follow relationship."
+        },
+        "followerId": {
+          "type": "string",
+          "description": "Reference to the User who is initiating the follow. (Relationship: User 1:N Follow)"
+        },
+        "followingId": {
+          "type": "string",
+          "description": "Reference to the User who is being followed. (Relationship: User 1:N Follow)"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the follow relationship was established.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "followerId",
+        "followingId",
+        "createdAt"
+      ]
+    },
+    "MediaItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MediaItem",
+      "type": "object",
+      "description": "Represents a canonical reference to a media item (movie, TV show, game, anime, music track) fetched from an external API, used for local tracking and display.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique internal identifier for this MediaItem entity."
+        },
+        "externalId": {
+          "type": "string",
+          "description": "The unique identifier for this media item in the external API (e.g., TMDB ID, Spotify ID)."
+        },
+        "mediaType": {
+          "type": "string",
+          "description": "The category of the media item (e.g., 'Movie', 'TvShow', 'Anime', 'Game', 'MusicTrack')."
+        },
+        "title": {
+          "type": "string",
+          "description": "The primary title of the media item."
+        },
+        "posterUrl": {
+          "type": "string",
+          "description": "URL to the primary poster or cover image of the media item, for quick display.",
+          "format": "uri"
+        },
+        "releaseYear": {
+          "type": "number",
+          "description": "The release year of the media item, useful for filtering and sorting."
+        }
+      },
+      "required": [
+        "id",
+        "externalId",
+        "mediaType",
+        "title"
+      ]
+    },
+    "UserMediaListItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserMediaListItem",
+      "type": "object",
+      "description": "Represents a specific media item that a user has added to one of their personalized tracking lists, along with its status.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserMediaListItem entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who owns this list item. (Relationship: User 1:N UserMediaListItem)"
+        },
+        "mediaItemId": {
+          "type": "string",
+          "description": "Reference to the MediaItem being tracked. (Relationship: MediaItem 1:N UserMediaListItem)"
+        },
+        "status": {
+          "type": "string",
+          "description": "The user-defined status of the media item (e.g., 'Watching', 'Playing', 'Listening', 'WantToWatch', 'WantToPlay', 'WantToListen', 'Completed', 'OnHold', 'Dropped')."
+        },
+        "addedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the media item was first added to the user's list.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the status of the media item was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "mediaItemId",
+        "status",
+        "addedAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores public profile information for a user. Access is public for read, restricted to the `userId` in the path for write operations.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user, matching `request.auth.uid` for owner operations."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "A collection for Database Access Control (DBAC). The existence of a document at this path signifies that the `userId` is an administrator. Managed by backend/console.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user with an administrative role."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/posts/{postId}",
+        "definition": {
+          "entityName": "Post",
+          "schema": {
+            "$ref": "#/backend/entities/Post"
+          },
+          "description": "Contains user-generated posts for the global social feed. Includes the `userId` of the creator in the document for authorization independence. Publicly readable, only creator can write.",
+          "params": [
+            {
+              "name": "postId",
+              "description": "The unique identifier for a post."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/posts/{postId}/comments/{commentId}",
+        "definition": {
+          "entityName": "Comment",
+          "schema": {
+            "$ref": "#/backend/entities/Comment"
+          },
+          "description": "Stores comments related to a specific post. Includes the `userId` of the commenter in the document for authorization independence. Readable by anyone who can read the parent post, only creator can write.",
+          "params": [
+            {
+              "name": "postId",
+              "description": "The unique identifier of the parent post."
+            },
+            {
+              "name": "commentId",
+              "description": "The unique identifier for a comment."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/posts/{postId}/comments/{commentId}/replies/{replyId}",
+        "definition": {
+          "entityName": "Reply",
+          "schema": {
+            "$ref": "#/backend/entities/Reply"
+          },
+          "description": "Stores replies to a specific comment. Includes the `userId` of the replier in the document for authorization independence. Readable by anyone who can read the parent comment, only creator can write.",
+          "params": [
+            {
+              "name": "postId",
+              "description": "The unique identifier of the grandparent post."
+            },
+            {
+              "name": "commentId",
+              "description": "The unique identifier of the parent comment."
+            },
+            {
+              "name": "replyId",
+              "description": "The unique identifier for a reply."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/posts/{postId}/likes/{userId}",
+        "definition": {
+          "entityName": "Like",
+          "schema": {
+            "$ref": "#/backend/entities/Like"
+          },
+          "description": "Tracks a user's 'like' on a post. The document ID is the `userId` of the liker, ensuring uniqueness per user per post and simplifying authorization checks to `request.auth.uid == userId` (from path).",
+          "params": [
+            {
+              "name": "postId",
+              "description": "The unique identifier of the post that was liked."
+            },
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user who liked the post."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{followerId}/following/{followingId}",
+        "definition": {
+          "entityName": "Follow",
+          "schema": {
+            "$ref": "#/backend/entities/Follow"
+          },
+          "description": "Represents a user (`followerId`) following another user (`followingId`). This collection is owned by `followerId` and used to query who a user is following.",
+          "params": [
+            {
+              "name": "followerId",
+              "description": "The unique identifier of the user who is initiating the follow."
+            },
+            {
+              "name": "followingId",
+              "description": "The unique identifier of the user who is being followed."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{followingId}/followers/{followerId}",
+        "definition": {
+          "entityName": "Follow",
+          "schema": {
+            "$ref": "#/backend/entities/Follow"
+          },
+          "description": "A denormalized collection to easily query who is following a specific user (`followingId`). This collection is owned by `followingId` for read access to their followers list.",
+          "params": [
+            {
+              "name": "followingId",
+              "description": "The unique identifier of the user who is being followed."
+            },
+            {
+              "name": "followerId",
+              "description": "The unique identifier of the user who is following."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/mediaItems/{mediaItemId}",
+        "definition": {
+          "entityName": "MediaItem",
+          "schema": {
+            "$ref": "#/backend/entities/MediaItem"
+          },
+          "description": "Stores canonical metadata for media fetched from external APIs. Publicly readable for search and display. Write operations are restricted to authenticated backend services or admin roles.",
+          "params": [
+            {
+              "name": "mediaItemId",
+              "description": "The unique internal identifier for a media item."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/mediaLists/{userMediaListItemId}",
+        "definition": {
+          "entityName": "UserMediaListItem",
+          "schema": {
+            "$ref": "#/backend/entities/UserMediaListItem"
+          },
+          "description": "Tracks a specific media item's status for a user. This collection is private to the `userId` in the path. Includes denormalized `title`, `posterUrl`, and `mediaType` from the `MediaItem` for authorization independence and efficient display without extra reads.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user who owns this media list item."
+            },
+            {
+              "name": "userMediaListItemId",
+              "description": "The unique identifier for a user's specific media list entry."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure for MyMediaPulse prioritizes security, scalability, and debuggability by strictly adhering to the core design principles and strategy mandates. \n\n**Authorization Independence (CRITICAL):** This structure eliminates the need for `get()` calls in security rules for authorization checks, which is crucial for atomic operations and simplified debugging. This is achieved through extensive denormalization:\n1.  **Ownership Denormalization:** For user-owned data like `UserMediaListItem` or `Follow` relationships, the `userId` (or `followerId`/`followingId`) is always embedded directly in the path (e.g., `/users/{userId}/mediaLists/{userMediaListItemId}`). For content like `Post`, `Comment`, `Reply`, and `Like`, the `userId` of the creator/interactor is explicitly stored as a field within the document, and for `Like`, it's also used as the document ID (`/posts/{postId}/likes/{userId}`). This allows rules to evaluate `request.auth.uid == resource.data.userId` or `request.auth.uid == userId` (from path) without cross-document lookups.\n2.  **Contextual Denormalization:** For `UserMediaListItem`, critical display information from the `MediaItem` (e.g., `title`, `posterUrl`, `mediaType`) will be denormalized into the `UserMediaListItem` document itself. This ensures that a user's media list can be displayed and authorized without needing to `get()` the parent `MediaItem` document, thereby maintaining authorization independence and simplifying `list` operations.\n\n**QAPs (Rules are not Filters):** The structural segregation and consistent access modeling ensure that security rules are not used as filters, but rather permit or deny access to entire collections or documents based on their inherent security posture:\n1.  **Public Collections:** Collections like `/users` (for user profiles), `/posts` (for the global feed), and `/mediaItems` are designed for public read access. List operations on these collections will return all documents matching the query criteria, without the rules implicitly filtering results.\n2.  **Private User-Owned Collections:** Subcollections such as `/users/{userId}/mediaLists`, `/users/{followerId}/following`, and `/users/{followingId}/followers` are strictly private to the `userId` specified in their path. List operations on these collections will only return data if `request.auth.uid` matches the `userId` in the path, ensuring that the rules grant access to an entire subset of data, not just individual documents based on content filtering.\n3.  **Hierarchical Content:** `Comment` and `Reply` collections are nested under `Post` and `Comment` respectively. Access to these is granted if the parent is accessible, and the `userId` within each document allows for creator-specific write operations. List operations on comments and replies will return all content for a given post/comment, adhering to QAP.\n\n**Structural Segregation:** Data with different security requirements is kept in separate collections. For instance, user profiles are public, while their media tracking lists are private. This clear separation simplifies security rules significantly as each collection (or subcollection) inherently has a homogeneous security posture.\n\n**DBAC (No Custom Claims):** Global roles, such as 'admin', are managed using existence over content through the `/roles_admin/{userId}` collection. The presence of a document at this path for a given `userId` grants them admin privileges, making authorization checks straightforward (`exists(/roles_admin/$(request.auth.uid))`).\n\n**Access Modeling & Predictability:** The design consistently uses path-based ownership for private user data (`/users/{userId}/...`) and a nested hierarchical structure for related content (`/posts/{postId}/comments/{commentId}/replies/{replyId}`). Wildcards are descriptive (e.g., `{userId}`, `{postId}`), and authorization fields like `userId` are standardized, enhancing clarity and debuggability."
+  }
+}

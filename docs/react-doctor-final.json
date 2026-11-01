@@ -1,0 +1,2430 @@
+{
+  "schemaVersion": 3,
+  "mode": "full",
+  "reactDetected": true,
+  "version": "0.9.14",
+  "ok": true,
+  "directory": "C:\\Users\\TW\\Downloads\\YOMLS\\YOMLS",
+  "diff": null,
+  "projects": [
+    {
+      "directory": "C:\\Users\\TW\\Downloads\\YOMLS\\YOMLS",
+      "packageRoot": "C:\\Users\\TW\\Downloads\\YOMLS\\YOMLS",
+      "framework": "nextjs",
+      "project": {
+        "rootDirectory": "C:\\Users\\TW\\Downloads\\YOMLS\\YOMLS",
+        "projectName": "nextn",
+        "reactVersion": "^19.2.1",
+        "reactMajorVersion": 19,
+        "tailwindVersion": "^3.4.1",
+        "zodVersion": "^3.24.2",
+        "zodMajorVersion": 3,
+        "mobxVersion": null,
+        "mobxMajorVersion": null,
+        "hasMobxReact": false,
+        "mobxReactVersion": null,
+        "hasMobxReactLite": false,
+        "mobxReactLiteVersion": null,
+        "hasMobxStateTree": false,
+        "hasMobxReactObserver": false,
+        "zustandVersion": null,
+        "zustandMajorVersion": null,
+        "framework": "nextjs",
+        "hasTypeScript": true,
+        "hasReactCompiler": false,
+        "hasReactCompilerLintPlugin": false,
+        "hasTanStackQuery": false,
+        "hasI18nLibrary": false,
+        "hasRadixUi": true,
+        "hasBaseUi": false,
+        "hasReactAriaComponents": false,
+        "hasTanstackTable": false,
+        "hasTanstackVirtual": false,
+        "hasTanstackForm": false,
+        "tanstackQueryVersion": null,
+        "styledComponentsVersion": null,
+        "valtioVersion": null,
+        "valtioMajorVersion": null,
+        "hasRemotion": false,
+        "remotionVersion": null,
+        "remotionMajorVersion": null,
+        "hasThree": false,
+        "threeVersion": null,
+        "threeRelease": null,
+        "hasReactThreeFiber": false,
+        "reactThreeFiberVersion": null,
+        "reactThreeFiberMajorVersion": null,
+        "hasSsrDependency": false,
+        "preactVersion": null,
+        "preactMajorVersion": null,
+        "hasReactNativeWorkspace": false,
+        "nextjsVersion": "^15.5.26",
+        "nextjsMajorVersion": 15,
+        "reactRouterVersion": null,
+        "hasReactRouterFramework": false,
+        "expoVersion": null,
+        "shopifyFlashListVersion": null,
+        "shopifyFlashListMajorVersion": null,
+        "hasReanimated": false,
+        "reanimatedVersion": null,
+        "hasShadcnUi": true,
+        "isPreES2023Target": true,
+        "isStaticExport": false,
+        "sourceFileCount": 103
+      },
+      "diagnostics": [
+        {
+          "filePath": ".env.local",
+          "plugin": "react-doctor",
+          "rule": "repository-secret-file",
+          "severity": "error",
+          "title": "Secret file checked into repository",
+          "message": "A repository credential/config file contains secret-looking values.",
+          "help": "Remove committed env files, service-account credentials, npm auth tokens, and webhook URLs; rotate exposed values and keep only redacted examples in source.",
+          "line": 5,
+          "column": 1,
+          "category": "Security",
+          "id": ".env.local::5:1::react-doctor/repository-secret-file::fe3258ccaf32f6cd80b812cc3b468dbcba98b8fdabcffd6c080e7d1ef8f3ee9f",
+          "normalizedFilePath": ".env.local",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-dev/server/chunks/ssr/[root-of-the-server]__edcd46fe._.js.map",
+          "plugin": "react-doctor",
+          "rule": "artifact-env-leak",
+          "severity": "error",
+          "title": "Server env leaked to browser artifact",
+          "message": "A browser artifact contains server-secret environment names or a full environment dump shape.",
+          "help": "Treat public env prefixes as publication, not secrecy; keep secret env vars server-only and rebuild after rotating leaked keys.",
+          "line": 16,
+          "column": 934,
+          "category": "Security",
+          "id": ".next-dev/server/chunks/ssr/[root-of-the-server]__edcd46fe._.js.map::16:934::react-doctor/artifact-env-leak::007361af6def595432b64d1e81a048456d2c269f0ce0335e0d97759a2857b79c",
+          "normalizedFilePath": ".next-dev/server/chunks/ssr/[root-of-the-server]__edcd46fe._.js.map",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-dev/server/chunks/ssr/node_modules_97275da7._.js",
+          "plugin": "react-doctor",
+          "rule": "jwt-insecure-verification",
+          "severity": "error",
+          "title": "JWT verified with the 'none' algorithm",
+          "message": "JWT is configured with the 'none' algorithm, which disables signature verification, so any forged token is accepted.",
+          "help": "Never accept the `none` algorithm; it disables signature verification and lets any forged token through. Pin the real algorithm(s) explicitly (`jwt.verify(token, key, { algorithms: ['RS256'] })`).",
+          "line": 821,
+          "column": 9,
+          "category": "Security",
+          "id": ".next-dev/server/chunks/ssr/node_modules_97275da7._.js::821:9::react-doctor/jwt-insecure-verification::47a5419474cba67061fd39f2c0a093aa7b384f8bcf07acd5b7b9352ac954d609",
+          "normalizedFilePath": ".next-dev/server/chunks/ssr/node_modules_97275da7._.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-dev/static/chunks/node_modules_2c30beed._.js",
+          "plugin": "react-doctor",
+          "rule": "jwt-insecure-verification",
+          "severity": "error",
+          "title": "JWT verified with the 'none' algorithm",
+          "message": "JWT is configured with the 'none' algorithm, which disables signature verification, so any forged token is accepted.",
+          "help": "Never accept the `none` algorithm; it disables signature verification and lets any forged token through. Pin the real algorithm(s) explicitly (`jwt.verify(token, key, { algorithms: ['RS256'] })`).",
+          "line": 823,
+          "column": 9,
+          "category": "Security",
+          "id": ".next-dev/static/chunks/node_modules_2c30beed._.js::823:9::react-doctor/jwt-insecure-verification::47a5419474cba67061fd39f2c0a093aa7b384f8bcf07acd5b7b9352ac954d609",
+          "normalizedFilePath": ".next-dev/static/chunks/node_modules_2c30beed._.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-dev/static/chunks/node_modules_next_dist_build_polyfills_polyfill-nomodule.js",
+          "plugin": "react-doctor",
+          "rule": "insecure-crypto-risk",
+          "severity": "warning",
+          "title": "Weak cryptography in security context",
+          "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+          "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+          "line": 1,
+          "column": 3208,
+          "category": "Security",
+          "id": ".next-dev/static/chunks/node_modules_next_dist_build_polyfills_polyfill-nomodule.js::1:3208::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+          "normalizedFilePath": ".next-dev/static/chunks/node_modules_next_dist_build_polyfills_polyfill-nomodule.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-dev/static/chunks/src_7817ebd8._.js.map",
+          "plugin": "react-doctor",
+          "rule": "artifact-env-leak",
+          "severity": "error",
+          "title": "Server env leaked to browser artifact",
+          "message": "A browser artifact contains server-secret environment names or a full environment dump shape.",
+          "help": "Treat public env prefixes as publication, not secrecy; keep secret env vars server-only and rebuild after rotating leaked keys.",
+          "line": 16,
+          "column": 934,
+          "category": "Security",
+          "id": ".next-dev/static/chunks/src_7817ebd8._.js.map::16:934::react-doctor/artifact-env-leak::007361af6def595432b64d1e81a048456d2c269f0ce0335e0d97759a2857b79c",
+          "normalizedFilePath": ".next-dev/static/chunks/src_7817ebd8._.js.map",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-preview/server/vendor-chunks/@firebase.js",
+          "plugin": "react-doctor",
+          "rule": "insecure-crypto-risk",
+          "severity": "warning",
+          "title": "Weak cryptography in security context",
+          "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+          "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+          "line": 50,
+          "column": 801846,
+          "category": "Security",
+          "id": ".next-preview/server/vendor-chunks/@firebase.js::50:801846::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+          "normalizedFilePath": ".next-preview/server/vendor-chunks/@firebase.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-preview/server/vendor-chunks/firebase.js",
+          "plugin": "react-doctor",
+          "rule": "local-rpc-native-bridge-risk",
+          "severity": "warning",
+          "title": "Weak localhost native bridge boundary",
+          "message": "Code appears to bridge browser code to localhost/native capabilities with weak origin or update/install checks.",
+          "help": "Use exact origin allowlists after URL parsing, per-request nonces, narrow methods, and never expose install/update commands to arbitrary web pages.",
+          "line": 70,
+          "column": 288695,
+          "category": "Security",
+          "id": ".next-preview/server/vendor-chunks/firebase.js::70:288695::react-doctor/local-rpc-native-bridge-risk::bca81e3cc8b9b6bfd379a89b0de7c15d337447041c5639e151f53b311ce27725",
+          "normalizedFilePath": ".next-preview/server/vendor-chunks/firebase.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-preview/static/chunks/app/auth/login/page.js",
+          "plugin": "react-doctor",
+          "rule": "insecure-crypto-risk",
+          "severity": "warning",
+          "title": "Weak cryptography in security context",
+          "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+          "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+          "line": 51,
+          "column": 38218,
+          "category": "Security",
+          "id": ".next-preview/static/chunks/app/auth/login/page.js::51:38218::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+          "normalizedFilePath": ".next-preview/static/chunks/app/auth/login/page.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-preview/static/chunks/app/auth/login/page.js",
+          "plugin": "react-doctor",
+          "rule": "local-rpc-native-bridge-risk",
+          "severity": "warning",
+          "title": "Weak localhost native bridge boundary",
+          "message": "Code appears to bridge browser code to localhost/native capabilities with weak origin or update/install checks.",
+          "help": "Use exact origin allowlists after URL parsing, per-request nonces, narrow methods, and never expose install/update commands to arbitrary web pages.",
+          "line": 227,
+          "column": 294039,
+          "category": "Security",
+          "id": ".next-preview/static/chunks/app/auth/login/page.js::227:294039::react-doctor/local-rpc-native-bridge-risk::bca81e3cc8b9b6bfd379a89b0de7c15d337447041c5639e151f53b311ce27725",
+          "normalizedFilePath": ".next-preview/static/chunks/app/auth/login/page.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-preview/static/chunks/app/feed/layout.js",
+          "plugin": "react-doctor",
+          "rule": "insecure-crypto-risk",
+          "severity": "warning",
+          "title": "Weak cryptography in security context",
+          "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+          "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+          "line": 51,
+          "column": 38218,
+          "category": "Security",
+          "id": ".next-preview/static/chunks/app/feed/layout.js::51:38218::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+          "normalizedFilePath": ".next-preview/static/chunks/app/feed/layout.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-preview/static/chunks/app/feed/layout.js",
+          "plugin": "react-doctor",
+          "rule": "local-rpc-native-bridge-risk",
+          "severity": "warning",
+          "title": "Weak localhost native bridge boundary",
+          "message": "Code appears to bridge browser code to localhost/native capabilities with weak origin or update/install checks.",
+          "help": "Use exact origin allowlists after URL parsing, per-request nonces, narrow methods, and never expose install/update commands to arbitrary web pages.",
+          "line": 304,
+          "column": 294039,
+          "category": "Security",
+          "id": ".next-preview/static/chunks/app/feed/layout.js::304:294039::react-doctor/local-rpc-native-bridge-risk::bca81e3cc8b9b6bfd379a89b0de7c15d337447041c5639e151f53b311ce27725",
+          "normalizedFilePath": ".next-preview/static/chunks/app/feed/layout.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-preview/static/chunks/app/feed/page.js",
+          "plugin": "react-doctor",
+          "rule": "insecure-crypto-risk",
+          "severity": "warning",
+          "title": "Weak cryptography in security context",
+          "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+          "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+          "line": 51,
+          "column": 38218,
+          "category": "Security",
+          "id": ".next-preview/static/chunks/app/feed/page.js::51:38218::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+          "normalizedFilePath": ".next-preview/static/chunks/app/feed/page.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-preview/static/chunks/app/feed/page.js",
+          "plugin": "react-doctor",
+          "rule": "local-rpc-native-bridge-risk",
+          "severity": "warning",
+          "title": "Weak localhost native bridge boundary",
+          "message": "Code appears to bridge browser code to localhost/native capabilities with weak origin or update/install checks.",
+          "help": "Use exact origin allowlists after URL parsing, per-request nonces, narrow methods, and never expose install/update commands to arbitrary web pages.",
+          "line": 601,
+          "column": 294039,
+          "category": "Security",
+          "id": ".next-preview/static/chunks/app/feed/page.js::601:294039::react-doctor/local-rpc-native-bridge-risk::bca81e3cc8b9b6bfd379a89b0de7c15d337447041c5639e151f53b311ce27725",
+          "normalizedFilePath": ".next-preview/static/chunks/app/feed/page.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-preview/static/chunks/app/layout.js",
+          "plugin": "react-doctor",
+          "rule": "insecure-crypto-risk",
+          "severity": "warning",
+          "title": "Weak cryptography in security context",
+          "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+          "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+          "line": 51,
+          "column": 38218,
+          "category": "Security",
+          "id": ".next-preview/static/chunks/app/layout.js::51:38218::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+          "normalizedFilePath": ".next-preview/static/chunks/app/layout.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-preview/static/chunks/app/layout.js",
+          "plugin": "react-doctor",
+          "rule": "local-rpc-native-bridge-risk",
+          "severity": "warning",
+          "title": "Weak localhost native bridge boundary",
+          "message": "Code appears to bridge browser code to localhost/native capabilities with weak origin or update/install checks.",
+          "help": "Use exact origin allowlists after URL parsing, per-request nonces, narrow methods, and never expose install/update commands to arbitrary web pages.",
+          "line": 700,
+          "column": 294039,
+          "category": "Security",
+          "id": ".next-preview/static/chunks/app/layout.js::700:294039::react-doctor/local-rpc-native-bridge-risk::bca81e3cc8b9b6bfd379a89b0de7c15d337447041c5639e151f53b311ce27725",
+          "normalizedFilePath": ".next-preview/static/chunks/app/layout.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-preview/static/chunks/app/media/[type]/[id]/page.js",
+          "plugin": "react-doctor",
+          "rule": "insecure-crypto-risk",
+          "severity": "warning",
+          "title": "Weak cryptography in security context",
+          "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+          "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+          "line": 51,
+          "column": 38218,
+          "category": "Security",
+          "id": ".next-preview/static/chunks/app/media/[type]/[id]/page.js::51:38218::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+          "normalizedFilePath": ".next-preview/static/chunks/app/media/[type]/[id]/page.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-preview/static/chunks/app/media/[type]/[id]/page.js",
+          "plugin": "react-doctor",
+          "rule": "local-rpc-native-bridge-risk",
+          "severity": "warning",
+          "title": "Weak localhost native bridge boundary",
+          "message": "Code appears to bridge browser code to localhost/native capabilities with weak origin or update/install checks.",
+          "help": "Use exact origin allowlists after URL parsing, per-request nonces, narrow methods, and never expose install/update commands to arbitrary web pages.",
+          "line": 865,
+          "column": 294039,
+          "category": "Security",
+          "id": ".next-preview/static/chunks/app/media/[type]/[id]/page.js::865:294039::react-doctor/local-rpc-native-bridge-risk::bca81e3cc8b9b6bfd379a89b0de7c15d337447041c5639e151f53b311ce27725",
+          "normalizedFilePath": ".next-preview/static/chunks/app/media/[type]/[id]/page.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-preview/static/chunks/app/profile/[uid]/following/page.js",
+          "plugin": "react-doctor",
+          "rule": "insecure-crypto-risk",
+          "severity": "warning",
+          "title": "Weak cryptography in security context",
+          "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+          "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+          "line": 51,
+          "column": 38218,
+          "category": "Security",
+          "id": ".next-preview/static/chunks/app/profile/[uid]/following/page.js::51:38218::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+          "normalizedFilePath": ".next-preview/static/chunks/app/profile/[uid]/following/page.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-preview/static/chunks/app/profile/[uid]/following/page.js",
+          "plugin": "react-doctor",
+          "rule": "local-rpc-native-bridge-risk",
+          "severity": "warning",
+          "title": "Weak localhost native bridge boundary",
+          "message": "Code appears to bridge browser code to localhost/native capabilities with weak origin or update/install checks.",
+          "help": "Use exact origin allowlists after URL parsing, per-request nonces, narrow methods, and never expose install/update commands to arbitrary web pages.",
+          "line": 304,
+          "column": 294039,
+          "category": "Security",
+          "id": ".next-preview/static/chunks/app/profile/[uid]/following/page.js::304:294039::react-doctor/local-rpc-native-bridge-risk::bca81e3cc8b9b6bfd379a89b0de7c15d337447041c5639e151f53b311ce27725",
+          "normalizedFilePath": ".next-preview/static/chunks/app/profile/[uid]/following/page.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-preview/static/chunks/app/profile/[uid]/page.js",
+          "plugin": "react-doctor",
+          "rule": "insecure-crypto-risk",
+          "severity": "warning",
+          "title": "Weak cryptography in security context",
+          "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+          "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+          "line": 51,
+          "column": 38218,
+          "category": "Security",
+          "id": ".next-preview/static/chunks/app/profile/[uid]/page.js::51:38218::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+          "normalizedFilePath": ".next-preview/static/chunks/app/profile/[uid]/page.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-preview/static/chunks/app/profile/[uid]/page.js",
+          "plugin": "react-doctor",
+          "rule": "local-rpc-native-bridge-risk",
+          "severity": "warning",
+          "title": "Weak localhost native bridge boundary",
+          "message": "Code appears to bridge browser code to localhost/native capabilities with weak origin or update/install checks.",
+          "help": "Use exact origin allowlists after URL parsing, per-request nonces, narrow methods, and never expose install/update commands to arbitrary web pages.",
+          "line": 1008,
+          "column": 294039,
+          "category": "Security",
+          "id": ".next-preview/static/chunks/app/profile/[uid]/page.js::1008:294039::react-doctor/local-rpc-native-bridge-risk::bca81e3cc8b9b6bfd379a89b0de7c15d337447041c5639e151f53b311ce27725",
+          "normalizedFilePath": ".next-preview/static/chunks/app/profile/[uid]/page.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": ".next-preview/static/chunks/polyfills.js",
+          "plugin": "react-doctor",
+          "rule": "insecure-crypto-risk",
+          "severity": "warning",
+          "title": "Weak cryptography in security context",
+          "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+          "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+          "line": 1,
+          "column": 3208,
+          "category": "Security",
+          "id": ".next-preview/static/chunks/polyfills.js::1:3208::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+          "normalizedFilePath": ".next-preview/static/chunks/polyfills.js",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": "firestore.rules",
+          "plugin": "react-doctor",
+          "rule": "firebase-permissive-rules",
+          "severity": "error",
+          "title": "Permissive Firebase security rule",
+          "message": "Firebase rules grant broad access to everyone or to any signed-in user, which is the Chattr/Firewreck failure mode.",
+          "help": "Bind every read/write to `request.auth.uid`, immutable ownership, and tenant membership instead of treating sign-in as authorization.",
+          "line": 22,
+          "column": 4,
+          "category": "Security",
+          "id": "firestore.rules::22:4::react-doctor/firebase-permissive-rules::6527774a60306911344bb71eb22be3c8fce06bb6ae1ad39bccfd062a2ab31e34",
+          "normalizedFilePath": "firestore.rules",
+          "tags": [
+            "security-scan"
+          ]
+        },
+        {
+          "filePath": "page.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-loading-flag-reset-outside-finally",
+          "severity": "warning",
+          "title": "Loading flag reset outside finally",
+          "message": "This resets a loading/busy flag only on the success path: if the awaited call rejects the reset never runs and the flag stays stuck truthy (a spinner that never stops, a button disabled forever). Move the reset into a `finally` block, or mirror it on every catch, so it clears on rejection too.",
+          "help": "A trailing `setLoading(false)` after an `await` never runs if the awaited call rejects, so the flag stays stuck truthy; reset it in a `finally` block (or mirror the reset on every catch) so it clears on both paths.",
+          "line": 25,
+          "column": 9,
+          "offset": 979,
+          "length": 17,
+          "endLine": 25,
+          "category": "Bugs",
+          "id": "page.tsx::25:9::react-doctor/no-loading-flag-reset-outside-finally::1742df89daa6296bcd75aa818bf116e4ebb699a43d4d43260c525b8b54092331",
+          "normalizedFilePath": "page.tsx",
+          "tags": []
+        },
+        {
+          "filePath": "page.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-transition-all",
+          "severity": "warning",
+          "title": "transition: all animates everything",
+          "message": "Your users see janky animation because `transition-all` animates every property that changes, including expensive layout ones and instant ones like focus rings. Name the properties: `transition-colors`, `transition-opacity`, or `transition-transform`.",
+          "help": "List the specific properties: `transition: \"opacity 200ms, transform 200ms\"`. In Tailwind, use `transition-colors`, `transition-opacity`, or `transition-transform`",
+          "line": 112,
+          "column": 25,
+          "offset": 4916,
+          "length": 154,
+          "endLine": 112,
+          "category": "Performance",
+          "id": "page.tsx::112:25::react-doctor/no-transition-all::c5a3bb303c65b82c66da02b22dd9183e867d568ecd94d26ce567553542aebabd",
+          "normalizedFilePath": "page.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "page.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-transition-all",
+          "severity": "warning",
+          "title": "transition: all animates everything",
+          "message": "Your users see janky animation because `transition-all` animates every property that changes, including expensive layout ones and instant ones like focus rings. Name the properties: `transition-colors`, `transition-opacity`, or `transition-transform`.",
+          "help": "List the specific properties: `transition: \"opacity 200ms, transform 200ms\"`. In Tailwind, use `transition-colors`, `transition-opacity`, or `transition-transform`",
+          "line": 129,
+          "column": 23,
+          "offset": 5842,
+          "length": 118,
+          "endLine": 129,
+          "category": "Performance",
+          "id": "page.tsx::129:23::react-doctor/no-transition-all::c5a3bb303c65b82c66da02b22dd9183e867d568ecd94d26ce567553542aebabd",
+          "normalizedFilePath": "page.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/app/auth/login/page.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-event-handler",
+          "severity": "warning",
+          "title": "Event logic handled in an effect",
+          "message": "Faking an event handler with state plus a useEffect costs an extra render & runs late.",
+          "help": "Run the side effect in the event handler that triggers it, instead of watching its state from a useEffect. See https://react.dev/learn/you-might-not-need-an-effect#sharing-logic-between-event-handlers",
+          "line": 26,
+          "column": 3,
+          "offset": 1035,
+          "length": 112,
+          "endLine": 30,
+          "category": "Bugs",
+          "id": "src/app/auth/login/page.tsx::26:3::react-doctor/no-event-handler::a2b6b40f5860eddc5feb3bda2099f140d45bc2c7f86f637589ec55fbf7f30b61",
+          "normalizedFilePath": "src/app/auth/login/page.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/app/auth/login/page.tsx",
+          "plugin": "react-doctor",
+          "rule": "nextjs-no-client-side-redirect",
+          "severity": "warning",
+          "title": "Client-side redirect for navigation",
+          "message": "router.replace() in useEffect flashes the wrong page before redirecting.",
+          "help": "Avoid redirects inside useEffect. Use an event handler, middleware, or server-side redirect (App Router: redirect() from next/navigation; Pages Router: getServerSideProps redirect)",
+          "line": 28,
+          "column": 7,
+          "offset": 1087,
+          "length": 23,
+          "endLine": 28,
+          "category": "Bugs",
+          "id": "src/app/auth/login/page.tsx::28:7::react-doctor/nextjs-no-client-side-redirect::e954564883fc8ee5e8662fa96e8a847414693952312b0a5614eedbddc3259e1e",
+          "normalizedFilePath": "src/app/auth/login/page.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/app/auth/signup/page.tsx",
+          "plugin": "react-doctor",
+          "rule": "label-has-associated-control",
+          "severity": "warning",
+          "title": "Label missing associated control",
+          "message": "Screen reader users can't tell which input this label names because it's tied to none, so add `htmlFor` or wrap the input inside it.",
+          "help": "Tie every label to a control with `htmlFor`, or by nesting the input.",
+          "line": 164,
+          "column": 15,
+          "offset": 5940,
+          "length": 41,
+          "endLine": 164,
+          "category": "Accessibility",
+          "matchByOccurrence": true,
+          "id": "src/app/auth/signup/page.tsx::164:15::react-doctor/label-has-associated-control::bd02bb7d17131af17130278c262805df4e8f9fc17abee3065e11951a48a41bdc",
+          "normalizedFilePath": "src/app/auth/signup/page.tsx",
+          "tags": [
+            "react-jsx-only"
+          ]
+        },
+        {
+          "filePath": "src/app/auth/signup/page.tsx",
+          "plugin": "react-doctor",
+          "rule": "label-has-associated-control",
+          "severity": "warning",
+          "title": "Label missing associated control",
+          "message": "Screen reader users can't tell which input this label names because it's tied to none, so add `htmlFor` or wrap the input inside it.",
+          "help": "Tie every label to a control with `htmlFor`, or by nesting the input.",
+          "line": 180,
+          "column": 15,
+          "offset": 6672,
+          "length": 41,
+          "endLine": 180,
+          "category": "Accessibility",
+          "matchByOccurrence": true,
+          "id": "src/app/auth/signup/page.tsx::180:15::react-doctor/label-has-associated-control::bd02bb7d17131af17130278c262805df4e8f9fc17abee3065e11951a48a41bdc",
+          "normalizedFilePath": "src/app/auth/signup/page.tsx",
+          "tags": [
+            "react-jsx-only"
+          ]
+        },
+        {
+          "filePath": "src/app/layout.tsx",
+          "plugin": "react-doctor",
+          "rule": "nextjs-no-font-link",
+          "severity": "warning",
+          "title": "Google Fonts loaded via link",
+          "message": "Loading Google Fonts with <link> blocks rendering & shifts layout.",
+          "help": "`import { Inter } from \"next/font/google\"` for self-hosting, zero layout shift, and no render-blocking requests",
+          "line": 26,
+          "column": 9,
+          "offset": 885,
+          "length": 151,
+          "endLine": 26,
+          "category": "Bugs",
+          "id": "src/app/layout.tsx::26:9::react-doctor/nextjs-no-font-link::2d496aa45d1c497d51118e57eaf0af4fa1821509191056b54efabf9931f6305d",
+          "normalizedFilePath": "src/app/layout.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/app/media/[type]/[id]/page.tsx",
+          "plugin": "react-doctor",
+          "rule": "nextjs-no-a-element",
+          "severity": "warning",
+          "title": "Plain anchor reloads internal Next.js links",
+          "message": "Plain <a> reloads the whole page for internal links, so Next.js loses client-side navigation and prefetching.",
+          "help": "`import Link from 'next/link'` for client-side navigation, prefetching, and preserved scroll position",
+          "line": 84,
+          "column": 77,
+          "offset": 3604,
+          "length": 40,
+          "endLine": 84,
+          "category": "Bugs",
+          "id": "src/app/media/[type]/[id]/page.tsx::84:77::react-doctor/nextjs-no-a-element::1c36e6071a1de05e2ffd0dfbd2dd3ffd1e48b72d589e4a13866ff3157d121ab8",
+          "normalizedFilePath": "src/app/media/[type]/[id]/page.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/app/media/[type]/[id]/page.tsx",
+          "plugin": "react-doctor",
+          "rule": "label-has-associated-control",
+          "severity": "warning",
+          "title": "Label missing associated control",
+          "message": "Screen reader users can't tell which input this label names because it's tied to none, so add `htmlFor` or wrap the input inside it.",
+          "help": "Tie every label to a control with `htmlFor`, or by nesting the input.",
+          "line": 107,
+          "column": 21,
+          "offset": 4735,
+          "length": 73,
+          "endLine": 107,
+          "category": "Accessibility",
+          "matchByOccurrence": true,
+          "id": "src/app/media/[type]/[id]/page.tsx::107:21::react-doctor/label-has-associated-control::bd02bb7d17131af17130278c262805df4e8f9fc17abee3065e11951a48a41bdc",
+          "normalizedFilePath": "src/app/media/[type]/[id]/page.tsx",
+          "tags": [
+            "react-jsx-only"
+          ]
+        },
+        {
+          "filePath": "src/app/page.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-transition-all",
+          "severity": "warning",
+          "title": "transition: all animates everything",
+          "message": "Your users see janky animation because `transition-all` animates every property that changes, including expensive layout ones and instant ones like focus rings. Name the properties: `transition-colors`, `transition-opacity`, or `transition-transform`.",
+          "help": "List the specific properties: `transition: \"opacity 200ms, transform 200ms\"`. In Tailwind, use `transition-colors`, `transition-opacity`, or `transition-transform`",
+          "line": 41,
+          "column": 15,
+          "offset": 2311,
+          "length": 131,
+          "endLine": 41,
+          "category": "Performance",
+          "id": "src/app/page.tsx::41:15::react-doctor/no-transition-all::c5a3bb303c65b82c66da02b22dd9183e867d568ecd94d26ce567553542aebabd",
+          "normalizedFilePath": "src/app/page.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/app/profile/[uid]/followers/page.tsx",
+          "plugin": "react-doctor",
+          "rule": "duplicate-jsx-subtree",
+          "severity": "warning",
+          "title": "Duplicated JSX structure",
+          "message": "2 copies of this 9-node JSX tree appear across 2 files, repeating about 14 lines. Composition path: FollowUserCard > Link.",
+          "help": "Consider extracting a shared component if these trees represent the same UI concept. Keep them separate when the resemblance is incidental or the variants are likely to evolve independently.",
+          "line": 76,
+          "column": 5,
+          "endLine": 89,
+          "endColumn": 12,
+          "category": "Maintainability",
+          "relatedLocations": [
+            {
+              "filePath": "src/app/profile/[uid]/following/page.tsx",
+              "line": 76,
+              "column": 5,
+              "endLine": 89,
+              "endColumn": 12,
+              "message": "Matching JSX subtree (2 of 2) at FollowUserCard > Link."
+            }
+          ],
+          "id": "src/app/profile/[uid]/followers/page.tsx::76:5::react-doctor/duplicate-jsx-subtree::6c8ba57d5a1ce0e8b16355745918097b06554a87d39319df0b9776a137a757a9",
+          "normalizedFilePath": "src/app/profile/[uid]/followers/page.tsx",
+          "tags": [
+            "project-analysis"
+          ]
+        },
+        {
+          "filePath": "src/app/profile/[uid]/followers/page.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-transition-all",
+          "severity": "warning",
+          "title": "transition: all animates everything",
+          "message": "Your users see janky animation because `transition-all` animates every property that changes, including expensive layout ones and instant ones like focus rings. Name the properties: `transition-colors`, `transition-opacity`, or `transition-transform`.",
+          "help": "List the specific properties: `transition: \"opacity 200ms, transform 200ms\"`. In Tailwind, use `transition-colors`, `transition-opacity`, or `transition-transform`",
+          "line": 77,
+          "column": 7,
+          "offset": 2934,
+          "length": 123,
+          "endLine": 77,
+          "category": "Performance",
+          "id": "src/app/profile/[uid]/followers/page.tsx::77:7::react-doctor/no-transition-all::c5a3bb303c65b82c66da02b22dd9183e867d568ecd94d26ce567553542aebabd",
+          "normalizedFilePath": "src/app/profile/[uid]/followers/page.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/app/profile/[uid]/following/page.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-transition-all",
+          "severity": "warning",
+          "title": "transition: all animates everything",
+          "message": "Your users see janky animation because `transition-all` animates every property that changes, including expensive layout ones and instant ones like focus rings. Name the properties: `transition-colors`, `transition-opacity`, or `transition-transform`.",
+          "help": "List the specific properties: `transition: \"opacity 200ms, transform 200ms\"`. In Tailwind, use `transition-colors`, `transition-opacity`, or `transition-transform`",
+          "line": 77,
+          "column": 7,
+          "offset": 2943,
+          "length": 123,
+          "endLine": 77,
+          "category": "Performance",
+          "id": "src/app/profile/[uid]/following/page.tsx::77:7::react-doctor/no-transition-all::c5a3bb303c65b82c66da02b22dd9183e867d568ecd94d26ce567553542aebabd",
+          "normalizedFilePath": "src/app/profile/[uid]/following/page.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/app/profile/[uid]/page.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-high-complexity-react-function",
+          "severity": "warning",
+          "title": "React function has high control-flow complexity",
+          "message": "`ProfilePage` has cyclomatic complexity 51, cognitive complexity 54, and maximum nesting depth 4, so its React logic is hard to understand and change. Extract independent branches into components or hooks.",
+          "help": "Extract independent render branches and state logic into focused components or hooks until the control flow is easy to follow.",
+          "line": 39,
+          "column": 16,
+          "offset": 1992,
+          "length": 22082,
+          "endLine": 515,
+          "category": "Maintainability",
+          "id": "src/app/profile/[uid]/page.tsx::39:16::react-doctor/no-high-complexity-react-function::254e22823a8eace06722a50247fdf35c483c86f04976f8103b9959976e8380f2",
+          "normalizedFilePath": "src/app/profile/[uid]/page.tsx",
+          "tags": [
+            "react-jsx-only",
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/app/profile/[uid]/page.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-giant-component",
+          "severity": "warning",
+          "title": "Large component is hard to read and change",
+          "message": "Component \"ProfilePage\" is over 300 lines long, which is hard to read & change. Split it into a few smaller components.",
+          "help": "Pull each section into its own component so the parent is easier to read, test, and change.",
+          "line": 39,
+          "column": 25,
+          "offset": 2001,
+          "length": 11,
+          "endLine": 39,
+          "category": "Maintainability",
+          "id": "src/app/profile/[uid]/page.tsx::39:25::react-doctor/no-giant-component::31221c5b383cc398ad61285bb31d4cf032718c2a3930676a31a4e5e0650b2f8f",
+          "normalizedFilePath": "src/app/profile/[uid]/page.tsx",
+          "tags": [
+            "react-jsx-only",
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/app/search/page.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-transition-all",
+          "severity": "warning",
+          "title": "transition: all animates everything",
+          "message": "Your users see janky animation because `transition-all` animates every property that changes, including expensive layout ones and instant ones like focus rings. Name the properties: `transition-colors`, `transition-opacity`, or `transition-transform`.",
+          "help": "List the specific properties: `transition: \"opacity 200ms, transform 200ms\"`. In Tailwind, use `transition-colors`, `transition-opacity`, or `transition-transform`",
+          "line": 103,
+          "column": 23,
+          "offset": 4550,
+          "length": 127,
+          "endLine": 103,
+          "category": "Performance",
+          "id": "src/app/search/page.tsx::103:23::react-doctor/no-transition-all::c5a3bb303c65b82c66da02b22dd9183e867d568ecd94d26ce567553542aebabd",
+          "normalizedFilePath": "src/app/search/page.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/app/settings/page.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-impure-state-updater",
+          "severity": "error",
+          "title": "State updater has side effects",
+          "message": "This state updater performs the nested state update \"setEmail()\". React may run updater functions more than once, so side effects here can repeat or observe inconsistent external state.",
+          "help": "Keep state updater callbacks pure and return only the next state. Move notifications, storage, timers, ref writes, and other external work into the event or effect that queues the update.",
+          "line": 214,
+          "column": 42,
+          "offset": 8083,
+          "length": 229,
+          "endLine": 219,
+          "category": "Bugs",
+          "id": "src/app/settings/page.tsx::214:42::react-doctor/no-impure-state-updater::4f93d58c71a7f82e996266911d425cbdefc985d6a848ce8244b2229ea1242eaa",
+          "normalizedFilePath": "src/app/settings/page.tsx",
+          "tags": []
+        },
+        {
+          "filePath": "src/app/settings/page.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-impure-state-updater",
+          "severity": "error",
+          "title": "State updater has side effects",
+          "message": "This state updater performs the nested state update \"setPassword()\". React may run updater functions more than once, so side effects here can repeat or observe inconsistent external state.",
+          "help": "Keep state updater callbacks pure and return only the next state. Move notifications, storage, timers, ref writes, and other external work into the event or effect that queues the update.",
+          "line": 237,
+          "column": 42,
+          "offset": 8989,
+          "length": 226,
+          "endLine": 242,
+          "category": "Bugs",
+          "id": "src/app/settings/page.tsx::237:42::react-doctor/no-impure-state-updater::bc8d802ca0c85bf1db9af8e082ff1d68778de53622fcbcc7f59e15ce4f26a3f6",
+          "normalizedFilePath": "src/app/settings/page.tsx",
+          "tags": []
+        },
+        {
+          "filePath": "src/components/media-community.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-high-complexity-react-function",
+          "severity": "warning",
+          "title": "React function has high control-flow complexity",
+          "message": "`MediaCommunity` has cyclomatic complexity 15, cognitive complexity 24, and maximum nesting depth 3, so its React logic is hard to understand and change. Extract independent branches into components or hooks.",
+          "help": "Extract independent render branches and state logic into focused components or hooks until the control flow is easy to follow.",
+          "line": 28,
+          "column": 8,
+          "offset": 735,
+          "length": 4781,
+          "endLine": 174,
+          "category": "Maintainability",
+          "id": "src/components/media-community.tsx::28:8::react-doctor/no-high-complexity-react-function::3892410610fddc636a2ad6ba0e9e0f9c900546a61684b224b38e36086d97556a",
+          "normalizedFilePath": "src/components/media-community.tsx",
+          "tags": [
+            "react-jsx-only",
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/components/ui/carousel.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-pass-data-to-parent",
+          "severity": "warning",
+          "title": "Data passed to parent via effect",
+          "message": "Handing data back to a parent from a useEffect costs your users an extra render.",
+          "help": "Fetch the data in the parent and pass it down as a prop (or return it from the hook), instead of handing it back up through a prop callback in a useEffect. See https://react.dev/learn/you-might-not-need-an-effect#passing-data-to-the-parent",
+          "line": 102,
+          "column": 5,
+          "offset": 2456,
+          "length": 11,
+          "endLine": 102,
+          "category": "Bugs",
+          "id": "src/components/ui/carousel.tsx::102:5::react-doctor/no-pass-data-to-parent::f9a337f15a58a63835a2dfa409b9f3cc5e142f61a51153dfbe94d0c4ece3edf2",
+          "normalizedFilePath": "src/components/ui/carousel.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/components/ui/carousel.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-pass-live-state-to-parent",
+          "severity": "warning",
+          "title": "Live state pushed to parent via effect",
+          "message": "Pushing state up to a parent from a useEffect costs your users an extra render.",
+          "help": "Move the state up to the parent (or return it from the hook), instead of handing it back up through a prop callback in a useEffect. See https://react.dev/learn/you-might-not-need-an-effect#notifying-parent-components-about-state-changes",
+          "line": 102,
+          "column": 5,
+          "offset": 2456,
+          "length": 11,
+          "endLine": 102,
+          "category": "Bugs",
+          "id": "src/components/ui/carousel.tsx::102:5::react-doctor/no-pass-live-state-to-parent::b4ca677c4f4ac350ed4e36aab18c8d11638b2b00a18f93465d1a2907b3298aa7",
+          "normalizedFilePath": "src/components/ui/carousel.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/components/ui/carousel.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-prop-callback-in-effect",
+          "severity": "warning",
+          "title": "Parent kept in sync with a callback effect",
+          "message": "Your parent re-renders on every local state change because this useEffect calls the prop \"setApi\" just to stay in sync.",
+          "help": "Move the shared state into a Provider so both sides read the same value. Then you don't need a useEffect to keep them in sync.",
+          "line": 102,
+          "column": 5,
+          "offset": 2456,
+          "length": 11,
+          "endLine": 102,
+          "category": "Bugs",
+          "id": "src/components/ui/carousel.tsx::102:5::react-doctor/no-prop-callback-in-effect::833e638ba72417e98841c78e27e67e4ac8e545cadedb481962a438397023ce5e",
+          "normalizedFilePath": "src/components/ui/carousel.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/components/ui/carousel.tsx",
+          "plugin": "react-doctor",
+          "rule": "jsx-no-constructed-context-values",
+          "severity": "warning",
+          "title": "Unstable context provider value",
+          "message": "Every reader of this context redraws on each render because you build its `value` inline.",
+          "help": "Wrap the context value in `useMemo` or move it outside the component so consumers do not redraw every render.",
+          "line": 122,
+          "column": 7,
+          "offset": 2807,
+          "length": 252,
+          "endLine": 132,
+          "category": "Performance",
+          "id": "src/components/ui/carousel.tsx::122:7::react-doctor/jsx-no-constructed-context-values::47134b161e725a1fca0ce2497b72f763e5cf13c6193275a422e5a7cc197d2084",
+          "normalizedFilePath": "src/components/ui/carousel.tsx",
+          "tags": [
+            "react-jsx-only"
+          ]
+        },
+        {
+          "filePath": "src/components/ui/chart.tsx",
+          "plugin": "react-doctor",
+          "rule": "prefer-dynamic-import",
+          "severity": "warning",
+          "title": "Heavy library loaded eagerly",
+          "message": "\"recharts\" ships extra code to your users up front & slows page load. Load it on demand with React.lazy() or next/dynamic.",
+          "help": "Load it only when needed: `const Component = dynamic(() => import('library'), { ssr: false })` from next/dynamic, or React.lazy().",
+          "line": 4,
+          "column": 1,
+          "offset": 47,
+          "length": 46,
+          "endLine": 4,
+          "category": "Performance",
+          "id": "src/components/ui/chart.tsx::4:1::react-doctor/prefer-dynamic-import::aa74bcf8d3fe1cc500c6421d00ac5f5c1b319c3f7a38b484e7b1e155c79a1bda",
+          "normalizedFilePath": "src/components/ui/chart.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/components/ui/chart.tsx",
+          "plugin": "react-doctor",
+          "rule": "jsx-no-constructed-context-values",
+          "severity": "warning",
+          "title": "Unstable context provider value",
+          "message": "Every reader of this context redraws on each render because you build its `value` inline.",
+          "help": "Wrap the context value in `useMemo` or move it outside the component so consumers do not redraw every render.",
+          "line": 54,
+          "column": 28,
+          "offset": 1193,
+          "length": 18,
+          "endLine": 54,
+          "category": "Performance",
+          "id": "src/components/ui/chart.tsx::54:28::react-doctor/jsx-no-constructed-context-values::47134b161e725a1fca0ce2497b72f763e5cf13c6193275a422e5a7cc197d2084",
+          "normalizedFilePath": "src/components/ui/chart.tsx",
+          "tags": [
+            "react-jsx-only"
+          ]
+        },
+        {
+          "filePath": "src/components/ui/chart.tsx",
+          "plugin": "react-doctor",
+          "rule": "rerender-memo-before-early-return",
+          "severity": "warning",
+          "title": "useMemo before an early return",
+          "message": "This rebuilds the JSX whenever its dependencies change even on renders that take the early return, so move the JSX into a child component rendered after the early return to skip it",
+          "help": "Move the JSX into a child component rendered after the early return, so renders that take the early return never build it",
+          "line": 134,
+          "column": 9,
+          "offset": 3599,
+          "length": 842,
+          "endLine": 168,
+          "category": "Performance",
+          "id": "src/components/ui/chart.tsx::134:9::react-doctor/rerender-memo-before-early-return::b4af1469a5652bb39a408584048ef24479f1f6e4bd380498974885d1c5f8b1cc",
+          "normalizedFilePath": "src/components/ui/chart.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/components/ui/form.tsx",
+          "plugin": "react-doctor",
+          "rule": "jsx-no-constructed-context-values",
+          "severity": "warning",
+          "title": "Unstable context provider value",
+          "message": "Every reader of this context redraws on each render because you build its `value` inline.",
+          "help": "Wrap the context value in `useMemo` or move it outside the component so consumers do not redraw every render.",
+          "line": 38,
+          "column": 32,
+          "offset": 919,
+          "length": 28,
+          "endLine": 38,
+          "category": "Performance",
+          "id": "src/components/ui/form.tsx::38:32::react-doctor/jsx-no-constructed-context-values::47134b161e725a1fca0ce2497b72f763e5cf13c6193275a422e5a7cc197d2084",
+          "normalizedFilePath": "src/components/ui/form.tsx",
+          "tags": [
+            "react-jsx-only"
+          ]
+        },
+        {
+          "filePath": "src/components/ui/form.tsx",
+          "plugin": "react-doctor",
+          "rule": "jsx-no-constructed-context-values",
+          "severity": "warning",
+          "title": "Unstable context provider value",
+          "message": "Every reader of this context redraws on each render because you build its `value` inline.",
+          "help": "Wrap the context value in `useMemo` or move it outside the component so consumers do not redraw every render.",
+          "line": 83,
+          "column": 31,
+          "offset": 1971,
+          "length": 14,
+          "endLine": 83,
+          "category": "Performance",
+          "id": "src/components/ui/form.tsx::83:31::react-doctor/jsx-no-constructed-context-values::47134b161e725a1fca0ce2497b72f763e5cf13c6193275a422e5a7cc197d2084",
+          "normalizedFilePath": "src/components/ui/form.tsx",
+          "tags": [
+            "react-jsx-only"
+          ]
+        },
+        {
+          "filePath": "src/components/ui/progress.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-transition-all",
+          "severity": "warning",
+          "title": "transition: all animates everything",
+          "message": "Your users see janky animation because `transition-all` animates every property that changes, including expensive layout ones and instant ones like focus rings. Name the properties: `transition-colors`, `transition-opacity`, or `transition-transform`.",
+          "help": "List the specific properties: `transition: \"opacity 200ms, transform 200ms\"`. In Tailwind, use `transition-colors`, `transition-opacity`, or `transition-transform`",
+          "line": 24,
+          "column": 7,
+          "offset": 553,
+          "length": 173,
+          "endLine": 27,
+          "category": "Performance",
+          "id": "src/components/ui/progress.tsx::24:7::react-doctor/no-transition-all::c5a3bb303c65b82c66da02b22dd9183e867d568ecd94d26ce567553542aebabd",
+          "normalizedFilePath": "src/components/ui/progress.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/firebase/provider.tsx",
+          "plugin": "react-doctor",
+          "rule": "no-eager-new-in-use-state-initializer",
+          "severity": "warning",
+          "title": "Eager constructor in useState initializer",
+          "message": "new Error() inside useState constructs a fresh instance on every render and discards it. Wrap the construction in a lazy initializer so it only runs once.",
+          "help": "Wrap nontrivial construction in a function (`useState(() => new X())`) so it only runs on the first render.",
+          "line": 75,
+          "column": 30,
+          "offset": 2073,
+          "length": 39,
+          "endLine": 75,
+          "category": "Performance",
+          "id": "src/firebase/provider.tsx::75:30::react-doctor/no-eager-new-in-use-state-initializer::e4bd48d16665faeb84ec5bdddfb76891562c5a106969b1dbd03ed4f56c2c9147",
+          "normalizedFilePath": "src/firebase/provider.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/firebase/provider.tsx",
+          "plugin": "react-doctor",
+          "rule": "exhaustive-deps",
+          "severity": "warning",
+          "title": "Missing effect dependencies",
+          "message": "`useMemo`'s callback is defined elsewhere, so dependencies can't be checked and stale values can slip through.",
+          "help": "Don't blindly add missing dependencies. Read the hook callback first.\n\nBad:\nuseEffect(() => {\n  setCount(count + 1);\n}, [count]);\n\nBetter:\nuseEffect(() => {\n  setCount((currentCount) => currentCount + 1);\n}, []);\n\nIf the missing value is recreated every render, move it inside the hook or stabilize it before adding it to deps.",
+          "line": 194,
+          "column": 28,
+          "offset": 5311,
+          "length": 7,
+          "endLine": 194,
+          "category": "Bugs",
+          "id": "src/firebase/provider.tsx::194:28::react-doctor/exhaustive-deps::c313afd389363bf35637811fc04eb697b4a161bea3fcc022d46fd11d82be13a2",
+          "normalizedFilePath": "src/firebase/provider.tsx",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/hooks/use-require-user.ts",
+          "plugin": "react-doctor",
+          "rule": "nextjs-no-client-side-redirect",
+          "severity": "warning",
+          "title": "Client-side redirect for navigation",
+          "message": "router.replace() in useEffect flashes the wrong page before redirecting.",
+          "help": "Avoid redirects inside useEffect. Use an event handler, middleware, or server-side redirect (App Router: redirect() from next/navigation; Pages Router: getServerSideProps redirect)",
+          "line": 14,
+          "column": 7,
+          "offset": 363,
+          "length": 26,
+          "endLine": 14,
+          "category": "Bugs",
+          "id": "src/hooks/use-require-user.ts::14:7::react-doctor/nextjs-no-client-side-redirect::e954564883fc8ee5e8662fa96e8a847414693952312b0a5614eedbddc3259e1e",
+          "normalizedFilePath": "src/hooks/use-require-user.ts",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "src/lib/profile-images.ts",
+          "plugin": "react-doctor",
+          "rule": "no-create-object-url-without-revoke",
+          "severity": "warning",
+          "title": "createObjectURL without revokeObjectURL",
+          "message": "`URL.createObjectURL(...)` pins the underlying Blob/File in memory, and this produced URL is not provably revoked. Store the URL and pass that same value to `URL.revokeObjectURL` once you're done so the Blob can be freed.",
+          "help": "Call `URL.revokeObjectURL(url)` once the object URL is no longer needed (after the download, in a `useEffect` cleanup, or on unmount). An object URL keeps its Blob/File alive for the document lifetime until it is revoked.",
+          "line": 64,
+          "column": 15,
+          "offset": 1778,
+          "length": 25,
+          "endLine": 64,
+          "category": "Performance",
+          "id": "src/lib/profile-images.ts::64:15::react-doctor/no-create-object-url-without-revoke::86cacb22baaa3895440514035083770abc6cbb80aa36c428f1fb150a767040ad",
+          "normalizedFilePath": "src/lib/profile-images.ts",
+          "tags": [
+            "test-noise"
+          ]
+        },
+        {
+          "filePath": "storage.rules",
+          "plugin": "react-doctor",
+          "rule": "firebase-permissive-rules",
+          "severity": "error",
+          "title": "Permissive Firebase security rule",
+          "message": "Firebase rules grant broad access to everyone or to any signed-in user, which is the Chattr/Firewreck failure mode.",
+          "help": "Bind every read/write to `request.auth.uid`, immutable ownership, and tenant membership instead of treating sign-in as authorization.",
+          "line": 6,
+          "column": 7,
+          "category": "Security",
+          "id": "storage.rules::6:7::react-doctor/firebase-permissive-rules::6527774a60306911344bb71eb22be3c8fce06bb6ae1ad39bccfd062a2ab31e34",
+          "normalizedFilePath": "storage.rules",
+          "tags": [
+            "security-scan"
+          ]
+        }
+      ],
+      "score": null,
+      "skippedChecks": [],
+      "analyzedFiles": [
+        "next-env.d.ts",
+        "next.config.ts",
+        "page.tsx",
+        "postcss.config.mjs",
+        "src/app/api/gifs/route.ts",
+        "src/app/api/media/route.ts",
+        "src/app/auth/login/page.tsx",
+        "src/app/auth/signup/page.tsx",
+        "src/app/auth/verify/page.tsx",
+        "src/app/error.tsx",
+        "src/app/feed/layout.tsx",
+        "src/app/feed/page.tsx",
+        "src/app/layout.tsx",
+        "src/app/lists/page.tsx",
+        "src/app/media/[type]/[id]/page.tsx",
+        "src/app/not-found.tsx",
+        "src/app/page.tsx",
+        "src/app/people/page.tsx",
+        "src/app/posts/[id]/page.tsx",
+        "src/app/profile/[uid]/followers/page.tsx",
+        "src/app/profile/[uid]/following/page.tsx",
+        "src/app/profile/[uid]/page.tsx",
+        "src/app/search/page.tsx",
+        "src/app/settings/page.tsx",
+        "src/components/FirebaseErrorListener.tsx",
+        "src/components/RatingComponent.tsx",
+        "src/components/auth-required.tsx",
+        "src/components/layout/brand-logo.tsx",
+        "src/components/layout/main-nav.tsx",
+        "src/components/library.tsx",
+        "src/components/media-community.tsx",
+        "src/components/media-picker.tsx",
+        "src/components/social/author.tsx",
+        "src/components/social/post-card.tsx",
+        "src/components/social/post-composer.tsx",
+        "src/components/social/profile-content.tsx",
+        "src/components/ui/accordion.tsx",
+        "src/components/ui/alert-dialog.tsx",
+        "src/components/ui/alert.tsx",
+        "src/components/ui/avatar.tsx",
+        "src/components/ui/badge-variants.ts",
+        "src/components/ui/badge.tsx",
+        "src/components/ui/button-variants.ts",
+        "src/components/ui/button.tsx",
+        "src/components/ui/calendar.tsx",
+        "src/components/ui/card.tsx",
+        "src/components/ui/carousel.tsx",
+        "src/components/ui/chart.tsx",
+        "src/components/ui/checkbox.tsx",
+        "src/components/ui/collapsible.tsx",
+        "src/components/ui/dialog.tsx",
+        "src/components/ui/dropdown-menu.tsx",
+        "src/components/ui/form.tsx",
+        "src/components/ui/input.tsx",
+        "src/components/ui/label.tsx",
+        "src/components/ui/menubar.tsx",
+        "src/components/ui/popover.tsx",
+        "src/components/ui/progress.tsx",
+        "src/components/ui/radio-group.tsx",
+        "src/components/ui/scroll-area.tsx",
+        "src/components/ui/select.tsx",
+        "src/components/ui/separator.tsx",
+        "src/components/ui/sheet.tsx",
+        "src/components/ui/sidebar.tsx",
+        "src/components/ui/skeleton.tsx",
+        "src/components/ui/slider.tsx",
+        "src/components/ui/switch.tsx",
+        "src/components/ui/table.tsx",
+        "src/components/ui/tabs.tsx",
+        "src/components/ui/textarea.tsx",
+        "src/components/ui/toast.tsx",
+        "src/components/ui/toaster.tsx",
+        "src/components/ui/tooltip.tsx",
+        "src/firebase/client-provider.tsx",
+        "src/firebase/config.ts",
+        "src/firebase/context.ts",
+        "src/firebase/error-emitter.ts",
+        "src/firebase/errors.ts",
+        "src/firebase/firestore/use-collection.tsx",
+        "src/firebase/firestore/use-doc.tsx",
+        "src/firebase/index.ts",
+        "src/firebase/non-blocking-login.tsx",
+        "src/firebase/non-blocking-updates.tsx",
+        "src/firebase/provider.tsx",
+        "src/hooks/use-feed.ts",
+        "src/hooks/use-mobile.tsx",
+        "src/hooks/use-profile.ts",
+        "src/hooks/use-require-user.ts",
+        "src/hooks/use-toast.ts",
+        "src/lib/email-verification.ts",
+        "src/lib/firebase-storage.ts",
+        "src/lib/gif-provider.ts",
+        "src/lib/gif-service.ts",
+        "src/lib/media-model.ts",
+        "src/lib/media-provider.ts",
+        "src/lib/media-service.ts",
+        "src/lib/placeholder-images.ts",
+        "src/lib/profile-images.ts",
+        "src/lib/social-actions.ts",
+        "src/lib/social.ts",
+        "src/lib/user-profile.ts",
+        "src/lib/utils.ts",
+        "tailwind.config.ts"
+      ],
+      "analyzedFileCount": 103,
+      "complete": true,
+      "scannedFileCount": 103,
+      "elapsedMilliseconds": 161260.9125
+    }
+  ],
+  "diagnostics": [
+    {
+      "filePath": ".env.local",
+      "plugin": "react-doctor",
+      "rule": "repository-secret-file",
+      "severity": "error",
+      "title": "Secret file checked into repository",
+      "message": "A repository credential/config file contains secret-looking values.",
+      "help": "Remove committed env files, service-account credentials, npm auth tokens, and webhook URLs; rotate exposed values and keep only redacted examples in source.",
+      "line": 5,
+      "column": 1,
+      "category": "Security",
+      "id": ".env.local::5:1::react-doctor/repository-secret-file::fe3258ccaf32f6cd80b812cc3b468dbcba98b8fdabcffd6c080e7d1ef8f3ee9f",
+      "normalizedFilePath": ".env.local",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-dev/server/chunks/ssr/[root-of-the-server]__edcd46fe._.js.map",
+      "plugin": "react-doctor",
+      "rule": "artifact-env-leak",
+      "severity": "error",
+      "title": "Server env leaked to browser artifact",
+      "message": "A browser artifact contains server-secret environment names or a full environment dump shape.",
+      "help": "Treat public env prefixes as publication, not secrecy; keep secret env vars server-only and rebuild after rotating leaked keys.",
+      "line": 16,
+      "column": 934,
+      "category": "Security",
+      "id": ".next-dev/server/chunks/ssr/[root-of-the-server]__edcd46fe._.js.map::16:934::react-doctor/artifact-env-leak::007361af6def595432b64d1e81a048456d2c269f0ce0335e0d97759a2857b79c",
+      "normalizedFilePath": ".next-dev/server/chunks/ssr/[root-of-the-server]__edcd46fe._.js.map",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-dev/server/chunks/ssr/node_modules_97275da7._.js",
+      "plugin": "react-doctor",
+      "rule": "jwt-insecure-verification",
+      "severity": "error",
+      "title": "JWT verified with the 'none' algorithm",
+      "message": "JWT is configured with the 'none' algorithm, which disables signature verification, so any forged token is accepted.",
+      "help": "Never accept the `none` algorithm; it disables signature verification and lets any forged token through. Pin the real algorithm(s) explicitly (`jwt.verify(token, key, { algorithms: ['RS256'] })`).",
+      "line": 821,
+      "column": 9,
+      "category": "Security",
+      "id": ".next-dev/server/chunks/ssr/node_modules_97275da7._.js::821:9::react-doctor/jwt-insecure-verification::47a5419474cba67061fd39f2c0a093aa7b384f8bcf07acd5b7b9352ac954d609",
+      "normalizedFilePath": ".next-dev/server/chunks/ssr/node_modules_97275da7._.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-dev/static/chunks/node_modules_2c30beed._.js",
+      "plugin": "react-doctor",
+      "rule": "jwt-insecure-verification",
+      "severity": "error",
+      "title": "JWT verified with the 'none' algorithm",
+      "message": "JWT is configured with the 'none' algorithm, which disables signature verification, so any forged token is accepted.",
+      "help": "Never accept the `none` algorithm; it disables signature verification and lets any forged token through. Pin the real algorithm(s) explicitly (`jwt.verify(token, key, { algorithms: ['RS256'] })`).",
+      "line": 823,
+      "column": 9,
+      "category": "Security",
+      "id": ".next-dev/static/chunks/node_modules_2c30beed._.js::823:9::react-doctor/jwt-insecure-verification::47a5419474cba67061fd39f2c0a093aa7b384f8bcf07acd5b7b9352ac954d609",
+      "normalizedFilePath": ".next-dev/static/chunks/node_modules_2c30beed._.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-dev/static/chunks/node_modules_next_dist_build_polyfills_polyfill-nomodule.js",
+      "plugin": "react-doctor",
+      "rule": "insecure-crypto-risk",
+      "severity": "warning",
+      "title": "Weak cryptography in security context",
+      "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+      "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+      "line": 1,
+      "column": 3208,
+      "category": "Security",
+      "id": ".next-dev/static/chunks/node_modules_next_dist_build_polyfills_polyfill-nomodule.js::1:3208::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+      "normalizedFilePath": ".next-dev/static/chunks/node_modules_next_dist_build_polyfills_polyfill-nomodule.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-dev/static/chunks/src_7817ebd8._.js.map",
+      "plugin": "react-doctor",
+      "rule": "artifact-env-leak",
+      "severity": "error",
+      "title": "Server env leaked to browser artifact",
+      "message": "A browser artifact contains server-secret environment names or a full environment dump shape.",
+      "help": "Treat public env prefixes as publication, not secrecy; keep secret env vars server-only and rebuild after rotating leaked keys.",
+      "line": 16,
+      "column": 934,
+      "category": "Security",
+      "id": ".next-dev/static/chunks/src_7817ebd8._.js.map::16:934::react-doctor/artifact-env-leak::007361af6def595432b64d1e81a048456d2c269f0ce0335e0d97759a2857b79c",
+      "normalizedFilePath": ".next-dev/static/chunks/src_7817ebd8._.js.map",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-preview/server/vendor-chunks/@firebase.js",
+      "plugin": "react-doctor",
+      "rule": "insecure-crypto-risk",
+      "severity": "warning",
+      "title": "Weak cryptography in security context",
+      "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+      "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+      "line": 50,
+      "column": 801846,
+      "category": "Security",
+      "id": ".next-preview/server/vendor-chunks/@firebase.js::50:801846::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+      "normalizedFilePath": ".next-preview/server/vendor-chunks/@firebase.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-preview/server/vendor-chunks/firebase.js",
+      "plugin": "react-doctor",
+      "rule": "local-rpc-native-bridge-risk",
+      "severity": "warning",
+      "title": "Weak localhost native bridge boundary",
+      "message": "Code appears to bridge browser code to localhost/native capabilities with weak origin or update/install checks.",
+      "help": "Use exact origin allowlists after URL parsing, per-request nonces, narrow methods, and never expose install/update commands to arbitrary web pages.",
+      "line": 70,
+      "column": 288695,
+      "category": "Security",
+      "id": ".next-preview/server/vendor-chunks/firebase.js::70:288695::react-doctor/local-rpc-native-bridge-risk::bca81e3cc8b9b6bfd379a89b0de7c15d337447041c5639e151f53b311ce27725",
+      "normalizedFilePath": ".next-preview/server/vendor-chunks/firebase.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-preview/static/chunks/app/auth/login/page.js",
+      "plugin": "react-doctor",
+      "rule": "insecure-crypto-risk",
+      "severity": "warning",
+      "title": "Weak cryptography in security context",
+      "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+      "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+      "line": 51,
+      "column": 38218,
+      "category": "Security",
+      "id": ".next-preview/static/chunks/app/auth/login/page.js::51:38218::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+      "normalizedFilePath": ".next-preview/static/chunks/app/auth/login/page.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-preview/static/chunks/app/auth/login/page.js",
+      "plugin": "react-doctor",
+      "rule": "local-rpc-native-bridge-risk",
+      "severity": "warning",
+      "title": "Weak localhost native bridge boundary",
+      "message": "Code appears to bridge browser code to localhost/native capabilities with weak origin or update/install checks.",
+      "help": "Use exact origin allowlists after URL parsing, per-request nonces, narrow methods, and never expose install/update commands to arbitrary web pages.",
+      "line": 227,
+      "column": 294039,
+      "category": "Security",
+      "id": ".next-preview/static/chunks/app/auth/login/page.js::227:294039::react-doctor/local-rpc-native-bridge-risk::bca81e3cc8b9b6bfd379a89b0de7c15d337447041c5639e151f53b311ce27725",
+      "normalizedFilePath": ".next-preview/static/chunks/app/auth/login/page.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-preview/static/chunks/app/feed/layout.js",
+      "plugin": "react-doctor",
+      "rule": "insecure-crypto-risk",
+      "severity": "warning",
+      "title": "Weak cryptography in security context",
+      "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+      "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+      "line": 51,
+      "column": 38218,
+      "category": "Security",
+      "id": ".next-preview/static/chunks/app/feed/layout.js::51:38218::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+      "normalizedFilePath": ".next-preview/static/chunks/app/feed/layout.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-preview/static/chunks/app/feed/layout.js",
+      "plugin": "react-doctor",
+      "rule": "local-rpc-native-bridge-risk",
+      "severity": "warning",
+      "title": "Weak localhost native bridge boundary",
+      "message": "Code appears to bridge browser code to localhost/native capabilities with weak origin or update/install checks.",
+      "help": "Use exact origin allowlists after URL parsing, per-request nonces, narrow methods, and never expose install/update commands to arbitrary web pages.",
+      "line": 304,
+      "column": 294039,
+      "category": "Security",
+      "id": ".next-preview/static/chunks/app/feed/layout.js::304:294039::react-doctor/local-rpc-native-bridge-risk::bca81e3cc8b9b6bfd379a89b0de7c15d337447041c5639e151f53b311ce27725",
+      "normalizedFilePath": ".next-preview/static/chunks/app/feed/layout.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-preview/static/chunks/app/feed/page.js",
+      "plugin": "react-doctor",
+      "rule": "insecure-crypto-risk",
+      "severity": "warning",
+      "title": "Weak cryptography in security context",
+      "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+      "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+      "line": 51,
+      "column": 38218,
+      "category": "Security",
+      "id": ".next-preview/static/chunks/app/feed/page.js::51:38218::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+      "normalizedFilePath": ".next-preview/static/chunks/app/feed/page.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-preview/static/chunks/app/feed/page.js",
+      "plugin": "react-doctor",
+      "rule": "local-rpc-native-bridge-risk",
+      "severity": "warning",
+      "title": "Weak localhost native bridge boundary",
+      "message": "Code appears to bridge browser code to localhost/native capabilities with weak origin or update/install checks.",
+      "help": "Use exact origin allowlists after URL parsing, per-request nonces, narrow methods, and never expose install/update commands to arbitrary web pages.",
+      "line": 601,
+      "column": 294039,
+      "category": "Security",
+      "id": ".next-preview/static/chunks/app/feed/page.js::601:294039::react-doctor/local-rpc-native-bridge-risk::bca81e3cc8b9b6bfd379a89b0de7c15d337447041c5639e151f53b311ce27725",
+      "normalizedFilePath": ".next-preview/static/chunks/app/feed/page.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-preview/static/chunks/app/layout.js",
+      "plugin": "react-doctor",
+      "rule": "insecure-crypto-risk",
+      "severity": "warning",
+      "title": "Weak cryptography in security context",
+      "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+      "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+      "line": 51,
+      "column": 38218,
+      "category": "Security",
+      "id": ".next-preview/static/chunks/app/layout.js::51:38218::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+      "normalizedFilePath": ".next-preview/static/chunks/app/layout.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-preview/static/chunks/app/layout.js",
+      "plugin": "react-doctor",
+      "rule": "local-rpc-native-bridge-risk",
+      "severity": "warning",
+      "title": "Weak localhost native bridge boundary",
+      "message": "Code appears to bridge browser code to localhost/native capabilities with weak origin or update/install checks.",
+      "help": "Use exact origin allowlists after URL parsing, per-request nonces, narrow methods, and never expose install/update commands to arbitrary web pages.",
+      "line": 700,
+      "column": 294039,
+      "category": "Security",
+      "id": ".next-preview/static/chunks/app/layout.js::700:294039::react-doctor/local-rpc-native-bridge-risk::bca81e3cc8b9b6bfd379a89b0de7c15d337447041c5639e151f53b311ce27725",
+      "normalizedFilePath": ".next-preview/static/chunks/app/layout.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-preview/static/chunks/app/media/[type]/[id]/page.js",
+      "plugin": "react-doctor",
+      "rule": "insecure-crypto-risk",
+      "severity": "warning",
+      "title": "Weak cryptography in security context",
+      "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+      "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+      "line": 51,
+      "column": 38218,
+      "category": "Security",
+      "id": ".next-preview/static/chunks/app/media/[type]/[id]/page.js::51:38218::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+      "normalizedFilePath": ".next-preview/static/chunks/app/media/[type]/[id]/page.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-preview/static/chunks/app/media/[type]/[id]/page.js",
+      "plugin": "react-doctor",
+      "rule": "local-rpc-native-bridge-risk",
+      "severity": "warning",
+      "title": "Weak localhost native bridge boundary",
+      "message": "Code appears to bridge browser code to localhost/native capabilities with weak origin or update/install checks.",
+      "help": "Use exact origin allowlists after URL parsing, per-request nonces, narrow methods, and never expose install/update commands to arbitrary web pages.",
+      "line": 865,
+      "column": 294039,
+      "category": "Security",
+      "id": ".next-preview/static/chunks/app/media/[type]/[id]/page.js::865:294039::react-doctor/local-rpc-native-bridge-risk::bca81e3cc8b9b6bfd379a89b0de7c15d337447041c5639e151f53b311ce27725",
+      "normalizedFilePath": ".next-preview/static/chunks/app/media/[type]/[id]/page.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-preview/static/chunks/app/profile/[uid]/following/page.js",
+      "plugin": "react-doctor",
+      "rule": "insecure-crypto-risk",
+      "severity": "warning",
+      "title": "Weak cryptography in security context",
+      "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+      "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+      "line": 51,
+      "column": 38218,
+      "category": "Security",
+      "id": ".next-preview/static/chunks/app/profile/[uid]/following/page.js::51:38218::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+      "normalizedFilePath": ".next-preview/static/chunks/app/profile/[uid]/following/page.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-preview/static/chunks/app/profile/[uid]/following/page.js",
+      "plugin": "react-doctor",
+      "rule": "local-rpc-native-bridge-risk",
+      "severity": "warning",
+      "title": "Weak localhost native bridge boundary",
+      "message": "Code appears to bridge browser code to localhost/native capabilities with weak origin or update/install checks.",
+      "help": "Use exact origin allowlists after URL parsing, per-request nonces, narrow methods, and never expose install/update commands to arbitrary web pages.",
+      "line": 304,
+      "column": 294039,
+      "category": "Security",
+      "id": ".next-preview/static/chunks/app/profile/[uid]/following/page.js::304:294039::react-doctor/local-rpc-native-bridge-risk::bca81e3cc8b9b6bfd379a89b0de7c15d337447041c5639e151f53b311ce27725",
+      "normalizedFilePath": ".next-preview/static/chunks/app/profile/[uid]/following/page.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-preview/static/chunks/app/profile/[uid]/page.js",
+      "plugin": "react-doctor",
+      "rule": "insecure-crypto-risk",
+      "severity": "warning",
+      "title": "Weak cryptography in security context",
+      "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+      "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+      "line": 51,
+      "column": 38218,
+      "category": "Security",
+      "id": ".next-preview/static/chunks/app/profile/[uid]/page.js::51:38218::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+      "normalizedFilePath": ".next-preview/static/chunks/app/profile/[uid]/page.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-preview/static/chunks/app/profile/[uid]/page.js",
+      "plugin": "react-doctor",
+      "rule": "local-rpc-native-bridge-risk",
+      "severity": "warning",
+      "title": "Weak localhost native bridge boundary",
+      "message": "Code appears to bridge browser code to localhost/native capabilities with weak origin or update/install checks.",
+      "help": "Use exact origin allowlists after URL parsing, per-request nonces, narrow methods, and never expose install/update commands to arbitrary web pages.",
+      "line": 1008,
+      "column": 294039,
+      "category": "Security",
+      "id": ".next-preview/static/chunks/app/profile/[uid]/page.js::1008:294039::react-doctor/local-rpc-native-bridge-risk::bca81e3cc8b9b6bfd379a89b0de7c15d337447041c5639e151f53b311ce27725",
+      "normalizedFilePath": ".next-preview/static/chunks/app/profile/[uid]/page.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": ".next-preview/static/chunks/polyfills.js",
+      "plugin": "react-doctor",
+      "rule": "insecure-crypto-risk",
+      "severity": "warning",
+      "title": "Weak cryptography in security context",
+      "message": "Code uses weak hashes, deprecated ciphers, timing-unsafe comparisons, or Math.random in a security-shaped context.",
+      "help": "Use modern primitives, `crypto.randomBytes` / Web Crypto randomness, and timing-safe comparisons for signatures, digests, tokens, and auth material.",
+      "line": 1,
+      "column": 3208,
+      "category": "Security",
+      "id": ".next-preview/static/chunks/polyfills.js::1:3208::react-doctor/insecure-crypto-risk::347602e799fdab25b6bfcd96594172448267a0ce79f3cc67a9a91c2d725734fe",
+      "normalizedFilePath": ".next-preview/static/chunks/polyfills.js",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": "firestore.rules",
+      "plugin": "react-doctor",
+      "rule": "firebase-permissive-rules",
+      "severity": "error",
+      "title": "Permissive Firebase security rule",
+      "message": "Firebase rules grant broad access to everyone or to any signed-in user, which is the Chattr/Firewreck failure mode.",
+      "help": "Bind every read/write to `request.auth.uid`, immutable ownership, and tenant membership instead of treating sign-in as authorization.",
+      "line": 22,
+      "column": 4,
+      "category": "Security",
+      "id": "firestore.rules::22:4::react-doctor/firebase-permissive-rules::6527774a60306911344bb71eb22be3c8fce06bb6ae1ad39bccfd062a2ab31e34",
+      "normalizedFilePath": "firestore.rules",
+      "tags": [
+        "security-scan"
+      ]
+    },
+    {
+      "filePath": "page.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-loading-flag-reset-outside-finally",
+      "severity": "warning",
+      "title": "Loading flag reset outside finally",
+      "message": "This resets a loading/busy flag only on the success path: if the awaited call rejects the reset never runs and the flag stays stuck truthy (a spinner that never stops, a button disabled forever). Move the reset into a `finally` block, or mirror it on every catch, so it clears on rejection too.",
+      "help": "A trailing `setLoading(false)` after an `await` never runs if the awaited call rejects, so the flag stays stuck truthy; reset it in a `finally` block (or mirror the reset on every catch) so it clears on both paths.",
+      "line": 25,
+      "column": 9,
+      "offset": 979,
+      "length": 17,
+      "endLine": 25,
+      "category": "Bugs",
+      "id": "page.tsx::25:9::react-doctor/no-loading-flag-reset-outside-finally::1742df89daa6296bcd75aa818bf116e4ebb699a43d4d43260c525b8b54092331",
+      "normalizedFilePath": "page.tsx",
+      "tags": []
+    },
+    {
+      "filePath": "page.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-transition-all",
+      "severity": "warning",
+      "title": "transition: all animates everything",
+      "message": "Your users see janky animation because `transition-all` animates every property that changes, including expensive layout ones and instant ones like focus rings. Name the properties: `transition-colors`, `transition-opacity`, or `transition-transform`.",
+      "help": "List the specific properties: `transition: \"opacity 200ms, transform 200ms\"`. In Tailwind, use `transition-colors`, `transition-opacity`, or `transition-transform`",
+      "line": 112,
+      "column": 25,
+      "offset": 4916,
+      "length": 154,
+      "endLine": 112,
+      "category": "Performance",
+      "id": "page.tsx::112:25::react-doctor/no-transition-all::c5a3bb303c65b82c66da02b22dd9183e867d568ecd94d26ce567553542aebabd",
+      "normalizedFilePath": "page.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "page.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-transition-all",
+      "severity": "warning",
+      "title": "transition: all animates everything",
+      "message": "Your users see janky animation because `transition-all` animates every property that changes, including expensive layout ones and instant ones like focus rings. Name the properties: `transition-colors`, `transition-opacity`, or `transition-transform`.",
+      "help": "List the specific properties: `transition: \"opacity 200ms, transform 200ms\"`. In Tailwind, use `transition-colors`, `transition-opacity`, or `transition-transform`",
+      "line": 129,
+      "column": 23,
+      "offset": 5842,
+      "length": 118,
+      "endLine": 129,
+      "category": "Performance",
+      "id": "page.tsx::129:23::react-doctor/no-transition-all::c5a3bb303c65b82c66da02b22dd9183e867d568ecd94d26ce567553542aebabd",
+      "normalizedFilePath": "page.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/app/auth/login/page.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-event-handler",
+      "severity": "warning",
+      "title": "Event logic handled in an effect",
+      "message": "Faking an event handler with state plus a useEffect costs an extra render & runs late.",
+      "help": "Run the side effect in the event handler that triggers it, instead of watching its state from a useEffect. See https://react.dev/learn/you-might-not-need-an-effect#sharing-logic-between-event-handlers",
+      "line": 26,
+      "column": 3,
+      "offset": 1035,
+      "length": 112,
+      "endLine": 30,
+      "category": "Bugs",
+      "id": "src/app/auth/login/page.tsx::26:3::react-doctor/no-event-handler::a2b6b40f5860eddc5feb3bda2099f140d45bc2c7f86f637589ec55fbf7f30b61",
+      "normalizedFilePath": "src/app/auth/login/page.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/app/auth/login/page.tsx",
+      "plugin": "react-doctor",
+      "rule": "nextjs-no-client-side-redirect",
+      "severity": "warning",
+      "title": "Client-side redirect for navigation",
+      "message": "router.replace() in useEffect flashes the wrong page before redirecting.",
+      "help": "Avoid redirects inside useEffect. Use an event handler, middleware, or server-side redirect (App Router: redirect() from next/navigation; Pages Router: getServerSideProps redirect)",
+      "line": 28,
+      "column": 7,
+      "offset": 1087,
+      "length": 23,
+      "endLine": 28,
+      "category": "Bugs",
+      "id": "src/app/auth/login/page.tsx::28:7::react-doctor/nextjs-no-client-side-redirect::e954564883fc8ee5e8662fa96e8a847414693952312b0a5614eedbddc3259e1e",
+      "normalizedFilePath": "src/app/auth/login/page.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/app/auth/signup/page.tsx",
+      "plugin": "react-doctor",
+      "rule": "label-has-associated-control",
+      "severity": "warning",
+      "title": "Label missing associated control",
+      "message": "Screen reader users can't tell which input this label names because it's tied to none, so add `htmlFor` or wrap the input inside it.",
+      "help": "Tie every label to a control with `htmlFor`, or by nesting the input.",
+      "line": 164,
+      "column": 15,
+      "offset": 5940,
+      "length": 41,
+      "endLine": 164,
+      "category": "Accessibility",
+      "matchByOccurrence": true,
+      "id": "src/app/auth/signup/page.tsx::164:15::react-doctor/label-has-associated-control::bd02bb7d17131af17130278c262805df4e8f9fc17abee3065e11951a48a41bdc",
+      "normalizedFilePath": "src/app/auth/signup/page.tsx",
+      "tags": [
+        "react-jsx-only"
+      ]
+    },
+    {
+      "filePath": "src/app/auth/signup/page.tsx",
+      "plugin": "react-doctor",
+      "rule": "label-has-associated-control",
+      "severity": "warning",
+      "title": "Label missing associated control",
+      "message": "Screen reader users can't tell which input this label names because it's tied to none, so add `htmlFor` or wrap the input inside it.",
+      "help": "Tie every label to a control with `htmlFor`, or by nesting the input.",
+      "line": 180,
+      "column": 15,
+      "offset": 6672,
+      "length": 41,
+      "endLine": 180,
+      "category": "Accessibility",
+      "matchByOccurrence": true,
+      "id": "src/app/auth/signup/page.tsx::180:15::react-doctor/label-has-associated-control::bd02bb7d17131af17130278c262805df4e8f9fc17abee3065e11951a48a41bdc",
+      "normalizedFilePath": "src/app/auth/signup/page.tsx",
+      "tags": [
+        "react-jsx-only"
+      ]
+    },
+    {
+      "filePath": "src/app/layout.tsx",
+      "plugin": "react-doctor",
+      "rule": "nextjs-no-font-link",
+      "severity": "warning",
+      "title": "Google Fonts loaded via link",
+      "message": "Loading Google Fonts with <link> blocks rendering & shifts layout.",
+      "help": "`import { Inter } from \"next/font/google\"` for self-hosting, zero layout shift, and no render-blocking requests",
+      "line": 26,
+      "column": 9,
+      "offset": 885,
+      "length": 151,
+      "endLine": 26,
+      "category": "Bugs",
+      "id": "src/app/layout.tsx::26:9::react-doctor/nextjs-no-font-link::2d496aa45d1c497d51118e57eaf0af4fa1821509191056b54efabf9931f6305d",
+      "normalizedFilePath": "src/app/layout.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/app/media/[type]/[id]/page.tsx",
+      "plugin": "react-doctor",
+      "rule": "nextjs-no-a-element",
+      "severity": "warning",
+      "title": "Plain anchor reloads internal Next.js links",
+      "message": "Plain <a> reloads the whole page for internal links, so Next.js loses client-side navigation and prefetching.",
+      "help": "`import Link from 'next/link'` for client-side navigation, prefetching, and preserved scroll position",
+      "line": 84,
+      "column": 77,
+      "offset": 3604,
+      "length": 40,
+      "endLine": 84,
+      "category": "Bugs",
+      "id": "src/app/media/[type]/[id]/page.tsx::84:77::react-doctor/nextjs-no-a-element::1c36e6071a1de05e2ffd0dfbd2dd3ffd1e48b72d589e4a13866ff3157d121ab8",
+      "normalizedFilePath": "src/app/media/[type]/[id]/page.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/app/media/[type]/[id]/page.tsx",
+      "plugin": "react-doctor",
+      "rule": "label-has-associated-control",
+      "severity": "warning",
+      "title": "Label missing associated control",
+      "message": "Screen reader users can't tell which input this label names because it's tied to none, so add `htmlFor` or wrap the input inside it.",
+      "help": "Tie every label to a control with `htmlFor`, or by nesting the input.",
+      "line": 107,
+      "column": 21,
+      "offset": 4735,
+      "length": 73,
+      "endLine": 107,
+      "category": "Accessibility",
+      "matchByOccurrence": true,
+      "id": "src/app/media/[type]/[id]/page.tsx::107:21::react-doctor/label-has-associated-control::bd02bb7d17131af17130278c262805df4e8f9fc17abee3065e11951a48a41bdc",
+      "normalizedFilePath": "src/app/media/[type]/[id]/page.tsx",
+      "tags": [
+        "react-jsx-only"
+      ]
+    },
+    {
+      "filePath": "src/app/page.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-transition-all",
+      "severity": "warning",
+      "title": "transition: all animates everything",
+      "message": "Your users see janky animation because `transition-all` animates every property that changes, including expensive layout ones and instant ones like focus rings. Name the properties: `transition-colors`, `transition-opacity`, or `transition-transform`.",
+      "help": "List the specific properties: `transition: \"opacity 200ms, transform 200ms\"`. In Tailwind, use `transition-colors`, `transition-opacity`, or `transition-transform`",
+      "line": 41,
+      "column": 15,
+      "offset": 2311,
+      "length": 131,
+      "endLine": 41,
+      "category": "Performance",
+      "id": "src/app/page.tsx::41:15::react-doctor/no-transition-all::c5a3bb303c65b82c66da02b22dd9183e867d568ecd94d26ce567553542aebabd",
+      "normalizedFilePath": "src/app/page.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/app/profile/[uid]/followers/page.tsx",
+      "plugin": "react-doctor",
+      "rule": "duplicate-jsx-subtree",
+      "severity": "warning",
+      "title": "Duplicated JSX structure",
+      "message": "2 copies of this 9-node JSX tree appear across 2 files, repeating about 14 lines. Composition path: FollowUserCard > Link.",
+      "help": "Consider extracting a shared component if these trees represent the same UI concept. Keep them separate when the resemblance is incidental or the variants are likely to evolve independently.",
+      "line": 76,
+      "column": 5,
+      "endLine": 89,
+      "endColumn": 12,
+      "category": "Maintainability",
+      "relatedLocations": [
+        {
+          "filePath": "src/app/profile/[uid]/following/page.tsx",
+          "line": 76,
+          "column": 5,
+          "endLine": 89,
+          "endColumn": 12,
+          "message": "Matching JSX subtree (2 of 2) at FollowUserCard > Link."
+        }
+      ],
+      "id": "src/app/profile/[uid]/followers/page.tsx::76:5::react-doctor/duplicate-jsx-subtree::6c8ba57d5a1ce0e8b16355745918097b06554a87d39319df0b9776a137a757a9",
+      "normalizedFilePath": "src/app/profile/[uid]/followers/page.tsx",
+      "tags": [
+        "project-analysis"
+      ]
+    },
+    {
+      "filePath": "src/app/profile/[uid]/followers/page.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-transition-all",
+      "severity": "warning",
+      "title": "transition: all animates everything",
+      "message": "Your users see janky animation because `transition-all` animates every property that changes, including expensive layout ones and instant ones like focus rings. Name the properties: `transition-colors`, `transition-opacity`, or `transition-transform`.",
+      "help": "List the specific properties: `transition: \"opacity 200ms, transform 200ms\"`. In Tailwind, use `transition-colors`, `transition-opacity`, or `transition-transform`",
+      "line": 77,
+      "column": 7,
+      "offset": 2934,
+      "length": 123,
+      "endLine": 77,
+      "category": "Performance",
+      "id": "src/app/profile/[uid]/followers/page.tsx::77:7::react-doctor/no-transition-all::c5a3bb303c65b82c66da02b22dd9183e867d568ecd94d26ce567553542aebabd",
+      "normalizedFilePath": "src/app/profile/[uid]/followers/page.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/app/profile/[uid]/following/page.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-transition-all",
+      "severity": "warning",
+      "title": "transition: all animates everything",
+      "message": "Your users see janky animation because `transition-all` animates every property that changes, including expensive layout ones and instant ones like focus rings. Name the properties: `transition-colors`, `transition-opacity`, or `transition-transform`.",
+      "help": "List the specific properties: `transition: \"opacity 200ms, transform 200ms\"`. In Tailwind, use `transition-colors`, `transition-opacity`, or `transition-transform`",
+      "line": 77,
+      "column": 7,
+      "offset": 2943,
+      "length": 123,
+      "endLine": 77,
+      "category": "Performance",
+      "id": "src/app/profile/[uid]/following/page.tsx::77:7::react-doctor/no-transition-all::c5a3bb303c65b82c66da02b22dd9183e867d568ecd94d26ce567553542aebabd",
+      "normalizedFilePath": "src/app/profile/[uid]/following/page.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/app/profile/[uid]/page.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-high-complexity-react-function",
+      "severity": "warning",
+      "title": "React function has high control-flow complexity",
+      "message": "`ProfilePage` has cyclomatic complexity 51, cognitive complexity 54, and maximum nesting depth 4, so its React logic is hard to understand and change. Extract independent branches into components or hooks.",
+      "help": "Extract independent render branches and state logic into focused components or hooks until the control flow is easy to follow.",
+      "line": 39,
+      "column": 16,
+      "offset": 1992,
+      "length": 22082,
+      "endLine": 515,
+      "category": "Maintainability",
+      "id": "src/app/profile/[uid]/page.tsx::39:16::react-doctor/no-high-complexity-react-function::254e22823a8eace06722a50247fdf35c483c86f04976f8103b9959976e8380f2",
+      "normalizedFilePath": "src/app/profile/[uid]/page.tsx",
+      "tags": [
+        "react-jsx-only",
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/app/profile/[uid]/page.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-giant-component",
+      "severity": "warning",
+      "title": "Large component is hard to read and change",
+      "message": "Component \"ProfilePage\" is over 300 lines long, which is hard to read & change. Split it into a few smaller components.",
+      "help": "Pull each section into its own component so the parent is easier to read, test, and change.",
+      "line": 39,
+      "column": 25,
+      "offset": 2001,
+      "length": 11,
+      "endLine": 39,
+      "category": "Maintainability",
+      "id": "src/app/profile/[uid]/page.tsx::39:25::react-doctor/no-giant-component::31221c5b383cc398ad61285bb31d4cf032718c2a3930676a31a4e5e0650b2f8f",
+      "normalizedFilePath": "src/app/profile/[uid]/page.tsx",
+      "tags": [
+        "react-jsx-only",
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/app/search/page.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-transition-all",
+      "severity": "warning",
+      "title": "transition: all animates everything",
+      "message": "Your users see janky animation because `transition-all` animates every property that changes, including expensive layout ones and instant ones like focus rings. Name the properties: `transition-colors`, `transition-opacity`, or `transition-transform`.",
+      "help": "List the specific properties: `transition: \"opacity 200ms, transform 200ms\"`. In Tailwind, use `transition-colors`, `transition-opacity`, or `transition-transform`",
+      "line": 103,
+      "column": 23,
+      "offset": 4550,
+      "length": 127,
+      "endLine": 103,
+      "category": "Performance",
+      "id": "src/app/search/page.tsx::103:23::react-doctor/no-transition-all::c5a3bb303c65b82c66da02b22dd9183e867d568ecd94d26ce567553542aebabd",
+      "normalizedFilePath": "src/app/search/page.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/app/settings/page.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-impure-state-updater",
+      "severity": "error",
+      "title": "State updater has side effects",
+      "message": "This state updater performs the nested state update \"setEmail()\". React may run updater functions more than once, so side effects here can repeat or observe inconsistent external state.",
+      "help": "Keep state updater callbacks pure and return only the next state. Move notifications, storage, timers, ref writes, and other external work into the event or effect that queues the update.",
+      "line": 214,
+      "column": 42,
+      "offset": 8083,
+      "length": 229,
+      "endLine": 219,
+      "category": "Bugs",
+      "id": "src/app/settings/page.tsx::214:42::react-doctor/no-impure-state-updater::4f93d58c71a7f82e996266911d425cbdefc985d6a848ce8244b2229ea1242eaa",
+      "normalizedFilePath": "src/app/settings/page.tsx",
+      "tags": []
+    },
+    {
+      "filePath": "src/app/settings/page.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-impure-state-updater",
+      "severity": "error",
+      "title": "State updater has side effects",
+      "message": "This state updater performs the nested state update \"setPassword()\". React may run updater functions more than once, so side effects here can repeat or observe inconsistent external state.",
+      "help": "Keep state updater callbacks pure and return only the next state. Move notifications, storage, timers, ref writes, and other external work into the event or effect that queues the update.",
+      "line": 237,
+      "column": 42,
+      "offset": 8989,
+      "length": 226,
+      "endLine": 242,
+      "category": "Bugs",
+      "id": "src/app/settings/page.tsx::237:42::react-doctor/no-impure-state-updater::bc8d802ca0c85bf1db9af8e082ff1d68778de53622fcbcc7f59e15ce4f26a3f6",
+      "normalizedFilePath": "src/app/settings/page.tsx",
+      "tags": []
+    },
+    {
+      "filePath": "src/components/media-community.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-high-complexity-react-function",
+      "severity": "warning",
+      "title": "React function has high control-flow complexity",
+      "message": "`MediaCommunity` has cyclomatic complexity 15, cognitive complexity 24, and maximum nesting depth 3, so its React logic is hard to understand and change. Extract independent branches into components or hooks.",
+      "help": "Extract independent render branches and state logic into focused components or hooks until the control flow is easy to follow.",
+      "line": 28,
+      "column": 8,
+      "offset": 735,
+      "length": 4781,
+      "endLine": 174,
+      "category": "Maintainability",
+      "id": "src/components/media-community.tsx::28:8::react-doctor/no-high-complexity-react-function::3892410610fddc636a2ad6ba0e9e0f9c900546a61684b224b38e36086d97556a",
+      "normalizedFilePath": "src/components/media-community.tsx",
+      "tags": [
+        "react-jsx-only",
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/components/ui/carousel.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-pass-data-to-parent",
+      "severity": "warning",
+      "title": "Data passed to parent via effect",
+      "message": "Handing data back to a parent from a useEffect costs your users an extra render.",
+      "help": "Fetch the data in the parent and pass it down as a prop (or return it from the hook), instead of handing it back up through a prop callback in a useEffect. See https://react.dev/learn/you-might-not-need-an-effect#passing-data-to-the-parent",
+      "line": 102,
+      "column": 5,
+      "offset": 2456,
+      "length": 11,
+      "endLine": 102,
+      "category": "Bugs",
+      "id": "src/components/ui/carousel.tsx::102:5::react-doctor/no-pass-data-to-parent::f9a337f15a58a63835a2dfa409b9f3cc5e142f61a51153dfbe94d0c4ece3edf2",
+      "normalizedFilePath": "src/components/ui/carousel.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/components/ui/carousel.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-pass-live-state-to-parent",
+      "severity": "warning",
+      "title": "Live state pushed to parent via effect",
+      "message": "Pushing state up to a parent from a useEffect costs your users an extra render.",
+      "help": "Move the state up to the parent (or return it from the hook), instead of handing it back up through a prop callback in a useEffect. See https://react.dev/learn/you-might-not-need-an-effect#notifying-parent-components-about-state-changes",
+      "line": 102,
+      "column": 5,
+      "offset": 2456,
+      "length": 11,
+      "endLine": 102,
+      "category": "Bugs",
+      "id": "src/components/ui/carousel.tsx::102:5::react-doctor/no-pass-live-state-to-parent::b4ca677c4f4ac350ed4e36aab18c8d11638b2b00a18f93465d1a2907b3298aa7",
+      "normalizedFilePath": "src/components/ui/carousel.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/components/ui/carousel.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-prop-callback-in-effect",
+      "severity": "warning",
+      "title": "Parent kept in sync with a callback effect",
+      "message": "Your parent re-renders on every local state change because this useEffect calls the prop \"setApi\" just to stay in sync.",
+      "help": "Move the shared state into a Provider so both sides read the same value. Then you don't need a useEffect to keep them in sync.",
+      "line": 102,
+      "column": 5,
+      "offset": 2456,
+      "length": 11,
+      "endLine": 102,
+      "category": "Bugs",
+      "id": "src/components/ui/carousel.tsx::102:5::react-doctor/no-prop-callback-in-effect::833e638ba72417e98841c78e27e67e4ac8e545cadedb481962a438397023ce5e",
+      "normalizedFilePath": "src/components/ui/carousel.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/components/ui/carousel.tsx",
+      "plugin": "react-doctor",
+      "rule": "jsx-no-constructed-context-values",
+      "severity": "warning",
+      "title": "Unstable context provider value",
+      "message": "Every reader of this context redraws on each render because you build its `value` inline.",
+      "help": "Wrap the context value in `useMemo` or move it outside the component so consumers do not redraw every render.",
+      "line": 122,
+      "column": 7,
+      "offset": 2807,
+      "length": 252,
+      "endLine": 132,
+      "category": "Performance",
+      "id": "src/components/ui/carousel.tsx::122:7::react-doctor/jsx-no-constructed-context-values::47134b161e725a1fca0ce2497b72f763e5cf13c6193275a422e5a7cc197d2084",
+      "normalizedFilePath": "src/components/ui/carousel.tsx",
+      "tags": [
+        "react-jsx-only"
+      ]
+    },
+    {
+      "filePath": "src/components/ui/chart.tsx",
+      "plugin": "react-doctor",
+      "rule": "prefer-dynamic-import",
+      "severity": "warning",
+      "title": "Heavy library loaded eagerly",
+      "message": "\"recharts\" ships extra code to your users up front & slows page load. Load it on demand with React.lazy() or next/dynamic.",
+      "help": "Load it only when needed: `const Component = dynamic(() => import('library'), { ssr: false })` from next/dynamic, or React.lazy().",
+      "line": 4,
+      "column": 1,
+      "offset": 47,
+      "length": 46,
+      "endLine": 4,
+      "category": "Performance",
+      "id": "src/components/ui/chart.tsx::4:1::react-doctor/prefer-dynamic-import::aa74bcf8d3fe1cc500c6421d00ac5f5c1b319c3f7a38b484e7b1e155c79a1bda",
+      "normalizedFilePath": "src/components/ui/chart.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/components/ui/chart.tsx",
+      "plugin": "react-doctor",
+      "rule": "jsx-no-constructed-context-values",
+      "severity": "warning",
+      "title": "Unstable context provider value",
+      "message": "Every reader of this context redraws on each render because you build its `value` inline.",
+      "help": "Wrap the context value in `useMemo` or move it outside the component so consumers do not redraw every render.",
+      "line": 54,
+      "column": 28,
+      "offset": 1193,
+      "length": 18,
+      "endLine": 54,
+      "category": "Performance",
+      "id": "src/components/ui/chart.tsx::54:28::react-doctor/jsx-no-constructed-context-values::47134b161e725a1fca0ce2497b72f763e5cf13c6193275a422e5a7cc197d2084",
+      "normalizedFilePath": "src/components/ui/chart.tsx",
+      "tags": [
+        "react-jsx-only"
+      ]
+    },
+    {
+      "filePath": "src/components/ui/chart.tsx",
+      "plugin": "react-doctor",
+      "rule": "rerender-memo-before-early-return",
+      "severity": "warning",
+      "title": "useMemo before an early return",
+      "message": "This rebuilds the JSX whenever its dependencies change even on renders that take the early return, so move the JSX into a child component rendered after the early return to skip it",
+      "help": "Move the JSX into a child component rendered after the early return, so renders that take the early return never build it",
+      "line": 134,
+      "column": 9,
+      "offset": 3599,
+      "length": 842,
+      "endLine": 168,
+      "category": "Performance",
+      "id": "src/components/ui/chart.tsx::134:9::react-doctor/rerender-memo-before-early-return::b4af1469a5652bb39a408584048ef24479f1f6e4bd380498974885d1c5f8b1cc",
+      "normalizedFilePath": "src/components/ui/chart.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/components/ui/form.tsx",
+      "plugin": "react-doctor",
+      "rule": "jsx-no-constructed-context-values",
+      "severity": "warning",
+      "title": "Unstable context provider value",
+      "message": "Every reader of this context redraws on each render because you build its `value` inline.",
+      "help": "Wrap the context value in `useMemo` or move it outside the component so consumers do not redraw every render.",
+      "line": 38,
+      "column": 32,
+      "offset": 919,
+      "length": 28,
+      "endLine": 38,
+      "category": "Performance",
+      "id": "src/components/ui/form.tsx::38:32::react-doctor/jsx-no-constructed-context-values::47134b161e725a1fca0ce2497b72f763e5cf13c6193275a422e5a7cc197d2084",
+      "normalizedFilePath": "src/components/ui/form.tsx",
+      "tags": [
+        "react-jsx-only"
+      ]
+    },
+    {
+      "filePath": "src/components/ui/form.tsx",
+      "plugin": "react-doctor",
+      "rule": "jsx-no-constructed-context-values",
+      "severity": "warning",
+      "title": "Unstable context provider value",
+      "message": "Every reader of this context redraws on each render because you build its `value` inline.",
+      "help": "Wrap the context value in `useMemo` or move it outside the component so consumers do not redraw every render.",
+      "line": 83,
+      "column": 31,
+      "offset": 1971,
+      "length": 14,
+      "endLine": 83,
+      "category": "Performance",
+      "id": "src/components/ui/form.tsx::83:31::react-doctor/jsx-no-constructed-context-values::47134b161e725a1fca0ce2497b72f763e5cf13c6193275a422e5a7cc197d2084",
+      "normalizedFilePath": "src/components/ui/form.tsx",
+      "tags": [
+        "react-jsx-only"
+      ]
+    },
+    {
+      "filePath": "src/components/ui/progress.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-transition-all",
+      "severity": "warning",
+      "title": "transition: all animates everything",
+      "message": "Your users see janky animation because `transition-all` animates every property that changes, including expensive layout ones and instant ones like focus rings. Name the properties: `transition-colors`, `transition-opacity`, or `transition-transform`.",
+      "help": "List the specific properties: `transition: \"opacity 200ms, transform 200ms\"`. In Tailwind, use `transition-colors`, `transition-opacity`, or `transition-transform`",
+      "line": 24,
+      "column": 7,
+      "offset": 553,
+      "length": 173,
+      "endLine": 27,
+      "category": "Performance",
+      "id": "src/components/ui/progress.tsx::24:7::react-doctor/no-transition-all::c5a3bb303c65b82c66da02b22dd9183e867d568ecd94d26ce567553542aebabd",
+      "normalizedFilePath": "src/components/ui/progress.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/firebase/provider.tsx",
+      "plugin": "react-doctor",
+      "rule": "no-eager-new-in-use-state-initializer",
+      "severity": "warning",
+      "title": "Eager constructor in useState initializer",
+      "message": "new Error() inside useState constructs a fresh instance on every render and discards it. Wrap the construction in a lazy initializer so it only runs once.",
+      "help": "Wrap nontrivial construction in a function (`useState(() => new X())`) so it only runs on the first render.",
+      "line": 75,
+      "column": 30,
+      "offset": 2073,
+      "length": 39,
+      "endLine": 75,
+      "category": "Performance",
+      "id": "src/firebase/provider.tsx::75:30::react-doctor/no-eager-new-in-use-state-initializer::e4bd48d16665faeb84ec5bdddfb76891562c5a106969b1dbd03ed4f56c2c9147",
+      "normalizedFilePath": "src/firebase/provider.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/firebase/provider.tsx",
+      "plugin": "react-doctor",
+      "rule": "exhaustive-deps",
+      "severity": "warning",
+      "title": "Missing effect dependencies",
+      "message": "`useMemo`'s callback is defined elsewhere, so dependencies can't be checked and stale values can slip through.",
+      "help": "Don't blindly add missing dependencies. Read the hook callback first.\n\nBad:\nuseEffect(() => {\n  setCount(count + 1);\n}, [count]);\n\nBetter:\nuseEffect(() => {\n  setCount((currentCount) => currentCount + 1);\n}, []);\n\nIf the missing value is recreated every render, move it inside the hook or stabilize it before adding it to deps.",
+      "line": 194,
+      "column": 28,
+      "offset": 5311,
+      "length": 7,
+      "endLine": 194,
+      "category": "Bugs",
+      "id": "src/firebase/provider.tsx::194:28::react-doctor/exhaustive-deps::c313afd389363bf35637811fc04eb697b4a161bea3fcc022d46fd11d82be13a2",
+      "normalizedFilePath": "src/firebase/provider.tsx",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/hooks/use-require-user.ts",
+      "plugin": "react-doctor",
+      "rule": "nextjs-no-client-side-redirect",
+      "severity": "warning",
+      "title": "Client-side redirect for navigation",
+      "message": "router.replace() in useEffect flashes the wrong page before redirecting.",
+      "help": "Avoid redirects inside useEffect. Use an event handler, middleware, or server-side redirect (App Router: redirect() from next/navigation; Pages Router: getServerSideProps redirect)",
+      "line": 14,
+      "column": 7,
+      "offset": 363,
+      "length": 26,
+      "endLine": 14,
+      "category": "Bugs",
+      "id": "src/hooks/use-require-user.ts::14:7::react-doctor/nextjs-no-client-side-redirect::e954564883fc8ee5e8662fa96e8a847414693952312b0a5614eedbddc3259e1e",
+      "normalizedFilePath": "src/hooks/use-require-user.ts",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "src/lib/profile-images.ts",
+      "plugin": "react-doctor",
+      "rule": "no-create-object-url-without-revoke",
+      "severity": "warning",
+      "title": "createObjectURL without revokeObjectURL",
+      "message": "`URL.createObjectURL(...)` pins the underlying Blob/File in memory, and this produced URL is not provably revoked. Store the URL and pass that same value to `URL.revokeObjectURL` once you're done so the Blob can be freed.",
+      "help": "Call `URL.revokeObjectURL(url)` once the object URL is no longer needed (after the download, in a `useEffect` cleanup, or on unmount). An object URL keeps its Blob/File alive for the document lifetime until it is revoked.",
+      "line": 64,
+      "column": 15,
+      "offset": 1778,
+      "length": 25,
+      "endLine": 64,
+      "category": "Performance",
+      "id": "src/lib/profile-images.ts::64:15::react-doctor/no-create-object-url-without-revoke::86cacb22baaa3895440514035083770abc6cbb80aa36c428f1fb150a767040ad",
+      "normalizedFilePath": "src/lib/profile-images.ts",
+      "tags": [
+        "test-noise"
+      ]
+    },
+    {
+      "filePath": "storage.rules",
+      "plugin": "react-doctor",
+      "rule": "firebase-permissive-rules",
+      "severity": "error",
+      "title": "Permissive Firebase security rule",
+      "message": "Firebase rules grant broad access to everyone or to any signed-in user, which is the Chattr/Firewreck failure mode.",
+      "help": "Bind every read/write to `request.auth.uid`, immutable ownership, and tenant membership instead of treating sign-in as authorization.",
+      "line": 6,
+      "column": 7,
+      "category": "Security",
+      "id": "storage.rules::6:7::react-doctor/firebase-permissive-rules::6527774a60306911344bb71eb22be3c8fce06bb6ae1ad39bccfd062a2ab31e34",
+      "normalizedFilePath": "storage.rules",
+      "tags": [
+        "security-scan"
+      ]
+    }
+  ],
+  "summary": {
+    "errorCount": 9,
+    "warningCount": 50,
+    "affectedFileCount": 37,
+    "totalDiagnosticCount": 59,
+    "score": null,
+    "scoreLabel": null
+  },
+  "elapsedMilliseconds": 161318.2407,
+  "error": null
+}
