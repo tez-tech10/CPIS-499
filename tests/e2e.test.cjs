@@ -59,7 +59,9 @@ function rec(group,name,expected,actual,pass){res.push({id:group+'-'+String(++n)
   const grid=[];
   for (const [sn,w,hh] of sizes){ const q=await b.newPage({viewport:{width:w,height:hh}}); const row=[sn+` (${w}px)`];
     for (const [pn,path] of pages){ await q.goto(B+path,{waitUntil:'networkidle'}).catch(()=>{}); await q.waitForTimeout(1200);
-      const over=await q.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth); row.push(over<=1);
+      // Count a page only if its stylesheet loaded; an unstyled page can never overflow.
+      const styled=await q.evaluate(()=>getComputedStyle(document.body).backgroundColor!=='rgba(0, 0, 0, 0)');
+      const over=await q.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth); row.push(styled&&over<=1);
     }
     grid.push(row); await q.close(); }
   if (process.argv.includes('--json')) console.log(JSON.stringify({res,grid,pages:pages.map(x=>x[0])},null,1));

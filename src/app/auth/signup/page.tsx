@@ -171,8 +171,7 @@ export default function SignupPage() {
                   id="signup-avatar"
                   type="file"
                   accept="image/*"
-                  // min-w-0: a file input refuses to shrink in a flex row and widened the page.
-                  className="h-12 min-w-0 flex-1 rounded-xl"
+                  className="h-12 rounded-xl"
                   onChange={(event) => handleImageChange(event, setAvatarFile)}
                 />
               </div>
@@ -188,7 +187,9 @@ export default function SignupPage() {
                     <ImageIcon className="size-6" />
                   </div>
                 )}
-                <Input
+                {/* Plain input on purpose: the styled Input adds w-full, which beats
+                    sr-only and made this hidden field widen the page on every screen. */}
+                <input
                   type="file"
                   accept="image/*"
                   id="signup-cover"
