@@ -171,7 +171,8 @@ export default function SignupPage() {
                   id="signup-avatar"
                   type="file"
                   accept="image/*"
-                  className="h-12 rounded-xl"
+                  // min-w-0: a file input refuses to shrink in a flex row and widened the page.
+                  className="h-12 min-w-0 flex-1 rounded-xl"
                   onChange={(event) => handleImageChange(event, setAvatarFile)}
                 />
               </div>
