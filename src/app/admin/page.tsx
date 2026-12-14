@@ -29,7 +29,7 @@ export default function AdminPage() {
     body = <p role="status">Checking your access…</p>;
   } else if (!user || !role) {
     body = (
-      <div className="mx-auto max-w-md space-y-4 rounded-3xl border bg-card p-8 text-center">
+      <div className="mx-auto max-w-md space-y-4 rounded-2xl border bg-card p-8 text-center">
         <ShieldAlert className="mx-auto size-10 text-muted-foreground" />
         <h1 className="text-2xl font-bold">Moderators only</h1>
         <p className="text-muted-foreground">

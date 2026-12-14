@@ -95,7 +95,7 @@ export default function SettingsPage() {
             </Button>
           ) : (
             <>
-              <section className="rounded-3xl border bg-card p-6 space-y-4">
+              <section className="rounded-2xl border bg-card p-6 space-y-4">
                 <h2 className="text-xl font-bold">Profile</h2>
                 <label className="block">
                   Username
@@ -149,7 +149,7 @@ export default function SettingsPage() {
                   </Link>
                 </Button>
               </section>
-              <section className="rounded-3xl border bg-card p-6 space-y-4">
+              <section className="rounded-2xl border bg-card p-6 space-y-4">
                 <h2 className="text-xl font-bold">Rating system</h2>
                 <fieldset className="flex flex-wrap gap-6" aria-label="Rating system">
                   {[
@@ -180,7 +180,7 @@ export default function SettingsPage() {
                 </p>
               </section>
               <RecommendationSettings />
-              <section className="rounded-3xl border bg-card p-6 space-y-4">
+              <section className="rounded-2xl border bg-card p-6 space-y-4">
                 <h2 className="text-xl font-bold">Privacy</h2>
                 {[
                   {
@@ -236,7 +236,7 @@ export default function SettingsPage() {
                   existing and future posts.
                 </p>
               </section>
-              <section className="rounded-3xl border bg-card p-6 space-y-4">
+              <section className="rounded-2xl border bg-card p-6 space-y-4">
                 <h2 className="text-xl font-bold">Account</h2>
                 <p>{user.email}</p>
                 <Link className="text-primary underline" href="/auth/verify">

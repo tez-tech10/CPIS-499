@@ -133,7 +133,7 @@ function ReportCard({ report }: { report: Report }) {
     : target.data?.content;
 
   return (
-    <article className="rounded-3xl border bg-card p-5 space-y-4">
+    <article className="rounded-2xl border bg-card p-5 space-y-4">
       <header className="flex flex-wrap items-center gap-2">
         <StatusBadge status={report.status} />
         <Badge variant="outline">{TARGET_LABELS[report.targetType]}</Badge>
@@ -145,7 +145,7 @@ function ReportCard({ report }: { report: Report }) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="text-xs font-medium text-muted-foreground">
             Reported member
           </p>
           <div className="flex items-center gap-2">
@@ -154,7 +154,7 @@ function ReportCard({ report }: { report: Report }) {
           </div>
         </div>
         <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="text-xs font-medium text-muted-foreground">
             Reported by
           </p>
           <Author userId={report.reporterId} />
@@ -162,7 +162,7 @@ function ReportCard({ report }: { report: Report }) {
       </div>
 
       <div className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <p className="text-xs font-medium text-muted-foreground">
           {isUserReport ? "Profile" : "Content"}{" "}
           {!target.isLoading &&
             (exists ? (
@@ -189,7 +189,7 @@ function ReportCard({ report }: { report: Report }) {
 
       {report.details && (
         <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="text-xs font-medium text-muted-foreground">
             Reporter&apos;s note
           </p>
           <p className="text-sm">{report.details}</p>

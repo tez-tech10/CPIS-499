@@ -65,7 +65,7 @@ import {
   ProfileReviews,
 } from "@/components/social/profile-content";
 import { useNormalizedMedia } from "@/hooks/use-normalized-media";
-import { canReadLikes } from "@/lib/media-model";
+import { canReadLikes, statusLabel } from "@/lib/media-model";
 import { normalizeRating } from "@/lib/ratings";
 import { RatingDisplay } from "@/components/rating-display";
 import { type SocialPost } from "@/lib/social";
@@ -418,7 +418,7 @@ export default function ProfilePage({
           <div className="max-w-6xl mx-auto px-6">
             <div className="relative -mt-20 md:-mt-24 flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="flex flex-col md:flex-row md:items-end gap-6">
-                <Avatar className="size-32 md:w-44 md:h-44 border-[6px] border-background shadow-2xl rounded-[2.5rem] bg-card">
+                <Avatar className="size-32 md:w-44 md:h-44 border-[6px] border-background shadow-2xl rounded-2xl bg-card">
                   <AvatarImage
                     src={avatarPhoto || undefined}
                     className="object-cover"
@@ -442,7 +442,7 @@ export default function ProfilePage({
                       <span className="font-bold text-xl">
                         {followers?.length || 0}
                       </span>
-                      <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">
+                      <span className="text-xs text-muted-foreground font-medium">
                         Followers
                       </span>
                     </Link>
@@ -453,7 +453,7 @@ export default function ProfilePage({
                       <span className="font-bold text-xl">
                         {following?.length || 0}
                       </span>
-                      <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">
+                      <span className="text-xs text-muted-foreground font-medium">
                         Following
                       </span>
                     </Link>
@@ -461,7 +461,7 @@ export default function ProfilePage({
                       <span className="font-bold text-xl">
                         {userPosts?.length || 0}
                       </span>
-                      <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">
+                      <span className="text-xs text-muted-foreground font-medium">
                         Pulses
                       </span>
                     </div>
@@ -477,7 +477,7 @@ export default function ProfilePage({
                         Edit Profile
                       </Button>
                     </DialogTrigger>
-                    <DialogContent className="rounded-3xl max-w-md">
+                    <DialogContent className="rounded-2xl max-w-md">
                       <DialogHeader>
                         <DialogTitle>Edit Your Profile</DialogTitle>
                       </DialogHeader>
@@ -674,8 +674,8 @@ export default function ProfilePage({
                               <p className="text-xs font-bold truncate">
                                 {item.title}
                               </p>
-                              <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">
-                                {item.status}
+                              <p className="text-xs text-muted-foreground font-medium">
+                                {statusLabel(item.status, item.mediaType)}
                               </p>
                               <RatingDisplay normalizedRating={normalizeRating(item)} className="text-xs" />
                             </div>
@@ -786,14 +786,14 @@ function StatCard({
   value: string;
 }) {
   return (
-    <Card className="border-none shadow-xl shadow-primary/5 rounded-3xl overflow-hidden bg-white hover:translate-y-[-2px] transition-transform">
+    <Card className="border-none shadow-xl shadow-primary/5 rounded-2xl overflow-hidden bg-card hover:translate-y-[-2px] transition-transform">
       <CardContent className="p-4 flex items-center gap-4">
         <div className="size-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
           {icon}
         </div>
         <div>
           <p className="text-lg font-bold leading-none">{value}</p>
-          <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider mt-1">
+          <p className="text-xs text-muted-foreground font-medium mt-1">
             {label}
           </p>
         </div>

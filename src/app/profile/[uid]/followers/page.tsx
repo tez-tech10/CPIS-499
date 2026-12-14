@@ -52,7 +52,7 @@ export default function FollowersPage({ params }: { params: Promise<{ uid: strin
               ))}
             </div>
           ) : (
-            <div className="text-center py-20 text-muted-foreground bg-white/50 border border-dashed rounded-[2rem]">
+            <div className="text-center py-20 text-muted-foreground bg-white/50 border border-dashed rounded-2xl">
               No followers yet.
             </div>
           )}
@@ -74,7 +74,7 @@ function FollowUserCard({ userId }: { userId: string }) {
 
   return (
     <Link href={`/profile/${userId}`}>
-      <Card className="border-none shadow-sm hover:shadow-md transition-all rounded-2xl overflow-hidden cursor-pointer bg-white">
+      <Card className="border-none shadow-sm hover:shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] rounded-2xl overflow-hidden cursor-pointer bg-card">
         <CardContent className="p-4 flex items-center gap-4">
           <Avatar className="size-12">
             <AvatarImage src={profile?.avatarUrl || undefined} />

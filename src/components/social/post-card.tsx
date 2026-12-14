@@ -78,7 +78,7 @@ export function PostCard({
     }
   }
   return (
-    <article className="rounded-3xl border bg-card p-5 sm:p-6 space-y-4 shadow-sm">
+    <article className="rounded-2xl border bg-card p-5 sm:p-6 space-y-4 shadow-sm">
       <div className="flex justify-between gap-3">
         <Author userId={post.userId} />
         <div className="flex items-start gap-1">
@@ -130,7 +130,7 @@ export function PostCard({
           aria-label={myLike ? "Unlike post" : "Like post"}
         >
           <Heart
-            className={myLike ? "fill-accent text-accent size-4" : "size-4"}
+            className={myLike ? "fill-like text-like size-4" : "size-4"}
           />
           {post.likesCount || 0}
         </Button>

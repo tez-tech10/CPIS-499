@@ -183,7 +183,7 @@ export default function MediaDetailPage({
         <div className="max-w-5xl mx-auto px-4 py-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="space-y-6">
-              <Card className="border-none shadow-lg overflow-hidden rounded-3xl">
+              <Card className="border-none shadow-lg overflow-hidden rounded-2xl">
                 {media.imageUrl ? (
                   <img
                     src={media.imageUrl}
@@ -204,12 +204,12 @@ export default function MediaDetailPage({
                     updating it.
                   </p>
                 )}
-                <div className="p-6 bg-card rounded-3xl shadow-sm space-y-4">
+                <div className="p-6 bg-card rounded-2xl shadow-sm space-y-4">
                   <h3 className="font-bold text-lg">Add to your list</h3>
                   <div className="space-y-2">
                     <label
                       htmlFor="media-status"
-                      className="text-xs font-semibold text-muted-foreground uppercase"
+                      className="text-sm font-medium text-muted-foreground"
                     >
                       Status
                     </label>
@@ -257,7 +257,7 @@ export default function MediaDetailPage({
                 <div className="flex items-center gap-2">
                   <Badge
                     variant="secondary"
-                    className="rounded-md uppercase tracking-wide px-3"
+                    className="rounded-md px-3"
                   >
                     {mediaLabels[media.type]}
                   </Badge>

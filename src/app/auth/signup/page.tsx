@@ -7,6 +7,7 @@ import { createUserWithEmailAndPassword, updateProfile, type User } from "fireba
 import { ArrowLeft, Camera, ImageIcon, Loader2, ShieldCheck } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { GoogleMark } from '@/components/google-mark';
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
@@ -154,13 +155,13 @@ export default function SignupPage() {
         </Button>
       </Link>
 
-      <Card className="w-full max-w-lg border-none shadow-2xl rounded-3xl overflow-hidden">
+      <Card className="w-full max-w-lg border-none shadow-2xl rounded-2xl overflow-hidden">
         <form onSubmit={handleSignup}>
           <CardHeader className="text-center pt-10 pb-6">
             <div className="mb-4 flex justify-center">
               <BrandLogo className="h-24 w-auto" priority />
             </div>
-            <h1 className="font-headline text-3xl font-bold">Set Up Your Account</h1>
+            <h1 className="font-headline text-3xl font-bold">Set up your account</h1>
             <p className="text-muted-foreground">Start your collection. Profile photos are optional.</p>
           </CardHeader>
 
@@ -249,12 +250,12 @@ export default function SignupPage() {
               className="w-full h-12 rounded-xl mt-6 font-bold shadow-lg shadow-primary/20"
             >
               {loading && <Loader2 className="size-4 animate-spin mr-2" />}
-              Create Account
+              Create account
             </Button>
 
             <div className="relative py-4">
               <div className="absolute inset-0 flex items-center"><span className="w-full border-t"></span></div>
-              <div className="relative flex justify-center text-xs uppercase"><span className="bg-card px-2 text-muted-foreground">Or sign up with</span></div>
+              <div className="relative flex justify-center text-sm"><span className="bg-card px-3 text-muted-foreground">Or sign up with</span></div>
             </div>
 
             <Button
@@ -264,7 +265,8 @@ export default function SignupPage() {
               disabled={loading}
               onClick={handleGoogleSignup}
             >
-              Google
+              <GoogleMark />
+              Continue with Google
             </Button>
           </CardContent>
         </form>

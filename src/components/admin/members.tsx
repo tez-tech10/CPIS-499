@@ -132,7 +132,7 @@ export function MembersPanel({ isSuperadmin }: { isSuperadmin: boolean }) {
       ) : !visible.length ? (
         <EmptyState>No members match.</EmptyState>
       ) : (
-        <ul className="divide-y rounded-3xl border bg-card">
+        <ul className="divide-y rounded-2xl border bg-card">
           {visible.map((member) => {
             const role = roleOf.get(member.id);
             const suspension = suspensionOf.get(member.id);

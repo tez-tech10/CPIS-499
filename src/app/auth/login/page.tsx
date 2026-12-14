@@ -12,6 +12,7 @@ import { signInWithEmailAndPassword, sendPasswordResetEmail } from 'firebase/aut
 import { googleErrorMessage, signInWithGoogle } from '@/lib/google-auth';
 import { useToast } from '@/hooks/use-toast';
 import { ensureUserProfile } from '@/lib/user-profile';
+import { GoogleMark } from '@/components/google-mark';
 import { BrandLogo } from '@/components/layout/brand-logo';
 
 export default function LoginPage() {
@@ -75,13 +76,13 @@ export default function LoginPage() {
         </Button>
       </Link>
 
-      <Card className="w-full max-w-md border-none shadow-2xl rounded-3xl overflow-hidden">
+      <Card className="w-full max-w-md border-none shadow-2xl rounded-2xl overflow-hidden">
         <form onSubmit={handleLogin}>
           <CardHeader className="text-center pt-10 pb-6">
             <div className="mb-4 flex justify-center">
               <BrandLogo className="h-24 w-auto" priority />
             </div>
-            <h1 className="font-headline text-3xl font-bold">Welcome Back</h1>
+            <h1 className="font-headline text-3xl font-bold">Welcome back</h1>
             <p className="text-muted-foreground">Sign in to your media hub</p>
           </CardHeader>
           <CardContent className="space-y-4 px-8 pb-10">
@@ -116,12 +117,12 @@ export default function LoginPage() {
               className="w-full h-12 rounded-xl mt-6 font-bold shadow-lg shadow-primary/20"
             >
               {loading && <Loader2 className="size-4 animate-spin mr-2" />}
-              Sign In
+              Sign in
             </Button>
             
             <div className="relative py-4">
               <div className="absolute inset-0 flex items-center"><span className="w-full border-t"></span></div>
-              <div className="relative flex justify-center text-xs uppercase"><span className="bg-card px-2 text-muted-foreground">Or continue with</span></div>
+              <div className="relative flex justify-center text-sm"><span className="bg-card px-3 text-muted-foreground">Or continue with</span></div>
             </div>
             
             <Button
@@ -131,7 +132,8 @@ export default function LoginPage() {
               disabled={loading}
               onClick={handleGoogleLogin}
             >
-              Google
+              <GoogleMark />
+              Continue with Google
             </Button>
           </CardContent>
         </form>

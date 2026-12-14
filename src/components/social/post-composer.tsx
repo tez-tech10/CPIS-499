@@ -159,7 +159,7 @@ export function PostComposer({ user }: { user: User }) {
 
   if (suspension.suspended)
     return (
-      <Card className="rounded-[2rem] border-destructive/40 bg-destructive/5">
+      <Card className="rounded-2xl border-destructive/40 bg-destructive/5">
         <CardContent className="p-6 space-y-1">
           <p className="font-bold text-destructive">Your account is suspended</p>
           <p className="text-sm text-muted-foreground">
@@ -172,7 +172,7 @@ export function PostComposer({ user }: { user: User }) {
     );
 
   return (
-    <Card className="border-none shadow-xl shadow-primary/5 rounded-[2rem] overflow-hidden bg-white/50 backdrop-blur-sm">
+    <Card className="border-none shadow-xl shadow-primary/5 rounded-2xl overflow-hidden bg-white/50 backdrop-blur-sm">
       <CardContent className="p-6">
         <div className="flex gap-4">
           <Avatar className="size-12 shadow-md">

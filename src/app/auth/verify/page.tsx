@@ -46,7 +46,7 @@ export default function VerificationPage() {
   }
   return (
     <main className="min-h-screen grid place-items-center p-6">
-      <section className="max-w-lg w-full bg-card rounded-3xl border p-8 space-y-5">
+      <section className="max-w-lg w-full bg-card rounded-2xl border p-8 space-y-5">
         <h1 className="text-3xl font-bold">
           {verified || user?.emailVerified
             ? "Email verified"

@@ -44,7 +44,7 @@ export function AuditLog() {
         Append-only record of every moderation action. Entries cannot be edited
         or deleted, even by superadmins.
       </p>
-      <ol className="divide-y rounded-3xl border bg-card">
+      <ol className="divide-y rounded-2xl border bg-card">
         {data.map((entry) => {
           const label = LABELS[entry.action] ?? { text: entry.action, tone: "" };
           return (

@@ -12,7 +12,7 @@ export function timeAgo(value?: Timestamp | null) {
 
 export function RoleBadge({ role }: { role: StaffRole }) {
   return role === "superadmin" ? (
-    <Badge className="bg-accent text-accent-foreground hover:bg-accent">
+    <Badge className="bg-primary text-primary-foreground hover:bg-primary">
       Superadmin
     </Badge>
   ) : (
@@ -47,7 +47,7 @@ export function StatCard({
   return (
     <div
       className={
-        "rounded-3xl border bg-card p-5 " +
+        "rounded-2xl border bg-card p-5 " +
         (tone === "warning" && value ? "border-amber-300 bg-amber-50" : "")
       }
     >
@@ -62,7 +62,7 @@ export function StatCard({
 
 export function EmptyState({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-3xl border border-dashed p-10 text-center text-muted-foreground">
+    <div className="rounded-2xl border border-dashed p-10 text-center text-muted-foreground">
       {children}
     </div>
   );

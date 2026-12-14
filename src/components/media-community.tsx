@@ -233,7 +233,7 @@ function CommunityRating({
   );
   const { average, count } = averageNormalizedRatings(uniqueRatings);
   return (
-    <div className="rounded-3xl bg-card border p-6">
+    <div className="rounded-2xl bg-card border p-6">
       <h2 className="text-2xl font-bold">Community rating</h2>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         {ratings.isLoading || legacyRatings.isLoading

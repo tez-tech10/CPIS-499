@@ -126,7 +126,7 @@ export function RecommendationPreferenceEditor({
   }
 
   return (
-    <section className="rounded-3xl border bg-card p-5 space-y-4">
+    <section className="rounded-2xl border bg-card p-5 space-y-4">
       <div>
         <h3 className="text-xl font-bold">What are you interested in?</h3>
         <p className="text-sm text-muted-foreground mt-1">

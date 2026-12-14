@@ -181,7 +181,7 @@ export function AdminAnalytics() {
         </ChartCard>
       </div>
 
-      <section className="rounded-3xl border bg-card p-5 space-y-3">
+      <section className="rounded-2xl border bg-card p-5 space-y-3">
         <h3 className="font-semibold">Most discussed titles</h3>
         {!topTitles.length ? (
           <p className="text-sm text-muted-foreground">No titles tagged or reviewed yet.</p>
@@ -231,7 +231,7 @@ function ChartCard({
   emptyText?: string;
 }) {
   return (
-    <section className="rounded-3xl border bg-card p-5 space-y-3">
+    <section className="rounded-2xl border bg-card p-5 space-y-3">
       <h3 className="font-semibold">{title}</h3>
       {empty ? (
         <p className="grid h-48 place-items-center text-sm text-muted-foreground">{emptyText}</p>

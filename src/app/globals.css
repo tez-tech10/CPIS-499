@@ -4,26 +4,27 @@
 
 @layer base {
   :root {
-    --background: 260 100% 98%; /* #F7F3FF - Very light lavender */
-    --foreground: 260 20% 10%;
+    --background: 250 33% 98%; /* soft neutral with a violet hint */
+    --foreground: 252 25% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 260 20% 15%;
+    --card-foreground: 252 25% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 260 20% 15%;
+    --popover-foreground: 252 25% 11%;
     --primary: 263 72% 48%; /* #8F4CFA - Vibrant purple */
     --primary-foreground: 0 0% 100%;
-    --secondary: 260 40% 96%;
-    --secondary-foreground: 263 93% 30%;
-    --muted: 260 30% 94%;
-    --muted-foreground: 260 15% 45%;
-    --accent: 306 88% 49%; /* #EC10D5 - Bright magenta */
-    --accent-foreground: 0 0% 100%;
+    --secondary: 252 30% 95%;
+    --secondary-foreground: 263 60% 28%;
+    --muted: 252 25% 95%;
+    --muted-foreground: 252 10% 40%; /* 6.4:1 on white */
+    --accent: 258 70% 96%; /* hover and focus tint (was magenta) */
+    --accent-foreground: 263 60% 30%;
+    --like: 345 82% 52%; /* the one warm signal: likes */
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 260 20% 90%;
-    --input: 260 20% 90%;
-    --ring: 263 93% 64%;
-    --radius: 1.5rem;
+    --border: 252 18% 90%;
+    --input: 252 18% 86%;
+    --ring: 263 72% 48%;
+    --radius: 1rem;
     --chart-1: 263 93% 64%;
     --chart-2: 306 88% 49%;
     --chart-3: 197 37% 24%;
@@ -44,8 +45,9 @@
     --secondary-foreground: 260 20% 95%;
     --muted: 260 30% 15%;
     --muted-foreground: 260 15% 70%;
-    --accent: 306 88% 49%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 260 30% 18%;
+    --accent-foreground: 260 20% 95%;
+    --like: 345 82% 60%;
     --destructive: 0 62% 30%;
     --destructive-foreground: 0 0% 98%;
     --border: 260 20% 25%;
@@ -58,9 +60,14 @@
   * {
     @apply border-border;
   }
+  html, body { overflow-x: clip; }
   body {
     @apply bg-background text-foreground;
+    text-rendering: optimizeLegibility;
   }
+  h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+  p { text-wrap: pretty; }
+  ::selection { background: hsl(var(--primary) / 0.18); }
 }
 
 .glass {
@@ -68,12 +75,11 @@
 }
 
 .hero-gradient {
-  background: radial-gradient(circle at top right, hsl(var(--primary) / 0.15), transparent),
-              radial-gradient(circle at bottom left, hsl(var(--accent) / 0.1), transparent);
+  background: radial-gradient(60rem 30rem at 50% -10%, hsl(var(--primary) / 0.12), transparent 70%);
 }
 
 @layer base {
   h1, h2, h3 { @apply text-foreground; }
-  button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+  button:focus-visible, a:focus-visible, select:focus-visible, [role="tab"]:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; transition: none; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
 }

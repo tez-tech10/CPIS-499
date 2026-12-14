@@ -84,7 +84,7 @@ export function AdminOverview({
       {!!counts.openReports && (
         <button
           onClick={onOpenReports}
-          className="w-full rounded-3xl bg-primary p-5 text-left text-primary-foreground shadow-lg transition hover:opacity-90"
+          className="w-full rounded-2xl bg-primary p-5 text-left text-primary-foreground shadow-lg transition hover:opacity-90"
         >
           <p className="text-lg font-bold">
             {counts.openReports} report{counts.openReports === 1 ? "" : "s"}{" "}
@@ -93,7 +93,7 @@ export function AdminOverview({
           <p className="text-sm opacity-80">Open the reports queue →</p>
         </button>
       )}
-      <div className="rounded-3xl border bg-card p-6 text-sm text-muted-foreground space-y-2">
+      <div className="rounded-2xl border bg-card p-6 text-sm text-muted-foreground space-y-2">
         <p className="font-semibold text-foreground">How moderation works</p>
         <ol className="list-decimal space-y-1 pl-5">
           <li>Members report posts, comments, replies, reviews or profiles.</li>

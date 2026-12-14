@@ -15,6 +15,7 @@ export default {
         code: ['monospace'],
       },
       colors: {
+        like: 'hsl(var(--like))',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

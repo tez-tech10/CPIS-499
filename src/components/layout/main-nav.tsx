@@ -43,12 +43,12 @@ export function MainNav() {
   return (
     <>
       {/* Sidebar for Desktop */}
-      <nav className="fixed top-0 left-0 h-screen w-64 bg-secondary border-r z-50 p-6 hidden md:flex flex-col">
-        <Link href="/feed" className="mb-10 block px-2" aria-label="YourMediaList home">
-          <BrandLogo className="h-20 w-auto" priority />
+      <nav aria-label="Main" className="fixed top-0 left-0 h-screen w-64 bg-card border-r z-50 p-5 hidden md:flex flex-col">
+        <Link href="/feed" className="mb-8 block px-3" aria-label="YourMediaList home">
+          <BrandLogo className="h-14 w-auto" priority />
         </Link>
 
-        <ul className="flex-1 space-y-2">
+        <ul className="flex-1 space-y-1">
           {navItems.map((item) => {
             const isActive = pathname === item.href || (item.label === 'Profile' && pathname.startsWith('/profile/'));
             const Icon = item.icon;
@@ -57,10 +57,10 @@ export function MainNav() {
                 <Button asChild
                     variant="ghost"
                     className={cn(
-                      "w-full justify-start gap-3 rounded-2xl h-12 px-4 transition-all duration-200",
-                      isActive 
-                        ? "bg-white text-primary font-bold shadow-sm" 
-                        : "text-muted-foreground hover:bg-white/50 hover:text-foreground"
+                      "w-full justify-start gap-3 rounded-xl h-11 px-3 transition-colors",
+                      isActive
+                        ? "bg-secondary text-primary font-semibold hover:bg-secondary hover:text-primary"
+                        : "text-muted-foreground font-medium hover:bg-secondary/70 hover:text-foreground"
                     )}
                   >
                     <Link href={item.href} aria-current={isActive ? "page" : undefined}><Icon className={cn("size-5", isActive && "text-primary")} />
@@ -71,40 +71,44 @@ export function MainNav() {
           })}
         </ul>
 
-        <div className="mt-auto pt-6 border-t border-border/50">
+        <div className="mt-auto pt-5 border-t">
           {user ? (
-            <div className="flex items-center gap-3 p-3 mb-4 rounded-2xl bg-white/50">
-              <Avatar className="size-10 border-2 border-white shadow-sm">
+            <div className="flex items-center gap-3 p-2 rounded-xl">
+              <Avatar className="size-10 border">
                 <AvatarImage src={profileAvatar} />
                 <AvatarFallback>
                   {profileName[0]?.toUpperCase() || ""}
                 </AvatarFallback>
               </Avatar>
               <div className="flex-1 overflow-hidden">
-                <p className="text-sm font-bold truncate">{profileName}</p>
-                <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">{role === 'superadmin' ? 'Superadmin' : role === 'admin' ? 'Admin' : 'Member'}</p>
+                <p className="text-sm font-semibold truncate">{profileName}</p>
+                <p className="text-xs text-muted-foreground font-medium">{role === 'superadmin' ? 'Superadmin' : role === 'admin' ? 'Admin' : 'Member'}</p>
               </div>
               <Button variant="ghost" size="icon" className="rounded-full size-8" aria-label="Sign out" onClick={handleLogout}>
                 <LogOut className="size-4 text-muted-foreground" />
               </Button>
             </div>
           ) : (
-            <Button asChild className="w-full rounded-2xl font-bold"><Link href="/auth/login">Log In</Link></Button>
+            <div className="space-y-2">
+              <Button asChild className="w-full rounded-xl font-semibold"><Link href="/auth/signup">Create account</Link></Button>
+              <Button asChild variant="outline" className="w-full rounded-xl font-semibold"><Link href="/auth/login">Sign in</Link></Button>
+            </div>
           )}
         </div>
       </nav>
 
       {/* Bottom Nav for Mobile */}
-      <nav className="fixed bottom-0 left-0 w-full h-16 bg-card border-t z-50 flex items-center justify-around md:hidden px-4">
+      <nav aria-label="Main" className="fixed bottom-0 left-0 w-full h-16 bg-card/95 backdrop-blur border-t z-50 flex items-stretch justify-around md:hidden px-2 pb-[env(safe-area-inset-bottom)]">
         {navItems.map((item) => {
           const isActive = pathname === item.href || (item.label === 'Profile' && pathname.startsWith('/profile/'));
           const Icon = item.icon;
           return (
-            <Link aria-label={item.label} key={item.label} href={item.href} className={cn(
-              "p-2 rounded-2xl transition-colors",
-              isActive ? "text-primary bg-primary/10" : "text-muted-foreground"
+            <Link key={item.label} href={item.href} aria-current={isActive ? "page" : undefined} className={cn(
+              "flex min-w-14 flex-col items-center justify-center gap-0.5 rounded-xl px-2 text-[11px] font-medium transition-colors",
+              isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
             )}>
-              <Icon className="size-6" />
+              <Icon className="size-5" aria-hidden="true" />
+              <span>{item.label === 'My Lists' ? 'Lists' : item.label}</span>
             </Link>
           );
         })}

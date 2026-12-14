@@ -81,7 +81,7 @@ export function GifPickerDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="rounded-3xl max-w-2xl">
+      <DialogContent className="rounded-2xl max-w-2xl">
         <DialogHeader>
           <DialogTitle>Add a GIF</DialogTitle>
           <DialogDescription>

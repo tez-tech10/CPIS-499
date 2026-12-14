@@ -85,7 +85,7 @@ export default function SearchPage() {
                 <SearchIcon className="absolute left-5 top-1/2 -translate-y-1/2 size-5 text-muted-foreground/60" />
                 <Input
                   placeholder="Search movies, TV shows, anime, games, or music..."
-                  className="h-14 pl-14 pr-4 text-lg bg-white border-none shadow-xl shadow-primary/5 rounded-2xl w-full"
+                  className="h-14 pl-14 pr-4 text-lg bg-card border-none shadow-xl shadow-primary/5 rounded-2xl w-full"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                 />
@@ -102,10 +102,10 @@ export default function SearchPage() {
                   aria-pressed={selectedCategory === cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
                   className={cn(
-                    "flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all whitespace-nowrap",
+                    "flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] whitespace-nowrap",
                     selectedCategory === cat.id
                       ? "bg-primary text-white shadow-lg shadow-primary/20"
-                      : "bg-white text-muted-foreground hover:bg-white/80 shadow-sm",
+                      : "bg-card text-muted-foreground hover:bg-white/80 shadow-sm",
                   )}
                 >
                   {cat.icon}
@@ -132,7 +132,7 @@ export default function SearchPage() {
                       key={`${item.type}-${item.id}`}
                     >
                       <div className="space-y-3 group">
-                        <div className="relative aspect-[2/3] rounded-[2rem] overflow-hidden shadow-lg group-hover:shadow-2xl transition-all bg-muted">
+                        <div className="relative aspect-[2/3] rounded-2xl overflow-hidden shadow-lg group-hover:shadow-2xl transition-[color,background-color,border-color,box-shadow,transform,opacity] bg-muted">
                           {item.imageUrl ? (
                             <img
                               src={item.imageUrl}
@@ -145,7 +145,7 @@ export default function SearchPage() {
                             </div>
                           )}
                           <div className="absolute top-3 right-3">
-                            <Badge className="bg-black/40 backdrop-blur-md border-none text-[8px] uppercase font-bold px-2 py-0.5">
+                            <Badge className="bg-black/40 backdrop-blur-md border-none text-[11px] font-semibold px-2 py-0.5">
                               {mediaLabels[item.type]}
                             </Badge>
                           </div>
@@ -154,7 +154,7 @@ export default function SearchPage() {
                           <p className="font-bold text-sm truncate group-hover:text-primary transition-colors">
                             {item.title}
                           </p>
-                          <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider mt-0.5">
+                          <p className="text-xs text-muted-foreground font-medium mt-0.5">
                             {item.year || "N/A"}
                           </p>
                         </div>

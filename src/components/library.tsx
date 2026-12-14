@@ -127,7 +127,7 @@ export function Library({ userId }: { userId: string }) {
       ) : error ? (
         <p role="alert">This collection is private or unavailable.</p>
       ) : !items.length ? (
-        <div className="rounded-3xl border border-dashed p-8">
+        <div className="rounded-2xl border border-dashed p-8">
           <p>No titles match these filters.</p>
           <Link className="text-primary underline" href="/search">
             Discover media

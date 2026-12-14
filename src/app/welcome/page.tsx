@@ -262,7 +262,7 @@ function WelcomeFlow() {
           ))}
         </ol>
 
-        <section className="rounded-3xl border bg-card p-6 shadow-sm space-y-5">
+        <section className="rounded-2xl border bg-card p-6 shadow-sm space-y-5">
           {step === 0 && (
             <>
               <div>

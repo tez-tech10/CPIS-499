@@ -20,59 +20,81 @@ export default function FeedPage() {
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       <header>
-        <h1 className="text-3xl font-bold">Your media, your people</h1>
+        <h1 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">Your media, your people</h1>
         <p className="text-muted-foreground mt-2">
           Discover what the YML community is watching, playing, and listening
           to.
         </p>
       </header>
       <Recommendations key={user?.uid || "guest"} />
-      {user ? (
-        <PostComposer user={user} />
-      ) : (
-        <div className="rounded-3xl bg-card border p-6">
-          <h2 className="text-xl font-bold">Welcome to YML</h2>
-          <p className="my-3 text-muted-foreground">
-            Explore freely. Join when you’re ready to share your own story.
-          </p>
-          <Button onClick={requireAuthentication}>Create a post</Button>
-        </div>
-      )}
-      <div className="flex gap-3" aria-label="Feed selection">
-        <Button
-          aria-pressed={mode === "global"}
-          variant={mode === "global" ? "default" : "outline"}
-          onClick={() => setSelectedFeed("global")}
+      {user && <PostComposer user={user} />}
+      <div className="flex flex-wrap items-center gap-2">
+      <div
+        role="tablist"
+        aria-label="Feed selection"
+        className="flex items-center gap-1 rounded-full border bg-card p-1 w-fit"
+      >
+        {(["global", "following"] as const).map((value) => (
+          <button
+            key={value}
+            type="button"
+            role="tab"
+            aria-selected={mode === value}
+            onClick={() => {
+              if (value === "global" || requireAuthentication()) setSelectedFeed(value);
+            }}
+            className={`h-9 rounded-full px-4 text-sm font-medium transition-colors ${
+              mode === value
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+            }`}
+          >
+            {value === "global" ? "Everyone" : "Following"}
+          </button>
+        ))}
+      </div>
+        <Link
+          href="/people"
+          className="h-9 inline-flex items-center rounded-full px-4 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
         >
-          Global
-        </Button>
-        <Button
-          aria-pressed={mode === "following"}
-          variant={mode === "following" ? "default" : "outline"}
-          onClick={() => {
-            if (requireAuthentication()) setSelectedFeed("following");
-          }}
-        >
-          Following
-        </Button>
-        <Button asChild variant="ghost">
-          <Link href="/people">Find people</Link>
-        </Button>
+          Find people
+        </Link>
       </div>
       {loading ? (
-        <p role="status">Loading posts…</p>
+        <div role="status" aria-label="Loading posts" className="space-y-4">
+          {Array.from({ length: 3 }, (_, index) => (
+            <div key={index} className="rounded-2xl border bg-card p-5 space-y-3 animate-pulse">
+              <div className="flex items-center gap-3">
+                <div className="size-10 rounded-full bg-secondary" />
+                <div className="h-4 w-32 rounded bg-secondary" />
+              </div>
+              <div className="h-4 w-3/4 rounded bg-secondary" />
+              <div className="h-4 w-1/2 rounded bg-secondary" />
+            </div>
+          ))}
+        </div>
       ) : error ? (
-        <p role="alert">
+        <p role="alert" className="rounded-2xl border bg-card p-6">
           The feed could not be loaded. Please try again shortly.
         </p>
       ) : posts.length ? (
         posts.map((post) => <PostCard key={post.id} post={post} />)
       ) : (
-        <p className="p-8 rounded-3xl border bg-card">
-          {mode === "following"
-            ? "No posts from people you follow yet. Find people to build your feed."
-            : "No posts yet. Share your first media discovery."}
-        </p>
+        <div className="rounded-2xl border border-dashed bg-card p-8 text-center">
+          <p className="font-medium">
+            {mode === "following" ? "Nothing from people you follow yet" : "No posts yet"}
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {mode === "following"
+              ? "Follow a few members to build your feed."
+              : "Be the first to share what you are watching."}
+          </p>
+          {mode === "following" && (
+            <Button asChild variant="outline" className="mt-4">
+              <Link href="/people">Find people</Link>
+            </Button>
+          )}
+        </div>
       )}
       {posts.length === 50 && (
         <p className="text-sm text-muted-foreground">

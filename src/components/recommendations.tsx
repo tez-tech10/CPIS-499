@@ -34,16 +34,21 @@ export function Recommendations() {
 
   if (!user)
     return (
-      <section className="rounded-3xl border bg-card p-5 space-y-3">
-        <h2 className="text-xl font-bold">
-          Get recommendations picked for you
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          Sign in to rate titles, choose genres and get personalized picks.
-        </p>
-        <Button asChild size="sm">
-          <Link href="/auth/login">Sign in</Link>
-        </Button>
+      <section className="rounded-2xl border bg-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+        <div>
+          <h2 className="text-lg font-semibold">Join YML to post, rate and get picks</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Answer three quick questions and we will recommend what to watch, play or hear next.
+          </p>
+        </div>
+        <div className="flex gap-2 shrink-0">
+          <Button asChild variant="outline">
+            <Link href="/auth/login">Sign in</Link>
+          </Button>
+          <Button asChild>
+            <Link href="/auth/signup">Create account</Link>
+          </Button>
+        </div>
       </section>
     );
 
@@ -130,7 +135,7 @@ export function Recommendations() {
       </div>
 
       {data && !data.preferences.onboardingComplete && !editingInterests && (
-        <div className="rounded-3xl border bg-primary/5 p-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="rounded-2xl border bg-primary/5 p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="font-bold">Make these picks yours</h3>
             <p className="text-sm text-muted-foreground">

@@ -77,7 +77,7 @@ export function DemoAdminPanel({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 rounded-3xl border border-amber-300 bg-amber-50 p-4 text-amber-950 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950 sm:flex-row sm:items-center">
         <FlaskConical className="size-5 shrink-0" />
         <p className="flex-1 text-sm">
           <b>Demo mode · sample data.</b> Everything works as in the real panel, but
@@ -85,10 +85,10 @@ export function DemoAdminPanel({
           press Reset to start over.
         </p>
         <div className="flex gap-2">
-          <Button size="sm" variant="outline" className="bg-white" onClick={() => dispatch({ type: "reset", data }, "Demo data reset")}>
+          <Button size="sm" variant="outline" className="bg-card" onClick={() => dispatch({ type: "reset", data }, "Demo data reset")}>
             <RotateCcw className="size-4" /> Reset
           </Button>
-          <Button size="sm" variant="outline" className="bg-white" onClick={onLogout}>
+          <Button size="sm" variant="outline" className="bg-card" onClick={onLogout}>
             <LogOut className="size-4" /> Log out
           </Button>
         </div>
@@ -153,12 +153,12 @@ function Overview({
         <StatCard label="Suspended members" value={suspended} />
       </div>
       {openReports > 0 && (
-        <button onClick={onOpenReports} className="w-full rounded-3xl bg-primary p-5 text-left text-primary-foreground shadow-lg transition hover:opacity-90">
+        <button onClick={onOpenReports} className="w-full rounded-2xl bg-primary p-5 text-left text-primary-foreground shadow-lg transition hover:opacity-90">
           <p className="text-lg font-bold">{openReports} report{openReports === 1 ? "" : "s"} need review</p>
           <p className="text-sm opacity-80">Open the reports queue →</p>
         </button>
       )}
-      <div className="space-y-2 rounded-3xl border bg-card p-6 text-sm text-muted-foreground">
+      <div className="space-y-2 rounded-2xl border bg-card p-6 text-sm text-muted-foreground">
         <p className="font-semibold text-foreground">How moderation works</p>
         <ol className="list-decimal space-y-1 pl-5">
           <li>Members report posts, comments, replies, reviews or profiles.</li>
@@ -197,19 +197,19 @@ function Analytics({ data }: { data: DemoDataset }) {
         <StatCard label={`New posts (${range}d)`} value={sum(posts)} />
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="space-y-3 rounded-3xl border bg-card p-5">
+        <section className="space-y-3 rounded-2xl border bg-card p-5">
           <h3 className="font-semibold">New members per day</h3>
           <DailyBars data={signups} label="New members" />
         </section>
-        <section className="space-y-3 rounded-3xl border bg-card p-5">
+        <section className="space-y-3 rounded-2xl border bg-card p-5">
           <h3 className="font-semibold">New posts per day</h3>
           <DailyBars data={posts} label="New posts" />
         </section>
-        <section className="space-y-3 rounded-3xl border bg-card p-5">
+        <section className="space-y-3 rounded-2xl border bg-card p-5">
           <h3 className="font-semibold">Reviews by category</h3>
           <CategoryBars data={data.reviewsByCategory} dataKey="category" label="Reviews" />
         </section>
-        <section className="space-y-3 rounded-3xl border bg-card p-5">
+        <section className="space-y-3 rounded-2xl border bg-card p-5">
           <h3 className="font-semibold">Reports by reason (all time)</h3>
           <CategoryBars
             data={data.reportsByReason.map((row) => ({ reason: REPORT_REASONS[row.reason], count: row.count }))}
@@ -218,7 +218,7 @@ function Analytics({ data }: { data: DemoDataset }) {
           />
         </section>
       </div>
-      <section className="space-y-3 rounded-3xl border bg-card p-5">
+      <section className="space-y-3 rounded-2xl border bg-card p-5">
         <h3 className="font-semibold">Most discussed titles</h3>
         <table className="w-full text-sm">
           <thead className="text-left text-muted-foreground">
@@ -300,7 +300,7 @@ function ReportCard({
   const owner = memberById.get(report.targetOwnerId);
   const isUser = report.targetType === "user";
   return (
-    <article className="space-y-4 rounded-3xl border bg-card p-5">
+    <article className="space-y-4 rounded-2xl border bg-card p-5">
       <header className="flex flex-wrap items-center gap-2">
         <StatusBadge status={report.status} />
         <Badge variant="outline">{TARGET_LABELS[report.targetType]}</Badge>
@@ -309,19 +309,19 @@ function ReportCard({
       </header>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Reported member</p>
+          <p className="text-xs font-medium text-muted-foreground">Reported member</p>
           <div className="flex items-center gap-2">
             <Person member={owner} />
             {owner?.suspended && <Badge variant="destructive">Suspended</Badge>}
           </div>
         </div>
         <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Reported by</p>
+          <p className="text-xs font-medium text-muted-foreground">Reported by</p>
           <Person member={memberById.get(report.reporterId)} />
         </div>
       </div>
       <div className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <p className="text-xs font-medium text-muted-foreground">
           {isUser ? "Profile" : "Content"}{" "}
           {report.contentRemoved ? (
             <span className="normal-case">· removed</span>
@@ -335,7 +335,7 @@ function ReportCard({
       </div>
       {report.details && (
         <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Reporter&apos;s note</p>
+          <p className="text-xs font-medium text-muted-foreground">Reporter&apos;s note</p>
           <p className="text-sm">{report.details}</p>
         </div>
       )}
@@ -426,7 +426,7 @@ function Members({
       {!visible.length ? (
         <EmptyState>No members match.</EmptyState>
       ) : (
-        <ul className="divide-y rounded-3xl border bg-card">
+        <ul className="divide-y rounded-2xl border bg-card">
           {visible.map((member) => {
             const isYou = member.id === you;
             return (
@@ -509,7 +509,7 @@ function AuditLog({
       <p className="text-sm text-muted-foreground">
         Append-only record of every moderation action. In the live system, entries cannot be edited or deleted, even by superadmins.
       </p>
-      <ol className="divide-y rounded-3xl border bg-card">
+      <ol className="divide-y rounded-2xl border bg-card">
         {audit.map((entry) => {
           const label = AUDIT_LABELS[entry.action] ?? { text: entry.action, tone: "" };
           const target = entry.targetUserId ? memberById.get(entry.targetUserId) : undefined;

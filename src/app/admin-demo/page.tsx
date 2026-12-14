@@ -85,7 +85,7 @@ export default function AdminDemoPage() {
         <div className="mx-auto max-w-5xl space-y-6 p-6">
           <header className="flex flex-wrap items-center gap-3">
             <h1 className="text-3xl font-bold">Admin panel</h1>
-            {status === "unlocked" && <Badge className="bg-accent text-accent-foreground hover:bg-accent">Superadmin</Badge>}
+            {status === "unlocked" && <Badge className="bg-primary text-primary-foreground hover:bg-primary">Superadmin</Badge>}
             {status === "unlocked" && <Badge variant="outline">Demo</Badge>}
           </header>
 
@@ -96,7 +96,7 @@ export default function AdminDemoPage() {
           )}
 
           {status === "not-configured" && (
-            <div className="mx-auto max-w-md space-y-2 rounded-3xl border bg-card p-8 text-center">
+            <div className="mx-auto max-w-md space-y-2 rounded-2xl border bg-card p-8 text-center">
               <LockKeyhole className="mx-auto size-10 text-muted-foreground" />
               <h2 className="text-xl font-bold">Demo admin is not set up</h2>
               <p className="text-sm text-muted-foreground">
@@ -106,7 +106,7 @@ export default function AdminDemoPage() {
           )}
 
           {status === "locked" && (
-            <form onSubmit={login} className="mx-auto max-w-md space-y-5 rounded-3xl border bg-card p-8">
+            <form onSubmit={login} className="mx-auto max-w-md space-y-5 rounded-2xl border bg-card p-8">
               <div className="space-y-2 text-center">
                 <LockKeyhole className="mx-auto size-10 text-primary" />
                 <h2 className="text-xl font-bold">Admin access</h2>
