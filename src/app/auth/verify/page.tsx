@@ -81,7 +81,8 @@ export default function VerificationPage() {
         )}
         <p role="status">{message}</p>
         <Button asChild variant="secondary">
-          <Link href="/feed">Continue to YML</Link>
+          {/* New members land on the welcome questions; others are sent on to the feed. */}
+          <Link href="/welcome">Continue to YML</Link>
         </Button>
       </section>
     </main>

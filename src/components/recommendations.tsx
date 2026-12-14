@@ -129,7 +129,20 @@ export function Recommendations() {
         </div>
       </div>
 
-      {data && (!data.preferences.onboardingComplete || editingInterests) && (
+      {data && !data.preferences.onboardingComplete && !editingInterests && (
+        <div className="rounded-3xl border bg-primary/5 p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="font-bold">Make these picks yours</h3>
+            <p className="text-sm text-muted-foreground">
+              Answer three quick questions about what you enjoy.
+            </p>
+          </div>
+          <Button asChild>
+            <Link href="/welcome">Get started</Link>
+          </Button>
+        </div>
+      )}
+      {data && editingInterests && (
         <RecommendationPreferenceEditor
           key={data.generatedAt}
           preferences={data.preferences}

@@ -8,7 +8,8 @@ import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardContent, CardFooter } from '@/components/ui/card';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { useAuth, useFirestore, useUser } from '@/firebase';
-import { GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup, sendPasswordResetEmail } from 'firebase/auth';
+import { signInWithEmailAndPassword, sendPasswordResetEmail } from 'firebase/auth';
+import { googleErrorMessage, signInWithGoogle } from '@/lib/google-auth';
 import { useToast } from '@/hooks/use-toast';
 import { ensureUserProfile } from '@/lib/user-profile';
 import { BrandLogo } from '@/components/layout/brand-logo';
@@ -52,17 +53,15 @@ export default function LoginPage() {
   const handleGoogleLogin = async () => {
     setLoading(true);
     try {
-      const provider = new GoogleAuthProvider();
-      const userCredential = await signInWithPopup(auth, provider);
-      await ensureUserProfile(db, userCredential.user);
-      router.replace('/feed');
-    } catch (error: any) {
+      // Loading stays on after success, so the "already signed in" redirect
+      // below cannot send a new member to the feed before the welcome page.
+      router.replace(await signInWithGoogle(auth, db));
+    } catch (error: unknown) {
       toast({
         variant: "destructive",
         title: "Google Login Failed",
-        description: "Google sign-in could not be completed. Please try again.",
+        description: googleErrorMessage(error),
       });
-    } finally {
       setLoading(false);
     }
   };

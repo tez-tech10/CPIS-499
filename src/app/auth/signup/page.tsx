@@ -17,6 +17,7 @@ import { useToast } from "@/hooks/use-toast";
 import { uploadUserProfileImage, validateProfileImage } from "@/lib/profile-images";
 import { requestVerificationEmail } from '@/lib/email-verification';
 import { ensureUserProfile } from "@/lib/user-profile";
+import { googleErrorMessage, signInWithGoogle } from "@/lib/google-auth";
 
 export default function SignupPage() {
   const [email, setEmail] = useState("");
@@ -79,6 +80,21 @@ export default function SignupPage() {
     }
 
     setFile(file);
+  };
+
+  const handleGoogleSignup = async () => {
+    if (loading) return;
+    setLoading(true);
+    try {
+      router.replace(await signInWithGoogle(auth, db));
+    } catch (error: unknown) {
+      toast({
+        variant: "destructive",
+        title: "Google sign-up failed",
+        description: googleErrorMessage(error),
+      });
+      setLoading(false);
+    }
   };
 
   const handleSignup = async (event: React.FormEvent) => {
@@ -234,6 +250,21 @@ export default function SignupPage() {
             >
               {loading && <Loader2 className="size-4 animate-spin mr-2" />}
               Create Account
+            </Button>
+
+            <div className="relative py-4">
+              <div className="absolute inset-0 flex items-center"><span className="w-full border-t"></span></div>
+              <div className="relative flex justify-center text-xs uppercase"><span className="bg-card px-2 text-muted-foreground">Or sign up with</span></div>
+            </div>
+
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full h-12 rounded-xl font-semibold"
+              disabled={loading}
+              onClick={handleGoogleSignup}
+            >
+              Google
             </Button>
           </CardContent>
         </form>

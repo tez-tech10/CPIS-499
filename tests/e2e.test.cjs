@@ -30,6 +30,8 @@ function rec(group,name,expected,actual,pass){res.push({id:group+'-'+String(++n)
     rec('NAV',`Menu link "${label}" opens its page`,path,p.url().replace(B,''),p.url().replace(B,'').startsWith(path));
   }
   t=await go('/settings'); rec('NAV','Guest opening Settings is asked to sign in','Sign-in message', t.includes('Sign in to manage settings')?'Sign-in message shown':'Settings shown', t.includes('Sign in to manage settings'));
+  await go('/welcome'); await p.waitForTimeout(1500);
+  rec('NAV','Guest opening the welcome questions is sent to sign in','/auth/login',p.url().replace(B,''),p.url().includes('/auth/login'));
   t=await go('/admin'); rec('NAV','Guest opening the admin dashboard is refused','"Moderators only"', t.includes('Moderators only')?'"Moderators only" shown':'Dashboard shown', t.includes('Moderators only'));
   t=await go('/does-not-exist'); rec('NAV','Unknown address shows a not-found page','"Page not found"', t.includes('Page not found')?'"Page not found" shown':'Other', t.includes('Page not found'));
   t=await go('/search'); rec('NAV','Search page stays usable when providers are unreachable','Friendly error, no crash', t.includes('Search is unavailable')?'"Search is unavailable" message':'Other', t.includes('Search is unavailable'));

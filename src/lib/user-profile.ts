@@ -15,8 +15,9 @@ export async function ensureUserProfile(
   const userRef = doc(db, "users", user.uid);
   const snapshot = await getDoc(userRef);
 
+  // Returns true only when this call created the profile (a brand-new member).
   if (snapshot.exists()) {
-    return;
+    return false;
   }
 
   const fallbackUsername =
@@ -38,4 +39,5 @@ export async function ensureUserProfile(
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
   });
+  return true;
 }
